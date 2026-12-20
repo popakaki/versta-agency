@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Орбита — платформа для выездных бригад</title>
+<link rel="stylesheet" href="mock-base.css">
+<style>
+  :root { --bg: #07131F; --panel: #0C1E33; --panel-2: #112843; --line: rgba(255,255,255,.095); --white: #F2F7FF; --muted: #8EA4C2; --blue: #4B8CFF; --aqua: #56E0D0; --orange: #FF9862; }
+  body { font-family: 'Onest', sans-serif; background: var(--bg); color: var(--white); }
+  .ub { font-family: 'Unbounded', sans-serif; }
+  #cover { background: var(--bg); }
+  #cover::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.085) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 35%, #000 100%);
+  }
+  .orbits { position: absolute; right: -180px; top: -210px; width: 1100px; height: 1100px; pointer-events: none; }
+  .orbits span { position: absolute; inset: 0; border: 1px solid rgba(75,140,255,.1); border-radius: 50%; }
+  .orbits span:nth-child(2) { inset: 130px; }
+  .orbits span:nth-child(3) { inset: 270px; }
+  .orbits i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); left: 292px; top: 176px; box-shadow: 0 0 0 8px rgba(75,140,255,.12); }
+
+  .nav { position: absolute; z-index: 5; left: 56px; right: 56px; top: 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: 'Unbounded', sans-serif; font-weight: 500; font-size: 21px; letter-spacing: .07em; }
+  .brand svg { width: 35px; height: 35px; }
+  .nav-links { display: flex; gap: 34px; font-size: 14px; color: #C9D7EB; margin-left: 40px; }
+  .nav-right { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+  .nav-cta { background: var(--blue); color: #fff; border-radius: 8px; padding: 13px 20px; font-weight: 600; }
+  .hero-left { position: absolute; z-index: 4; left: 56px; top: 169px; width: 635px; }
+  .pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px 8px 11px; border: 1px solid var(--line); border-radius: 100px; background: rgba(12,30,51,.7); font-size: 12px; color: #C4D3E8; margin-bottom: 24px; }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 4px rgba(86,224,208,.12); }
+  .hero-left h1 { font-family: 'Unbounded', sans-serif; font-weight: 500; font-size: 61px; line-height: 1.07; letter-spacing: -.035em; }
+  .hero-left h1 span { color: var(--blue); }
+  .hero-lead { margin-top: 25px; width: 485px; color: #9BB0CB; font-size: 18px; line-height: 1.58; }
+  .hero-actions { margin-top: 32px; display: flex; align-items: center; gap: 15px; }
+  .btn-blue { background: var(--blue); color: #fff; border-radius: 9px; padding: 17px 25px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 11px; box-shadow: 0 12px 32px rgba(75,140,255,.24); }
+  .btn-blue svg { width: 17px; height: 17px; }
+  .btn-ghost { padding: 16px 23px; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; font-size: 15px; color: #DCE8F8; }
+  .hero-features { display: flex; gap: 24px; margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--line); width: 570px; }
+  .hero-feature { font-size: 13px; color: #B6C7DD; display: flex; align-items: center; gap: 9px; }
+  .hero-feature i { width: 18px; height: 18px; border-radius: 50%; background: rgba(86,224,208,.15); display: grid; place-items: center; }
+  .hero-feature svg { width: 10px; height: 10px; color: var(--aqua); }
+  .hero-note { margin-top: 28px; display: flex; align-items: center; gap: 12px; color: #6F86A5; font-size: 12px; }
+  .hero-note b { color: #AFC0D7; font-weight: 500; }
+
+  /* product dashboard */
+  .app { position: absolute; z-index: 3; top: 130px; left: 692px; width: 692px; height: 630px; background: var(--panel); border: 1px solid rgba(255,255,255,.13); border-radius: 18px; box-shadow: 0 50px 100px rgba(0,0,0,.5); overflow: hidden; transform: perspective(1600px) rotateY(-4deg); transform-origin: left center; }
+  .app-top { height: 52px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 17px; }
+  .app-brand { display: flex; align-items: center; gap: 8px; font-family: 'Unbounded', sans-serif; font-size: 10px; letter-spacing: .06em; }
+  .app-brand svg { width: 22px; height: 22px; }
+  .app-topcenter { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #9DB3D0; background: #10263F; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line); width: 250px; }
+  .app-topcenter svg { width: 13px; height: 13px; }
+  .app-topright { display: flex; align-items: center; gap: 12px; }
+  .bell { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--line); display: grid; place-items: center; }
+  .bell svg { width: 14px; height: 14px; color: #9DB3D0; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #285C9F; display: grid; place-items: center; font-size: 10px; font-weight: 600; }
+  .app-body { display: grid; grid-template-columns: 58px 1fr; height: 578px; }
+  .sidebar { border-right: 1px solid var(--line); padding: 16px 0; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  .s-ico { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; color: #738BA9; }
+  .s-ico.active { background: rgba(75,140,255,.16); color: var(--blue); }
+  .s-ico svg { width: 16px; height: 16px; }
+  .s-space { flex: 1; }
+  .content { padding: 23px 22px 20px 24px; background: #0A1A2D; }
+  .c-heading { display: flex; justify-content: space-between; align-items: center; }
+  .c-heading h3 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+  .c-heading p { font-size: 11px; color: #7F97B6; margin-top: 4px; }
+  .c-new { background: var(--blue); color: #fff; padding: 9px 13px; border-radius: 7px; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .c-new svg { width: 12px; height: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 19px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; }
+  .kpi-label { font-size: 10px; color: #8299B8; display: flex; justify-content: space-between; }
+  .kpi-label span { color: var(--aqua); }
+  .kpi-value { font-size: 24px; font-weight: 600; margin-top: 7px; display: flex; align-items: baseline; gap: 6px; }
+  .kpi-value small { font-size: 10px; color: #8299B8; font-weight: 400; }
+  .c-grid { display: grid; grid-template-columns: 1.52fr 1fr; gap: 12px; margin-top: 12px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px 10px; }
+  .panel-head b { font-size: 12px; font-weight: 600; }
+  .panel-head span { font-size: 10px; color: #8198B7; }
+  .t-row { display: grid; grid-template-columns: 39px 1fr 72px 66px; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid rgba(255,255,255,.06); font-size: 10px; }
+  .t-row.head { color: #6F87A6; font-size: 9px; border-top: 0; padding-top: 4px; padding-bottom: 6px; text-transform: uppercase; letter-spacing: .07em; }
+  .t-time { font-size: 12px; font-weight: 600; }
+  .t-client b { display: block; font-size: 11px; font-weight: 500; }
+  .t-client span { display: block; font-size: 9px; color: #8097B4; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-team { color: #B7C9DF; font-size: 10px; }
+  .status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: 100px; font-size: 9px; white-space: nowrap; width: fit-content; }
+  .status::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+  .st-way { background: rgba(86,224,208,.1); color: #6CE6D8; }
+  .st-work { background: rgba(75,140,255,.14); color: #7BAAFF; }
+  .st-new { background: rgba(255,152,98,.12); color: #FFAA7D; }
+  .st-done { background: rgba(255,255,255,.07); color: #9DB2CD; }
+  .map-panel { overflow: hidden; }
+  .map { height: 165px; position: relative; background: #0B223A; overflow: hidden; margin: 0 9px; border-radius: 7px; }
+  .map svg { width: 100%; height: 100%; display: block; }
+  .map-pin { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: white; display: grid; place-items: center; box-shadow: 0 0 0 5px rgba(75,140,255,.22); }
+  .map-pin svg { width: 12px; height: 12px; }
+  .brigade { padding: 12px 14px 14px; }
+  .brigade-top { display: flex; align-items: center; gap: 9px; }
+  .br-avatar { width: 30px; height: 30px; border-radius: 8px; background: #264E81; display: grid; place-items: center; font-size: 10px; font-weight: 600; }
+  .brigade-top b { display: block; font-size: 11px; font-weight: 600; }
+  .brigade-top span { display: block; font-size: 9px; color: #839AB9; margin-top: 2px; }
+  .brigade-stat { display: flex; justify-content: space-between; font-size: 9px; color: #8FA6C4; margin-top: 12px; margin-bottom: 5px; }
+  .progress { height: 4px; border-radius: 4px; background: #173250; overflow: hidden; }
+  .progress i { display: block; width: 62%; height: 100%; background: var(--blue); border-radius: 4px; }
+  .notice {
+    position: absolute; z-index: 6; left: 650px; top: 718px; width: 285px; background: #F4F8FF; color: #0B1C2E; border-radius: 12px; padding: 13px 14px;
+    display: flex; gap: 10px; align-items: center; box-shadow: 0 28px 55px rgba(0,0,0,.42);
+  }
+  .notice-ico { width: 31px; height: 31px; border-radius: 50%; background: #D8F7F2; display: grid; place-items: center; flex: 0 0 auto; }
+  .notice-ico svg { width: 15px; height: 15px; color: #149B8D; }
+  .notice b { display: block; font-size: 11px; font-weight: 600; }
+  .notice span { display: block; font-size: 9px; color: #60758E; margin-top: 3px; }
+  .notice time { margin-left: auto; font-size: 9px; color: #8B9BAF; align-self: flex-start; }
+
+  /* detail */
+  #detail { background: #F2F6FC; color: #0B1C2E; padding: 52px 56px 46px; }
+  .d-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+  .d-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: #2864D7; margin-bottom: 12px; }
+  .d-top h2 { font-family: 'Unbounded', sans-serif; font-weight: 500; font-size: 42px; line-height: 1.16; letter-spacing: -.03em; }
+  .d-top p { width: 345px; font-size: 14px; line-height: 1.6; color: #5E7188; padding-bottom: 5px; }
+  .roles { display: grid; grid-template-columns: 1.3fr 1fr 1.05fr; gap: 18px; height: 606px; }
+  .role { border-radius: 20px; padding: 25px 24px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .role-dispatcher { background: #0C1E33; color: var(--white); }
+  .role-master { background: #DDE9FF; color: #0B1C2E; }
+  .role-client { background: #fff; border: 1px solid #D7E1EF; }
+  .role h3 { font-family: 'Unbounded', sans-serif; font-weight: 500; font-size: 21px; letter-spacing: -.02em; }
+  .role > p { font-size: 12px; line-height: 1.55; margin-top: 8px; opacity: .72; max-width: 92%; }
+  .role-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+  .role-chip { font-size: 9px; padding: 6px 9px; border-radius: 6px; background: rgba(255,255,255,.07); color: #B2C6E0; border: 1px solid rgba(255,255,255,.07); }
+  .role-chip b { color: var(--aqua); font-weight: 600; }
+  .role-master .role-chip, .role-client .role-chip { background: rgba(255,255,255,.6); color: #415A78; border-color: rgba(19,52,102,.1); }
+  .role-client .role-chip b { color: #2864D7; }
+  .role-ui { margin-top: auto; position: relative; }
+  .mock-head { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #8198B6; margin-bottom: 13px; }
+  .mock-head b { color: #DCE9FA; font-size: 11px; font-weight: 600; }
+  .timeline { display: grid; grid-template-columns: 58px 1fr; gap: 0; }
+  .tl-time { font-size: 10px; color: #7E96B5; padding-top: 13px; border-right: 1px solid rgba(255,255,255,.12); }
+  .tl-card { margin-left: 12px; margin-bottom: 9px; border-radius: 8px; padding: 10px 11px; background: #112A46; border-left: 3px solid var(--blue); }
+  .tl-card.aqua { border-left-color: var(--aqua); background: #0F2A3A; }
+  .tl-card.orange { border-left-color: var(--orange); }
+  .tl-card b { display: block; font-size: 11px; font-weight: 500; }
+  .tl-card span { display: block; font-size: 9px; color: #8CA4C2; margin-top: 4px; }
+  .phone { width: 205px; height: 374px; background: #0C1C30; border-radius: 28px; padding: 9px; margin: 24px auto 0; box-shadow: 0 24px 44px rgba(23,67,136,.26); position: relative; }
+  .phone-inner { height: 100%; border-radius: 21px; background: #F7FAFF; color: #0D1E31; padding: 23px 14px 14px; position: relative; overflow: hidden; }
+  .phone-inner::before { content: ''; position: absolute; left: 50%; top: 8px; width: 56px; height: 14px; border-radius: 10px; background: #0C1C30; transform: translateX(-50%); }
+  .ph-status { display: flex; justify-content: space-between; font-size: 8px; color: #7A8DA5; margin-bottom: 15px; }
+  .ph-title { font-size: 15px; font-weight: 600; }
+  .ph-sub { font-size: 9px; color: #7A8DA5; margin-top: 3px; }
+  .ph-task { margin-top: 13px; background: #fff; border: 1px solid #E2E9F3; border-radius: 11px; padding: 11px; }
+  .ph-task.highlight { background: #2864D7; color: #fff; border-color: #2864D7; }
+  .ph-task small { font-size: 8px; text-transform: uppercase; letter-spacing: .08em; opacity: .65; display: block; }
+  .ph-task b { display: block; font-size: 11px; font-weight: 600; margin-top: 5px; }
+  .ph-task span { display: block; font-size: 8px; opacity: .65; margin-top: 4px; }
+  .ph-tag { display: inline-block; margin-top: 8px; background: #D7F7F1; color: #107F74; border-radius: 100px; padding: 4px 7px; font-size: 8px; font-weight: 600; }
+  .ph-task.highlight .ph-tag { background: rgba(255,255,255,.16); color: #fff; }
+  .ph-nav { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; justify-content: space-around; color: #9AABC0; }
+  .ph-nav span { width: 17px; height: 4px; border-radius: 4px; background: #D8E1ED; }
+  .ph-nav span:first-child { background: #2864D7; }
+  .client-chat { margin-top: 33px; display: flex; flex-direction: column; gap: 9px; }
+  .msg { border-radius: 13px; padding: 11px 12px; font-size: 10px; line-height: 1.45; max-width: 88%; }
+  .msg.in { background: #EEF3FA; color: #2C425B; border-bottom-left-radius: 4px; }
+  .msg.out { background: #2864D7; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg b { font-weight: 600; }
+  .client-track { margin-top: 15px; background: #F5F8FC; border: 1px solid #E0E8F2; border-radius: 13px; padding: 13px; display: flex; align-items: center; gap: 11px; }
+  .ct-avatar { width: 33px; height: 33px; border-radius: 50%; background: #2864D7; color: white; display: grid; place-items: center; flex: 0 0 auto; }
+  .ct-avatar svg { width: 16px; height: 16px; }
+  .client-track b { font-size: 11px; display: block; }
+  .client-track span { font-size: 9px; color: #70829A; display: block; margin-top: 2px; }
+  .client-track i { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: #22B7A5; box-shadow: 0 0 0 5px rgba(34,183,165,.13); }
+  .d-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+  .integrations { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #5C7089; }
+  .integrations b { color: #0B1C2E; font-weight: 600; margin-right: 6px; }
+  .int-chip { border: 1px solid #CFDBEB; background: #fff; border-radius: 8px; padding: 8px 11px; font-weight: 500; color: #253C57; font-size: 11px; }
+  .d-cta { background: #0C1E33; color: #fff; border-radius: 9px; padding: 13px 18px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 9px; }
+  .d-cta svg { width: 15px; height: 15px; color: var(--blue); }
+
+  @media (max-width: 480px) {
+    #cover { height: 844px; }
+    .orbits { right: -500px; top: -150px; }
+    .nav { left: 20px; right: 20px; top: 15px; height: 50px; }
+    .brand { font-size: 17px; gap: 8px; }
+    .brand svg { width: 28px; height: 28px; }
+    .nav-links, .nav-right { display: none; }
+    .burger { width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line); display: grid; place-items: center; }
+    .burger span { display: block; width: 16px; height: 1.5px; background: #E5EFFC; position: relative; }
+    .burger span::before, .burger span::after { content: ''; position: absolute; left: 0; width: 16px; height: 1.5px; background: #E5EFFC; }
+    .burger span::before { top: -5px; } .burger span::after { top: 5px; }
+    .hero-left { left: 20px; right: 20px; top: 92px; width: auto; }
+    .pill { font-size: 9px; padding: 6px 10px 6px 8px; margin-bottom: 15px; }
+    .hero-left h1 { font-size: 35px; line-height: 1.12; letter-spacing: -.035em; }
+    .hero-lead { font-size: 13px; line-height: 1.5; width: 100%; margin-top: 15px; max-width: 325px; }
+    .hero-actions { margin-top: 20px; }
+    .btn-blue { padding: 13px 17px; font-size: 12px; border-radius: 8px; }
+    .btn-ghost { padding: 12px 14px; font-size: 12px; border-radius: 8px; }
+    .hero-features, .hero-note { display: none; }
+    .app { left: 20px; right: 20px; top: auto; bottom: 24px; width: auto; height: 312px; transform: none; border-radius: 15px; }
+    .app-top { height: 38px; padding: 0 12px; }
+    .app-brand svg { width: 19px; height: 19px; }
+    .app-topcenter { width: 140px; padding: 5px 8px; font-size: 8px; }
+    .avatar { width: 24px; height: 24px; font-size: 8px; }
+    .bell { width: 24px; height: 24px; }
+    .app-body { grid-template-columns: 1fr; height: auto; }
+    .sidebar, .c-new, .c-grid .map-panel, .notice { display: none; }
+    .content { padding: 14px; }
+    .c-heading h3 { font-size: 15px; }
+    .c-heading p { font-size: 9px; }
+    .kpis { gap: 7px; margin-top: 12px; }
+    .kpi { padding: 9px 8px; border-radius: 8px; }
+    .kpi-label { font-size: 8px; }
+    .kpi-value { font-size: 18px; margin-top: 4px; }
+    .kpi-value small { font-size: 7px; }
+    .c-grid { display: block; margin-top: 9px; }
+    .t-row { grid-template-columns: 33px 1fr 66px; padding: 8px 10px; font-size: 9px; }
+    .t-row.head { padding-top: 2px; }
+    .t-team { display: none; }
+    .t-row:nth-child(n+5) { display: none; }
+    #detail { height: auto; padding: 34px 20px; }
+    .d-top { display: block; margin-bottom: 20px; }
+    .d-top h2 { font-size: 27px; line-height: 1.2; }
+    .d-top p { margin-top: 13px; width: auto; font-size: 13px; }
+    .roles { grid-template-columns: 1fr; height: auto; }
+    .role { min-height: 480px; }
+    .d-bottom { display: none; }
+  }
+</style>
+</head>
+<body>
+  <section id="cover" class="screen">
+    <div class="orbits"><span></span><span></span><span></span><i></i></div>
+    <header class="nav">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="5" fill="#4B8CFF"/><ellipse cx="18" cy="18" rx="15" ry="7" stroke="#F2F7FF" stroke-width="1.4" transform="rotate(-28 18 18)"/><circle cx="31" cy="11" r="2" fill="#56E0D0"/></svg>
+        ОРБИТА
+      </div>
+      <nav class="nav-links" aria-label="Навигация"><span>Возможности</span><span>Решения</span><span>Тарифы</span><span>Блог</span><span>Контакты</span></nav>
+      <div class="nav-right"><span>Войти</span><span class="nav-cta">Получить демо</span></div>
+      <span class="burger" aria-hidden="true"><span></span></span>
+    </header>
+    <div class="hero-left">
+      <div class="pill"><i></i> Платформа для сервисных и монтажных команд</div>
+      <h1>Выездные бригады <span>под контролем</span></h1>
+      <p class="hero-lead">Заявки, маршруты, исполнители и закрывающие документы — в одном окне. Диспетчер видит день целиком, а руководитель понимает, где теряется время.</p>
+      <div class="hero-actions">
+        <span class="btn-blue">Получить демо
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="btn-ghost">Смотреть возможности</span>
+      </div>
+      <div class="hero-features">
+        <div class="hero-feature"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></i> Маршруты без накладок</div>
+        <div class="hero-feature"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></i> SLA под контролем</div>
+        <div class="hero-feature"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></i> Отчёты в один клик</div>
+      </div>
+      <div class="hero-note"><b>Без установки</b> · запуск за 3 дня · поддержка 24/7</div>
+    </div>
+
+    <div class="app" aria-label="Интерфейс панели диспетчера">
+      <div class="app-top">
+        <div class="app-brand">
+          <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="5" fill="#4B8CFF"/><ellipse cx="18" cy="18" rx="15" ry="7" stroke="#F2F7FF" stroke-width="1.8" transform="rotate(-28 18 18)"/></svg>
+          ОРБИТА
+        </div>
+        <div class="app-topcenter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Поиск по заявкам и адресам</div>
+        <div class="app-topright"><span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span class="avatar">АК</span></div>
+      </div>
+      <div class="app-body">
+        <aside class="sidebar">
+          <span class="s-ico active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6M16 5.5a3.2 3.2 0 0 1 0 6M17.5 14.4c2.1.7 3.5 2.7 3.5 5.1"/></svg></span>
+          <span class="s-space"></span>
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.7 2.7 0 1 1 3.8 2.4c-.9.5-1.3 1-1.3 1.9M12 17h.01"/></svg></span>
+        </aside>
+        <div class="content">
+          <div class="c-heading">
+            <div><h3>Панель диспетчера</h3><p>Вторник, 24 мая · все бригады на связи</p></div>
+            <span class="c-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> Новая заявка</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-label">Заявок сегодня <span>+16%</span></div><div class="kpi-value">24 <small>из 28</small></div></div>
+            <div class="kpi"><div class="kpi-label">В работе</div><div class="kpi-value">8 <small>бригад</small></div></div>
+            <div class="kpi"><div class="kpi-label">Среднее время <span>−12 мин</span></div><div class="kpi-value">42 <small>минуты</small></div></div>
+          </div>
+          <div class="c-grid">
+            <div class="panel">
+              <div class="panel-head"><b>Выезды на сегодня</b><span>Все 24 →</span></div>
+              <div class="t-row head"><span>Время</span><span>Клиент и адрес</span><span>Бригада</span><span>Статус</span></div>
+              <div class="t-row"><span class="t-time">09:30</span><div class="t-client"><b>ООО «Вектор»</b><span>ул. Заречная, 18 · монтаж</span></div><span class="t-team">Бригада №2</span><span class="status st-done">Завершено</span></div>
+              <div class="t-row"><span class="t-time">11:00</span><div class="t-client"><b>Кофейня «Пар»</b><span>ул. Марата, 21 · сервис</span></div><span class="t-team">Бригада №4</span><span class="status st-work">На объекте</span></div>
+              <div class="t-row"><span class="t-time">12:30</span><div class="t-client"><b>ЖК «Северный»</b><span>Лесной пр-т, 7 · подключение</span></div><span class="t-team">Бригада №1</span><span class="status st-way">В пути</span></div>
+              <div class="t-row"><span class="t-time">14:00</span><div class="t-client"><b>Студия «Пульс»</b><span>ул. Свободы, 14 · диагностика</span></div><span class="t-team">Бригада №3</span><span class="status st-new">Новая</span></div>
+              <div class="t-row"><span class="t-time">15:30</span><div class="t-client"><b>Отель «Лесная 12»</b><span>Озёрная ул., 12 · сервис</span></div><span class="t-team">Бригада №4</span><span class="status st-new">Новая</span></div>
+              <div class="t-row"><span class="t-time">17:00</span><div class="t-client"><b>Школа «Смена»</b><span>ул. Правды, 10 · настройка</span></div><span class="t-team">Бригада №2</span><span class="status st-way">В пути</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="panel map-panel">
+                <div class="panel-head"><b>Карта выездов</b><span>Онлайн</span></div>
+                <div class="map">
+                  <svg viewBox="0 0 250 165" fill="none" preserveAspectRatio="none">
+                    <rect width="250" height="165" fill="#0B223A"/>
+                    <path d="M-10 38 260 78M-20 118 270 32M58 -10 86 180M168 -10 142 180" stroke="#1B3858" stroke-width="2"/>
+                    <path d="M-10 92 260 138M116 -10 196 180" stroke="#16304C" stroke-width="1.4"/>
+                    <path d="M112 66h30v36h-30zM30 50h46v33H30zM176 88h44v42h-44zM190 30h34v27h-34z" fill="#11304E"/>
+                    <path d="M26 144c28-9 35-25 62-33 25-8 30-19 55-16 26 3 27-16 49-13 17 2 27-10 47-12" stroke="#4B8CFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+                    <circle cx="29" cy="143" r="5" fill="#56E0D0"/><circle cx="141" cy="95" r="5" fill="#4B8CFF"/><circle cx="239" cy="70" r="4" fill="#FF9862"/>
+                  </svg>
+                  <span class="map-pin" style="left:42%; top:49%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 14h4l3-8 3 12 3-7h3"/></svg></span>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="brigade">
+                  <div class="brigade-top"><span class="br-avatar">АМ</span><div><b>Бригада №4 · Алексей М.</b><span>На объекте: Кофейня «Пар» · 3 задачи</span></div></div>
+                  <div class="brigade-stat"><span>Выполнено за сегодня</span><span>5 из 8</span></div>
+                  <div class="progress"><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notice">
+      <span class="notice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span>
+      <div><b>Бригада №4 прибыла на объект</b><span>Клиент получил уведомление в Telegram</span></div>
+      <time>12:42</time>
+    </div>
+  </section>
+
+  <section id="detail" class="screen">
+    <div class="d-top">
+      <div>
+        <div class="d-label">Сценарии работы</div>
+        <h2>Одна система для диспетчера,<br>мастера и клиента</h2>
+      </div>
+      <p>Каждый участник видит только свои задачи и статусы. Данные обновляются в реальном времени — без звонков и уточнений в мессенджерах.</p>
+    </div>
+    <div class="roles">
+      <div class="role role-dispatcher">
+        <h3>Диспетчеру</h3>
+        <p>Планировать выезды и перераспределять бригады, когда что-то пошло не по плану.</p>
+        <div class="role-chips"><span class="role-chip">Загрузка <b>78%</b></span><span class="role-chip">Свободных бригад <b>2</b></span><span class="role-chip">Просрочек <b>0</b></span></div>
+        <div class="role-ui">
+          <div class="mock-head"><b>Маршрут бригады №4 · сегодня</b><span>Свободно окно 16:20–17:00</span></div>
+          <div class="timeline">
+            <div class="tl-time">09:00</div><div class="tl-card aqua"><b>ООО «Вектор» · монтаж</b><span>Завершено в 10:25 · фотоотчёт прикреплён</span></div>
+            <div class="tl-time">11:00</div><div class="tl-card"><b>Кофейня «Пар» · сервис</b><span>На объекте · расчётное время 40 минут</span></div>
+            <div class="tl-time">13:00</div><div class="tl-card orange"><b>ЖК «Северный» · подключение</b><span>Ожидает назначения · ближайшая бригада №1</span></div>
+            <div class="tl-time">15:30</div><div class="tl-card"><b>Отель «Лесная 12» · сервис</b><span>Подтверждено · мастер уведомлён</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="role role-master">
+        <h3>Мастеру</h3>
+        <p>Получать задания, открывать адрес и отмечать этапы прямо со смартфона.</p>
+        <div class="role-chips"><span class="role-chip">Фотоотчёт <b>в 2 клика</b></span><span class="role-chip">Маршрут <b>в картах</b></span></div>
+        <div class="role-ui">
+          <div class="phone">
+            <div class="phone-inner">
+              <div class="ph-status"><span>9:41</span><span>ОРБИТА</span><span>5G ▮</span></div>
+              <div class="ph-title">Задачи на сегодня</div>
+              <div class="ph-sub">Вторник, 24 мая · 3 выезда</div>
+              <div class="ph-task highlight"><small>11:00 · сейчас</small><b>Кофейня «Пар»</b><span>ул. Марата, 21 · сервис кофемашины</span><span class="ph-tag">Я на объекте</span></div>
+              <div class="ph-task"><small>13:30 · далее</small><b>ЖК «Северный»</b><span>Лесной пр-т, 7 · подключение</span></div>
+              <div class="ph-task"><small>15:30</small><b>Отель «Лесная 12»</b><span>Озёрная ул., 12 · плановый сервис</span></div>
+              <div class="ph-nav"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="role role-client">
+        <h3>Клиенту</h3>
+        <p>Видеть статус заявки и точное время приезда мастера — без лишних звонков.</p>
+        <div class="role-chips"><span class="role-chip">Заявка <b>№4821</b></span><span class="role-chip">Статус <b>мастер в пути</b></span></div>
+        <div class="role-ui">
+          <div class="client-chat">
+            <div class="msg in"><b>Добрый день! Ваша заявка №4821 принята.</b><br>Мастер Алексей приедет сегодня с 14:00 до 15:00.</div>
+            <div class="msg out">Спасибо! Подскажите, когда он выедет?</div>
+            <div class="msg in">Алексей уже в пути. Приедет к 14:30, номер бригады №4.</div>
+          </div>
+          <div class="client-track">
+            <span class="ct-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+            <div><b>Мастер в пути</b><span>Прибытие через 18 минут</span></div>
+            <i></i>
+          </div>
+          <div style="margin-top:13px; background:#F5F8FC; border-radius:12px; padding:12px 13px; display:flex; justify-content:space-between; font-size:10px; color:#74879E;"><span>Оценка после визита</span><span style="color:#EDAF2E; letter-spacing:2px;">★★★★★</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="d-bottom">
+      <div class="integrations"><b>Встраивается в ваш стек:</b><span class="int-chip">1С</span><span class="int-chip">amoCRM</span><span class="int-chip">Яндекс Карты</span><span class="int-chip">Telegram</span><span class="int-chip">API</span></div>
+      <span class="d-cta">Обсудить внедрение <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </section>
+</body>
+</html>

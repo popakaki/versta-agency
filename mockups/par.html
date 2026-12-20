@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пар — обжарка кофе и кофейня</title>
+<link rel="stylesheet" href="mock-base.css">
+<style>
+  :root { --cream: #F3EADC; --brown: #2B1B13; --terra: #D15B32; --gold: #E4B64D; --olive: #6F8062; }
+  body { font-family: 'Golos Text', sans-serif; background: var(--cream); color: var(--brown); }
+  .serif { font-family: 'Prata', serif; font-weight: 400; }
+  #cover { background: var(--cream); }
+  .nav { position: absolute; z-index: 5; left: 56px; right: 56px; top: 32px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 11px; font-size: 25px; font-weight: 700; letter-spacing: .12em; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 50%; background: var(--brown); display: grid; place-items: center; }
+  .brand-mark svg { width: 21px; height: 21px; }
+  .nav-links { display: flex; gap: 34px; font-size: 15px; margin-left: 100px; }
+  .nav-links span:first-child { color: var(--terra); font-weight: 600; }
+  .nav-right { display: flex; align-items: center; gap: 22px; }
+  .cart { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .cart b { width: 22px; height: 22px; background: var(--brown); color: var(--cream); border-radius: 50%; font-size: 11px; display: grid; place-items: center; font-weight: 600; }
+  .nav-btn { background: var(--brown); color: var(--cream); border-radius: 100px; padding: 13px 21px; font-size: 14px; font-weight: 500; }
+  .hero-left { position: absolute; left: 56px; top: 183px; width: 660px; z-index: 3; }
+  .hero-label { display: inline-flex; align-items: center; gap: 13px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #8B6B54; margin-bottom: 23px; font-weight: 600; }
+  .hero-label::before { content: ''; width: 33px; height: 2px; background: var(--terra); }
+  .hero-left h1 { font-family: 'Prata', serif; font-weight: 400; font-size: 89px; line-height: 1.01; letter-spacing: -.03em; }
+  .hero-left h1 em { font-style: normal; color: var(--terra); }
+  .hero-lead { margin-top: 28px; font-size: 18px; line-height: 1.6; width: 450px; color: #675346; }
+  .hero-actions { display: flex; align-items: center; gap: 25px; margin-top: 34px; }
+  .btn-dark { background: var(--terra); color: #fff; border-radius: 100px; padding: 17px 26px; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+  .btn-dark svg { width: 17px; height: 17px; }
+  .text-link { font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--brown); padding-bottom: 4px; }
+  .flavor-row { display: flex; align-items: center; gap: 17px; margin-top: 49px; font-size: 13px; color: #725E50; }
+  .flavor-row b { font-size: 11px; text-transform: uppercase; letter-spacing: .13em; color: var(--brown); }
+  .flavor-row i { width: 4px; height: 4px; border-radius: 50%; background: var(--terra); }
+  .hero-visual { position: absolute; right: 56px; top: 146px; width: 556px; height: 678px; z-index: 2; }
+  .hero-visual::before {
+    content: ''; position: absolute; right: -18px; top: 35px; width: 540px; height: 640px; border-radius: 270px 270px 28px 28px; background: var(--terra);
+  }
+  .main-photo { position: absolute; inset: 0; border-radius: 270px 270px 28px 28px; overflow: hidden; background: #a06a46; }
+  .main-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 53% center; }
+  .main-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,27,19,.04) 40%, rgba(43,27,19,.5) 100%); }
+  .roast-badge {
+    position: absolute; z-index: 5; right: 36px; top: 122px; width: 118px; height: 118px; border-radius: 50%;
+    background: #FFF9F0; box-shadow: 0 14px 32px rgba(43,27,19,.2); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: #7B5D49; line-height: 1.4; text-align: center;
+  }
+  .roast-badge b { font-family: 'Prata', serif; font-weight: 400; font-size: 18px; letter-spacing: -.01em; text-transform: none; color: var(--brown); margin: 3px 0; white-space: nowrap; }
+  .mini-card {
+    position: absolute; z-index: 4; left: -48px; bottom: 32px; width: 240px; background: var(--cream); border-radius: 16px; padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px; box-shadow: 0 20px 48px rgba(43,27,19,.25);
+  }
+  .mini-cup { width: 48px; height: 48px; border-radius: 50%; background: var(--brown); display: grid; place-items: center; flex: 0 0 auto; }
+  .mini-cup svg { width: 25px; height: 25px; }
+  .mini-card b { font-size: 14px; display: block; }
+  .mini-card span { font-size: 12px; color: #7B6759; display: block; margin-top: 3px; }
+  .floating-bean { position: absolute; z-index: 4; left: -30px; top: 86px; width: 82px; height: 96px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
+  .floating-bean svg { width: 43px; height: 43px; }
+  .bean-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: var(--brown); color: var(--cream); display: flex; align-items: center; justify-content: space-around; font-family: 'Prata', serif; font-size: 17px; letter-spacing: .08em; }
+  .bean-strip span { display: inline-flex; align-items: center; gap: 24px; }
+  .bean-strip i { width: 7px; height: 7px; background: var(--gold); display: inline-block; transform: rotate(45deg); }
+
+  /* detail */
+  #detail { background: var(--brown); color: var(--cream); padding: 46px 56px 42px; }
+  .d-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; }
+  .d-label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 11px; font-weight: 600; }
+  .d-head h2 { font-family: 'Prata', serif; font-weight: 400; font-size: 53px; line-height: 1.05; letter-spacing: -.02em; }
+  .d-head p { width: 360px; font-size: 14px; line-height: 1.55; color: #C8B6A7; padding-bottom: 3px; }
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .product { background: var(--cream); color: var(--brown); border-radius: 22px; padding: 16px 16px 20px; }
+  .product-stage { height: 326px; border-radius: 14px; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px; }
+  .product:nth-child(1) .product-stage { background: #EBCFC1; }
+  .product:nth-child(2) .product-stage { background: #DADCCF; }
+  .product:nth-child(3) .product-stage { background: #EFE0B8; }
+  .roast-tag { position: absolute; left: 13px; top: 13px; background: rgba(255,255,255,.65); border-radius: 100px; padding: 7px 11px; font-size: 11px; font-weight: 600; }
+  .bag3d { position: relative; z-index: 2; display: block; width: 240px; height: auto; pointer-events: none; user-select: none; }
+  .p-body { padding: 17px 5px 0; }
+  .p-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .p-title-row h3 { font-family: 'Prata', serif; font-weight: 400; font-size: 25px; }
+  .p-price { font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .p-desc { font-size: 13px; line-height: 1.5; color: #776151; margin-top: 8px; min-height: 39px; }
+  .p-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; }
+  .p-meta { font-size: 11px; color: #8C7665; }
+  .p-add { background: var(--brown); color: var(--cream); border-radius: 100px; padding: 10px 17px; font-size: 12px; font-weight: 600; }
+  .sub-band { margin-top: 18px; background: #3A261C; border: 1px solid rgba(243,234,220,.13); border-radius: 18px; padding: 15px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .sub-left { display: flex; align-items: center; gap: 16px; }
+  .sub-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
+  .sub-icon svg { width: 21px; height: 21px; }
+  .sub-band b { font-family: 'Prata', serif; font-weight: 400; font-size: 21px; display: block; }
+  .sub-band span { font-size: 12px; color: #C8B6A7; display: block; margin-top: 3px; }
+  .sub-right { display: flex; align-items: center; gap: 20px; }
+  .sub-band .sub-price { font-size: 16px; font-weight: 600; color: var(--cream); }
+  .sub-band .sub-btn { background: var(--gold); color: var(--brown); border-radius: 100px; padding: 12px 20px; font-size: 13px; font-weight: 600; }
+  .d-story { margin-top: 18px; display: grid; grid-template-columns: 1.1fr 1.1fr 1.4fr; gap: 18px; height: 186px; }
+  .d-story-img { border-radius: 16px; overflow: hidden; background: #4A3224; }
+  .d-story-img img { width: 100%; height: 100%; object-fit: cover; }
+  .d-story-copy { border-radius: 16px; background: #3A261C; padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .d-story-copy h3 { font-family: 'Prata', serif; font-weight: 400; font-size: 25px; line-height: 1.15; color: var(--cream); }
+  .d-story-copy p { font-size: 12px; line-height: 1.5; color: #C8B6A7; }
+  .d-story-copy span { font-size: 12px; color: var(--gold); font-weight: 600; }
+
+  @media (max-width: 480px) {
+    #cover { height: 844px; }
+    .nav { left: 20px; right: 20px; top: 18px; height: 50px; }
+    .brand { font-size: 21px; gap: 8px; }
+    .brand-mark { width: 33px; height: 33px; }
+    .nav-links, .nav-btn { display: none; }
+    .cart { font-size: 0; }
+    .cart::before { content: 'Корзина'; font-size: 12px; }
+    .hero-left { left: 20px; right: 20px; top: 94px; width: auto; }
+    .hero-label { font-size: 9px; margin-bottom: 15px; letter-spacing: .14em; }
+    .hero-left h1 { font-size: 51px; line-height: 1.02; }
+    .hero-lead { margin-top: 16px; font-size: 14px; line-height: 1.5; width: 100%; max-width: 330px; }
+    .hero-actions { margin-top: 20px; gap: 17px; }
+    .btn-dark { padding: 14px 19px; font-size: 13px; }
+    .text-link { font-size: 13px; }
+    .flavor-row { display: none; }
+    .hero-visual { left: 20px; right: 20px; top: auto; bottom: 78px; width: auto; height: 300px; }
+    .hero-visual::before { display: none; }
+    .main-photo { border-radius: 22px; }
+    .main-photo img { object-position: center 46%; }
+    .roast-badge { width: 96px; height: 96px; right: 13px; top: 13px; font-size: 8px; line-height: 1.25; }
+    .roast-badge b { font-size: 14px; margin: 2px 0; }
+    .mini-card, .floating-bean { display: none; }
+    .bean-strip { height: 58px; font-size: 12px; justify-content: flex-start; gap: 18px; padding: 0 20px; overflow: hidden; white-space: nowrap; }
+    .bean-strip span { gap: 16px; }
+    #detail { height: auto; padding: 34px 20px 40px; }
+    .d-head { display: block; margin-bottom: 20px; }
+    .d-head h2 { font-size: 34px; }
+    .d-head p { margin-top: 13px; width: auto; font-size: 13px; }
+    .products { grid-template-columns: 1fr; gap: 16px; }
+    .product-stage { height: 290px; }
+    .bag3d { width: 212px; }
+    .sub-band { align-items: flex-start; flex-direction: column; gap: 15px; }
+    .sub-right { width: 100%; justify-content: space-between; }
+    .d-story { height: auto; grid-template-columns: 1fr 1fr; }
+    .d-story-img { height: 150px; }
+    .d-story-copy { grid-column: 1 / -1; gap: 14px; }
+  }
+</style>
+</head>
+<body>
+  <section id="cover" class="screen">
+    <header class="nav">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F3EADC" stroke-width="1.5"><path d="M5 9c2.4 0 2.6 2 5 2s2.6-2 5-2 2.6 2 4 2M5 13c2.4 0 2.6 2 5 2s2.6-2 5-2 2.6 2 4 2M7 4c3.2 1.8 6.8 1.8 10 0M7 20c3.2-1.8 6.8-1.8 10 0"/></svg>
+        </span>
+        ПАР
+      </div>
+      <nav class="nav-links" aria-label="Навигация"><span>Кофе</span><span>Подписка</span><span>Кофейня</span><span>О нас</span><span>Контакты</span></nav>
+      <div class="nav-right">
+        <span class="cart">Корзина <b>2</b></span>
+        <span class="nav-btn">Выбрать кофе</span>
+      </div>
+    </header>
+    <div class="hero-left">
+      <div class="hero-label">Обжарка и кофейня · Санкт-Петербург</div>
+      <h1>Кофе, который<br><em>будит город</em></h1>
+      <p class="hero-lead">Небольшими партиями обжариваем зерно со всего света. Продаём в кофейне на Марата и доставляем домой по всей России.</p>
+      <div class="hero-actions">
+        <span class="btn-dark">Выбрать свой сорт
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="text-link">Оформить подписку</span>
+      </div>
+      <div class="flavor-row"><b>Сейчас в обжарке</b><span>Эфиопия</span><i></i><span>Колумбия</span><i></i><span>Бразилия</span><i></i><span>Кения</span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="main-photo">
+        <img src="../assets/photos/source/coffee-hero.jpg" alt="Чашки свежего кофе">
+      </div>
+      <div class="roast-badge"><span>Обжариваем</span><b>по четвергам</b><span>свежая партия</span></div>
+      <div class="floating-bean">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#2B1B13" stroke-width="1.6"><path d="M25 7C12 11 8 28 18 38c9 9 25 1 22-14C38 12 32 6 25 7Z"/><path d="M25 9c-4 8 1 11 2 17 2 6-3 9-5 14"/></svg>
+      </div>
+      <div class="mini-card">
+        <span class="mini-cup"><svg viewBox="0 0 24 24" fill="none" stroke="#F3EADC" stroke-width="1.6"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM17 10h1.5a3 3 0 0 1 0 6H17M8 3v3M12 2v4"/></svg></span>
+        <div><b>Фильтр дня — 290 ₽</b><span>Эфиопия Гуджи · бергамот, мандарин</span></div>
+      </div>
+    </div>
+    <div class="bean-strip">
+      <span>ЭФИОПИЯ <i></i></span><span>КОЛУМБИЯ <i></i></span><span>БРАЗИЛИЯ <i></i></span><span>КЕНИЯ <i></i></span><span>ГВАТЕМАЛА <i></i></span>
+    </div>
+  </section>
+
+  <section id="detail" class="screen">
+    <div class="d-head">
+      <div>
+        <div class="d-label">Свежая обжарка</div>
+        <h2>Выберите свой кофе</h2>
+      </div>
+      <p>Вкус зависит от зерна, обжарки и способа приготовления. Мы подписали каждую пачку простыми словами — выбирайте то, что любите.</p>
+    </div>
+    <div class="products">
+      <article class="product">
+        <div class="product-stage">
+          <span class="roast-tag">Для фильтра</span>
+          <img class="bag3d" src="../assets/3d/coffee-ethiopia.webp" width="720" height="880" alt="3D-упаковка кофе «Пар» — Эфиопия Гуджи">
+        </div>
+        <div class="p-body">
+          <div class="p-title-row"><h3>Эфиопия Гуджи</h3><span class="p-price">1 490 ₽</span></div>
+          <p class="p-desc">Яркий и ароматный лот для утреннего фильтра. Раскрывается цитрусом и цветами.</p>
+          <div class="p-bottom"><span class="p-meta">Светлая обжарка · 250 г</span><span class="p-add">В корзину +</span></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="product-stage">
+          <span class="roast-tag">Для эспрессо</span>
+          <img class="bag3d" src="../assets/3d/coffee-colombia.webp" width="720" height="880" alt="3D-упаковка кофе «Пар» — Колумбия Уила">
+        </div>
+        <div class="p-body">
+          <div class="p-title-row"><h3>Колумбия Уила</h3><span class="p-price">1 290 ₽</span></div>
+          <p class="p-desc">Сбалансированный вкус с шоколадной основой. Хорош и чёрным, и с молоком.</p>
+          <div class="p-bottom"><span class="p-meta">Средняя обжарка · 250 г</span><span class="p-add">В корзину +</span></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="product-stage">
+          <span class="roast-tag">Для молока</span>
+          <img class="bag3d" src="../assets/3d/coffee-brazil.webp" width="720" height="880" alt="3D-упаковка кофе «Пар» — Бразилия Серрадо">
+        </div>
+        <div class="p-body">
+          <div class="p-title-row"><h3>Бразилия Серрадо</h3><span class="p-price">1 190 ₽</span></div>
+          <p class="p-desc">Плотный и сладкий кофе для капучино и латте. Любимец гостей кофейни.</p>
+          <div class="p-bottom"><span class="p-meta">Тёмная обжарка · 250 г</span><span class="p-add">В корзину +</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="sub-band">
+      <div class="sub-left">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2B1B13" stroke-width="1.6"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <div><b>Подписка «Свежая полка»</b><span>Две пачки кофе каждые две недели · скидка 10% и бесплатная доставка</span></div>
+      </div>
+      <div class="sub-right"><span class="sub-price">от 2 390 ₽ / мес</span><span class="sub-btn">Оформить подписку</span></div>
+    </div>
+    <div class="d-story">
+      <div class="d-story-img"><img src="../assets/photos/source/coffee-2.jpg" alt="Приготовление кофе в кофейне Пар"></div>
+      <div class="d-story-img"><img src="../assets/photos/source/coffee-3.jpg" alt="Свежеобжаренные кофейные зёрна"></div>
+      <div class="d-story-copy">
+        <h3>От зелёного зерна<br>до вашей чашки</h3>
+        <p>Пробуем каждый лот перед закупкой, обжариваем по четвергам и отправляем заказы в течение суток.</p>
+        <span>Заглянуть в кофейню на Марата →</span>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

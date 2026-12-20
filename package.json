@@ -1,0 +1,37 @@
+{
+  "name": "versta-agency",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Верста — сайт digital-агентства: сайты, 3D-графика и модели, дизайн и продвижение",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:3d": "node scripts/build-3d-models.mjs",
+    "serve": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "shots": "node scripts/shot-mockups.mjs",
+    "check": "node scripts/check-site.mjs"
+  },
+  "keywords": [
+    "agency",
+    "landing-page",
+    "portfolio"
+  ],
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/prata": "^5.3.1",
+    "lucide-static": "^1.94.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "esbuild": "^0.28.2"
+  }
+}

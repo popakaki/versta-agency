@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лесная 12 — загородный отель</title>
+<link rel="stylesheet" href="mock-base.css">
+<style>
+  body { font-family: 'Golos Text', sans-serif; background: #F3EEE4; color: #1F342C; }
+  .serif { font-family: 'Prata', serif; font-weight: 400; }
+
+  #cover {
+    color: #fff;
+    background: #1F342C;
+  }
+  #cover .bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 55%;
+  }
+  #cover .shade {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(14,26,21,.58) 0%, rgba(14,26,21,.12) 30%, rgba(14,26,21,.10) 55%, rgba(14,26,21,.62) 100%),
+      linear-gradient(90deg, rgba(14,26,21,.48) 0%, rgba(14,26,21,0) 56%);
+  }
+  .nav {
+    position: absolute; top: 34px; left: 56px; right: 56px;
+    display: flex; align-items: center; justify-content: space-between; z-index: 3;
+  }
+  .brand { display: flex; align-items: center; gap: 13px; font-family: 'Prata', serif; font-size: 25px; letter-spacing: .08em; }
+  .brand svg { width: 32px; height: 32px; }
+  .nav-links { display: flex; gap: 36px; font-size: 15px; opacity: .92; }
+  .nav-links span:first-child { border-bottom: 1px solid rgba(255,255,255,.7); padding-bottom: 5px; }
+  .nav-right { display: flex; align-items: center; gap: 26px; }
+  .nav-phone { font-size: 15px; letter-spacing: .02em; }
+  .btn-ghost {
+    padding: 13px 23px; border: 1px solid rgba(255,255,255,.62); border-radius: 4px;
+    font-size: 14px; letter-spacing: .02em;
+  }
+  .hero-copy {
+    position: absolute; z-index: 2; left: 56px; top: 222px; width: 690px;
+  }
+  .over-line {
+    display: flex; align-items: center; gap: 14px; font-size: 14px; letter-spacing: .17em; text-transform: uppercase;
+    color: rgba(255,255,255,.88); margin-bottom: 30px;
+  }
+  .over-line::before { content: ''; width: 42px; height: 1px; background: rgba(255,255,255,.7); }
+  .hero-copy h1 {
+    font-family: 'Prata', serif; font-weight: 400; font-size: 94px; line-height: 1.02; letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .hero-copy p {
+    margin-top: 28px; font-size: 19px; line-height: 1.55; width: 470px; color: rgba(255,255,255,.88);
+  }
+  .scroll-note {
+    position: absolute; z-index: 2; right: 56px; top: 560px; display: flex; align-items: center; gap: 12px;
+    writing-mode: vertical-rl; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; opacity: .78;
+  }
+  .scroll-note::after { content: ''; width: 1px; height: 64px; background: rgba(255,255,255,.65); }
+  .booking {
+    position: absolute; z-index: 3; left: 56px; right: 56px; bottom: 80px;
+    background: #F8F4EC; color: #1F342C; border-radius: 14px; padding: 12px 14px 12px 12px;
+    display: grid; grid-template-columns: 1.05fr 1.05fr .9fr 1.25fr auto; align-items: stretch;
+    box-shadow: 0 24px 70px rgba(5,15,11,.28);
+  }
+  .b-cell { padding: 14px 24px 14px 20px; border-right: 1px solid #DDD4C5; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+  .b-cell:last-of-type { border-right: 0; }
+  .b-label { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #8B7A66; }
+  .b-value { font-size: 18px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px; white-space: nowrap; }
+  .b-value svg { width: 16px; height: 16px; color: #8B7A66; }
+  .b-sub { font-size: 12px; color: #8B7A66; }
+  .b-btn {
+    background: #1F342C; color: #fff; border: 0; border-radius: 8px; padding: 0 31px;
+    display: flex; align-items: center; justify-content: center; gap: 11px; font-size: 15px; font-weight: 500; white-space: nowrap;
+  }
+  .b-btn svg { width: 17px; height: 17px; }
+
+  /* second view */
+  #detail { background: #F3EEE4; padding: 54px 56px 48px; }
+  .d-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 34px; }
+  .d-eyebrow { font-size: 12px; letter-spacing: .19em; text-transform: uppercase; color: #A24D2E; margin-bottom: 13px; font-weight: 600; }
+  .d-head h2 { font-family: 'Prata', serif; font-weight: 400; font-size: 55px; line-height: 1.08; letter-spacing: -.02em; color: #1F342C; }
+  .d-head-right { text-align: right; width: 325px; padding-bottom: 5px; }
+  .d-head-right p { font-size: 15px; line-height: 1.55; color: #6D675A; margin-bottom: 12px; }
+  .d-link { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #1F342C; padding-bottom: 4px; }
+  .d-link svg { width: 15px; height: 15px; }
+  .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .room-img { height: 306px; border-radius: 10px; overflow: hidden; position: relative; background: #ddd; }
+  .room-img img { width: 100%; height: 100%; object-fit: cover; }
+  .room-tag { position: absolute; left: 14px; top: 14px; background: rgba(248,244,236,.94); color: #1F342C; border-radius: 3px; padding: 7px 10px; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; font-weight: 600; }
+  .room-body { padding: 19px 4px 0; }
+  .room-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .room-row h3 { font-family: 'Prata', serif; font-weight: 400; font-size: 25px; color: #1F342C; }
+  .room-price { font-size: 15px; font-weight: 600; white-space: nowrap; color: #1F342C; }
+  .room-price span { font-weight: 400; font-size: 13px; color: #857C6C; }
+  .room-meta { display: flex; gap: 9px; align-items: center; margin-top: 11px; font-size: 13px; color: #7C7364; }
+  .room-meta i { display: inline-block; width: 3px; height: 3px; background: #A69D8D; border-radius: 50%; }
+  .room-desc { font-size: 14px; line-height: 1.55; color: #5F5A4F; margin-top: 12px; }
+  .d-foot {
+    margin-top: 31px; padding-top: 20px; border-top: 1px solid #D9D0C2;
+    display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #7C7364;
+  }
+  .d-foot b { font-weight: 600; color: #1F342C; }
+  .d-dots { display: flex; gap: 7px; }
+  .d-dots span { width: 7px; height: 7px; border-radius: 50%; background: #CCC2B2; }
+  .d-dots span:first-child { background: #1F342C; }
+  .d-extra {
+    margin-top: 26px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: stretch;
+  }
+  .d-extra-img { height: 208px; border-radius: 10px; overflow: hidden; }
+  .d-extra-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+  .d-extra-copy {
+    border: 1px solid #D9D0C2; border-radius: 10px; padding: 22px 26px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .d-extra-copy h3 { font-family: 'Prata', serif; font-weight: 400; font-size: 27px; color: #1F342C; }
+  .d-extra-list { display: flex; gap: 14px; flex-wrap: wrap; }
+  .d-extra-list span { font-size: 13px; color: #5F5A4F; display: inline-flex; align-items: center; gap: 8px; }
+  .d-extra-list span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #B6502E; }
+
+  @media (max-width: 480px) {
+    .screen { height: 844px; }
+    #cover { background: #F3EEE4; }
+    .nav { top: 22px; left: 20px; right: 20px; }
+    .brand { font-size: 19px; gap: 9px; }
+    .brand svg { width: 25px; height: 25px; }
+    .nav-links, .nav-phone { display: none; }
+    .btn-ghost { padding: 10px 15px; font-size: 12px; }
+    #cover .bg { object-position: 58% center; height: 316px; }
+    #cover .shade {
+      height: 316px; inset: 0 0 auto 0;
+      background:
+        linear-gradient(180deg, rgba(14,26,21,.48) 0%, rgba(14,26,21,.04) 48%, rgba(243,238,228,0) 73%, #F3EEE4 100%);
+    }
+    #cover .hero-copy { left: 20px; right: 20px; top: 300px; width: auto; color: #1F342C; }
+    .over-line { color: #A24D2E; font-size: 10px; letter-spacing: .14em; margin-bottom: 14px; gap: 9px; }
+    .over-line::before { width: 24px; background: #A24D2E; }
+    #cover .hero-copy h1 { font-size: 45px; line-height: 1.02; color: #1F342C; }
+    #cover .hero-copy p { margin-top: 14px; width: auto; font-size: 14px; line-height: 1.5; color: #5F5A4F; }
+    .scroll-note { display: none; }
+    .booking {
+      left: 20px; right: 20px; bottom: 24px; padding: 10px; border-radius: 13px;
+      grid-template-columns: 1fr 1fr; gap: 0; background: #fff;
+    }
+    .b-cell { padding: 12px 10px 13px; border-right: 0; border-bottom: 1px solid #E5DDD0; }
+    .b-cell:nth-child(odd) { border-right: 1px solid #E5DDD0; }
+    .b-cell:nth-child(4) { border-right: 0; }
+    .b-label { font-size: 9px; letter-spacing: .12em; }
+    .b-value { font-size: 14px; }
+    .b-value svg { width: 13px; height: 13px; }
+    .b-sub { font-size: 10px; }
+    .b-btn { grid-column: 1 / -1; margin-top: 10px; min-height: 48px; font-size: 14px; border-radius: 8px; }
+    #detail { height: auto; padding: 34px 20px 40px; }
+    .d-head { display: block; margin-bottom: 22px; }
+    .d-head h2 { font-size: 32px; }
+    .d-head-right { text-align: left; width: auto; margin-top: 14px; }
+    .rooms { grid-template-columns: 1fr; gap: 26px; }
+    .room-img { height: 230px; }
+    .d-foot { display: none; }
+    .d-extra { grid-template-columns: 1fr; margin-top: 26px; }
+    .d-extra-copy { gap: 16px; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+  <section id="cover" class="screen">
+    <img class="bg" src="../assets/photos/source/hotel-hero.jpg" alt="Домик на берегу горного озера">
+    <div class="shade"></div>
+
+    <header class="nav">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2L20 12L30 16L20 20L16 30L12 20L2 16L12 12L16 2Z" stroke="white" stroke-width="1.4"/>
+          <circle cx="16" cy="16" r="3" fill="white"/>
+        </svg>
+        ЛЕСНАЯ 12
+      </div>
+      <nav class="nav-links" aria-label="Навигация отеля">
+        <span>Отель</span><span>Домики</span><span>Впечатления</span><span>Маршрут</span><span>Контакты</span>
+      </nav>
+      <div class="nav-right">
+        <span class="nav-phone">+7 (900) 000-12-12</span>
+        <span class="btn-ghost">Забронировать</span>
+      </div>
+    </header>
+
+    <div class="hero-copy">
+      <div class="over-line">Загородный отель · Карелия</div>
+      <h1>Тишина,<br>которую слышно</h1>
+      <p>Четырнадцать домиков на берегу лесного озера. Завтраки с местными продуктами, баня на дровах и прогулки без расписания.</p>
+    </div>
+    <div class="scroll-note">Листайте вниз</div>
+
+    <div class="booking">
+      <div class="b-cell">
+        <span class="b-label">Заезд</span>
+        <span class="b-value">14 июня, пт
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        </span>
+        <span class="b-sub">с 15:00</span>
+      </div>
+      <div class="b-cell">
+        <span class="b-label">Выезд</span>
+        <span class="b-value">17 июня, пн
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        </span>
+        <span class="b-sub">до 12:00</span>
+      </div>
+      <div class="b-cell">
+        <span class="b-label">Гости</span>
+        <span class="b-value">2 взрослых
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+        <span class="b-sub">без детей</span>
+      </div>
+      <div class="b-cell">
+        <span class="b-label">Домик</span>
+        <span class="b-value">Лесной люкс
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+        <span class="b-sub">42 м² · камин</span>
+      </div>
+      <div style="display:flex; padding:6px 0 6px 10px;">
+        <div class="b-btn">Проверить даты
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="detail" class="screen">
+    <div class="d-head">
+      <div>
+        <div class="d-eyebrow">Размещение</div>
+        <h2>Домики у самого озера</h2>
+      </div>
+      <div class="d-head-right">
+        <p>Каждый домик стоит отдельно — вас не видно и не слышно соседей. В стоимость входит завтрак и баня по записи.</p>
+        <span class="d-link">Все домики
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </div>
+    <div class="rooms">
+      <article>
+        <div class="room-img">
+          <img src="../assets/photos/final/hotel-room.jpg" alt="Спальня в домике Лесной люкс">
+          <span class="room-tag">Выбор гостей</span>
+        </div>
+        <div class="room-body">
+          <div class="room-row"><h3>Лесной люкс</h3><div class="room-price">12 400 ₽ <span>/ ночь</span></div></div>
+          <div class="room-meta"><span>2 гостя</span><i></i><span>42 м²</span><i></i><span>панорамное окно</span></div>
+          <p class="room-desc">Просторный домик с камином, террасой и видом на воду. Идеален для спокойных выходных вдвоём.</p>
+        </div>
+      </article>
+      <article>
+        <div class="room-img">
+          <img src="../assets/photos/source/hotel-hero.jpg" style="object-position: 68% center;" alt="Домик у воды">
+          <span class="room-tag">У воды</span>
+        </div>
+        <div class="room-body">
+          <div class="room-row"><h3>Домик на пирсе</h3><div class="room-price">15 800 ₽ <span>/ ночь</span></div></div>
+          <div class="room-meta"><span>2–3 гостя</span><i></i><span>54 м²</span><i></i><span>собственный пирс</span></div>
+          <p class="room-desc">Стоит прямо над водой: утром можно выйти с чашкой кофе на пирс и встретить туман над озером.</p>
+        </div>
+      </article>
+      <article>
+        <div class="room-img">
+          <img src="../assets/photos/final/hotel-sunset.jpg" alt="Закат над сосновым лесом">
+          <span class="room-tag">Для семьи</span>
+        </div>
+        <div class="room-body">
+          <div class="room-row"><h3>Дом в соснах</h3><div class="room-price">18 200 ₽ <span>/ ночь</span></div></div>
+          <div class="room-meta"><span>до 4 гостей</span><i></i><span>68 м²</span><i></i><span>две спальни</span></div>
+          <p class="room-desc">Двухэтажный дом в глубине леса с большой кухней-гостиной и печью. Подходит для семьи или друзей.</p>
+        </div>
+      </article>
+    </div>
+    <div class="d-foot">
+      <div><b>Минимальное бронирование</b> — 2 ночи · завтрак включён · трансфер из города по запросу</div>
+      <div class="d-dots"><span></span><span></span><span></span></div>
+    </div>
+    <div class="d-extra">
+      <div class="d-extra-img"><img src="../assets/photos/source/hotel-forest.jpg" alt="Сосновый лес вокруг отеля"></div>
+      <div class="d-extra-copy">
+        <h3>День, в котором ничего не нужно планировать</h3>
+        <div class="d-extra-list">
+          <span>Баня на дровах</span>
+          <span>Завтраки из локальных продуктов</span>
+          <span>Лодки и сапборды</span>
+          <span>Тропы по берегу</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

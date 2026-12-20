@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нить — марка одежды</title>
+<link rel="stylesheet" href="mock-base.css">
+<style>
+  :root { --cream: #F2ECE4; --wine: #5B2630; --ink: #241719; --muted: #897874; --sand: #D9C8B9; }
+  body { font-family: 'Golos Text', sans-serif; background: var(--cream); color: var(--ink); }
+  .serif { font-family: 'Prata', serif; font-weight: 400; }
+  #cover { background: var(--wine); color: var(--cream); }
+  .left-panel { position: absolute; left: 0; top: 0; bottom: 0; width: 630px; background: var(--wine); z-index: 2; }
+  .left-panel::after { content: ''; position: absolute; right: 0; top: 0; width: 1px; height: 100%; background: rgba(255,255,255,.16); }
+  .photo { position: absolute; left: 630px; right: 0; top: 0; bottom: 0; overflow: hidden; background: #A8B4C2; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 24%; }
+  .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,19,23,.24) 0%, rgba(31,19,23,0) 24%, rgba(31,19,23,0) 70%, rgba(31,19,23,.34) 100%); }
+  .nav { position: absolute; z-index: 5; left: 56px; right: 56px; top: 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; color: var(--cream); }
+  .nav-left { display: flex; align-items: center; gap: 44px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Prata', serif; font-size: 29px; letter-spacing: .12em; }
+  .brand svg { width: 31px; height: 31px; }
+  .nav-links { display: flex; gap: 27px; font-size: 14px; color: #EADCD5; }
+  .nav-links span:first-child { color: #fff; border-bottom: 1px solid rgba(255,255,255,.75); padding-bottom: 5px; }
+  .nav-right { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+  .nav-icon { width: 37px; height: 37px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); display: grid; place-items: center; }
+  .nav-icon svg { width: 16px; height: 16px; }
+  .cart-count { width: 22px; height: 22px; border-radius: 50%; background: var(--cream); color: var(--wine); display: inline-grid; place-items: center; font-size: 11px; font-weight: 600; margin-left: 6px; }
+  .hero { position: absolute; z-index: 4; left: 56px; top: 179px; width: 548px; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: #D8BEB8; margin-bottom: 24px; }
+  .eyebrow::before { content: ''; width: 32px; height: 1px; background: #D8BEB8; }
+  .hero h1 { font-family: 'Prata', serif; font-weight: 400; font-size: 70px; line-height: 1.07; letter-spacing: -.025em; }
+  .hero h1 span { color: #D9C0B8; }
+  .hero p { margin-top: 26px; font-size: 17px; line-height: 1.62; color: #E4D0CC; width: 415px; }
+  .hero-actions { display: flex; align-items: center; gap: 25px; margin-top: 34px; }
+  .btn-cream { background: var(--cream); color: var(--wine); border-radius: 100px; padding: 17px 26px; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+  .btn-cream svg { width: 17px; height: 17px; }
+  .text-link { font-size: 15px; border-bottom: 1px solid rgba(242,236,228,.65); padding-bottom: 4px; }
+  .hero-meta { display: flex; gap: 0; margin-top: 69px; padding-top: 24px; border-top: 1px solid rgba(242,236,228,.22); width: 515px; }
+  .meta-item { flex: 1; padding-right: 14px; }
+  .meta-item b { font-family: 'Prata', serif; font-weight: 400; font-size: 20px; display: block; color: #fff; }
+  .meta-item span { font-size: 11px; color: #D1B9B4; display: block; margin-top: 4px; }
+  .look-tag { position: absolute; z-index: 6; right: 38px; bottom: 44px; width: 292px; background: var(--cream); color: var(--ink); border-radius: 14px; padding: 15px 16px 15px 19px; display: flex; align-items: center; gap: 13px; box-shadow: 0 24px 55px rgba(25,12,15,.3); }
+  .look-num { font-family: 'Prata', serif; font-size: 27px; color: var(--wine); padding-right: 13px; border-right: 1px solid #D9CEC3; line-height: 1; }
+  .look-tag b { display: block; font-size: 14px; font-weight: 600; }
+  .look-tag span { display: block; font-size: 11px; color: #857470; margin-top: 3px; }
+  .look-tag .look-go { margin-left: auto; margin-top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; flex: 0 0 auto; }
+  .look-tag .look-go svg { width: 15px; height: 15px; }
+  .side-note { position: absolute; z-index: 5; left: 670px; top: 132px; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: .18em; writing-mode: vertical-rl; display: flex; align-items: center; gap: 12px; }
+  .side-note::after { content: ''; width: 1px; height: 48px; background: rgba(255,255,255,.7); }
+
+  #detail { background: var(--cream); padding: 48px 56px 42px; }
+  .d-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
+  .d-label { font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: var(--wine); font-weight: 600; margin-bottom: 11px; }
+  .d-head h2 { font-family: 'Prata', serif; font-weight: 400; font-size: 53px; line-height: 1.06; letter-spacing: -.022em; }
+  .d-right { width: 340px; padding-bottom: 3px; }
+  .d-right p { font-size: 14px; line-height: 1.58; color: #746461; margin-bottom: 11px; }
+  .d-link { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+  .d-link svg { width: 14px; height: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 19px; }
+  .product-img { height: 338px; border-radius: 13px; overflow: hidden; position: relative; background: #D6CEC5; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; }
+  .product:nth-child(1) .product-img img { object-position: 42% 24%; }
+  .product:nth-child(2) .product-img { background: #E4D9CA; }
+  .product:nth-child(2) .product-img img { object-position: center 44%; }
+  .product:nth-child(3) .product-img { background: #D6CABD; }
+  .product:nth-child(3) .product-img img { object-position: 58% center; }
+  .product:nth-child(4) .product-img { background: #E9E2D9; }
+  .product:nth-child(4) .product-img img { object-position: 38% center; }
+  .p-tag { position: absolute; left: 12px; top: 12px; background: rgba(242,236,228,.92); color: var(--wine); border-radius: 100px; padding: 7px 11px; font-size: 10px; font-weight: 600; letter-spacing: .02em; }
+  .p-body { padding: 16px 3px 0; }
+  .p-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .p-row h3 { font-family: 'Prata', serif; font-weight: 400; font-size: 23px; line-height: 1.2; }
+  .p-price { font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .p-sub { font-size: 12px; color: #8A7873; margin-top: 6px; }
+  .p-sizes { display: flex; gap: 6px; margin-top: 12px; }
+  .p-sizes span { width: 29px; height: 25px; display: grid; place-items: center; border: 1px solid #D8CCC0; border-radius: 5px; font-size: 10px; color: #6F5D59; }
+  .p-sizes span:first-child { border-color: var(--ink); color: var(--ink); }
+  .perks { margin-top: 22px; border: 1px solid #D7CABD; border-radius: 15px; padding: 17px 21px; display: flex; align-items: center; justify-content: space-between; }
+  .perk { display: flex; align-items: center; gap: 11px; font-size: 13px; color: #4F3C39; }
+  .perk-icon { width: 31px; height: 31px; border-radius: 50%; background: #E9DED1; display: grid; place-items: center; color: var(--wine); flex: 0 0 auto; }
+  .perk-icon svg { width: 15px; height: 15px; }
+  .perks-btn { background: var(--wine); color: #fff; border-radius: 100px; padding: 12px 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .lookbook { margin-top: 22px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; height: 190px; }
+  .lookbook-photo { border-radius: 15px; overflow: hidden; background: #A99A91; }
+  .lookbook-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+  .lookbook-copy { border-radius: 15px; background: var(--wine); color: var(--cream); padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  .lookbook-copy h3 { font-family: 'Prata', serif; font-weight: 400; font-size: 26px; line-height: 1.18; }
+  .lookbook-copy span { font-size: 12px; color: #D8BEB8; }
+
+  @media (max-width: 480px) {
+    #cover { height: 844px; background: var(--wine); }
+    .left-panel { width: 100%; height: 100%; }
+    .left-panel::after { display: none; }
+    .nav { left: 20px; right: 20px; top: 15px; height: 48px; }
+    .nav-left { gap: 0; }
+    .brand { font-size: 23px; gap: 8px; }
+    .brand svg { width: 25px; height: 25px; }
+    .nav-links, .nav-icon { display: none; }
+    .nav-right { font-size: 12px; }
+    .hero { left: 20px; right: 20px; top: 88px; width: auto; }
+    .eyebrow { font-size: 9px; letter-spacing: .14em; margin-bottom: 15px; gap: 9px; }
+    .eyebrow::before { width: 22px; }
+    .hero h1 { font-size: 41px; line-height: 1.08; }
+    .hero p { font-size: 14px; line-height: 1.5; width: 100%; max-width: 330px; margin-top: 15px; }
+    .hero-actions { margin-top: 19px; gap: 17px; }
+    .btn-cream { padding: 14px 19px; font-size: 13px; }
+    .text-link { font-size: 13px; }
+    .hero-meta, .side-note { display: none; }
+    .left-panel { height: 70%; }
+    .photo { z-index: 3; left: 20px; right: 20px; top: 392px; bottom: 95px; border-radius: 19px; }
+    .photo img { object-position: 42% 22%; }
+    .photo::after { background: linear-gradient(180deg, rgba(31,19,23,.14) 0%, rgba(31,19,23,0) 35%, rgba(31,19,23,.35) 100%); }
+    .look-tag { left: 20px; right: 20px; bottom: 22px; width: auto; padding: 11px 12px 11px 15px; border-radius: 13px; }
+    .look-num { font-size: 22px; padding-right: 11px; }
+    .look-tag b { font-size: 13px; }
+    .look-tag span { font-size: 10px; }
+    #detail { height: auto; padding: 34px 20px 40px; }
+    .d-head { display: block; margin-bottom: 20px; }
+    .d-head h2 { font-size: 34px; }
+    .d-right { margin-top: 13px; width: auto; }
+    .d-right p { margin-bottom: 10px; font-size: 13px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 22px 12px; }
+    .product-img { height: 210px; }
+    .p-row { display: block; }
+    .p-row h3 { font-size: 18px; }
+    .p-price { display: block; margin-top: 6px; font-size: 14px; }
+    .p-sub { font-size: 10px; }
+    .p-sizes { gap: 4px; margin-top: 9px; }
+    .p-sizes span { width: 25px; height: 23px; font-size: 9px; }
+    .p-sizes span:nth-child(n+4) { display: none; }
+    .perks { display: none; }
+    .lookbook { grid-template-columns: 1fr; height: auto; gap: 12px; margin-top: 22px; }
+    .lookbook-photo { height: 190px; }
+    .lookbook-copy { gap: 15px; }
+  }
+</style>
+</head>
+<body>
+  <section id="cover" class="screen">
+    <div class="left-panel"></div>
+    <div class="photo"><img src="../assets/photos/final/fashion-coat.jpg" alt="Женское пальто из новой коллекции Нити"></div>
+    <div class="side-note">Lookbook 2026</div>
+    <header class="nav">
+      <div class="nav-left">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 7c8 4 12 3 20 0M6 25c8-4 12-3 20 0M11 7c8 0 11 5 10 9-1 5-5 5-5 9M21 7c-8 0-11 5-10 9 1 5 5 5 5 9" stroke="#F2ECE4" stroke-width="1.35" stroke-linecap="round"/></svg>
+          НИТЬ
+        </div>
+        <nav class="nav-links" aria-label="Навигация"><span>Коллекции</span><span>Магазин</span><span>О бренде</span><span>Доставка</span></nav>
+      </div>
+      <div class="nav-right">
+        <span>Корзина <span class="cart-count">2</span></span>
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="eyebrow">Новая коллекция · Весна–лето 2026</div>
+      <h1>Форма, которая <span>остаётся с вами</span></h1>
+      <p>Продуманные вещи из натуральных тканей. Шьём небольшими партиями в Санкт-Петербурге, чтобы одежда жила в гардеробе не один сезон.</p>
+      <div class="hero-actions">
+        <span class="btn-cream">Смотреть коллекцию
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="text-link">О бренде</span>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><b>Натуральные</b><span>ткани: шерсть, лён, хлопок</span></div>
+        <div class="meta-item"><b>Локальный пошив</b><span>небольшие партии в России</span></div>
+        <div class="meta-item"><b>Примерка</b><span>перед оплатой при получении</span></div>
+      </div>
+    </div>
+    <div class="look-tag">
+      <span class="look-num">01</span>
+      <div><b>Пальто «Милан»</b><span>100% шерсть · 24 900 ₽</span></div>
+      <span class="look-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </section>
+
+  <section id="detail" class="screen">
+    <div class="d-head">
+      <div>
+        <div class="d-label">Капсула «Тишина»</div>
+        <h2>Вещи, которые легко сочетать</h2>
+      </div>
+      <div class="d-right">
+        <p>Четыре предмета, из которых собирается гардероб на каждый день. Спокойные оттенки, честные составы и посадка, проверенная на примерках.</p>
+        <span class="d-link">Вся коллекция
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="product">
+        <div class="product-img"><span class="p-tag">100% шерсть</span><img src="../assets/photos/final/fashion-coat.jpg" alt="Пальто Милан"></div>
+        <div class="p-body">
+          <div class="p-row"><h3>Пальто «Милан»</h3><span class="p-price">24 900 ₽</span></div>
+          <div class="p-sub">Двубортное · свободная посадка</div>
+          <div class="p-sizes"><span>XS</span><span>S</span><span>M</span><span>L</span></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="product-img"><span class="p-tag">Хлопок</span><img src="../assets/photos/final/fashion-knit.jpg" alt="Пончо Песок"></div>
+        <div class="p-body">
+          <div class="p-row"><h3>Пончо «Песок»</h3><span class="p-price">9 800 ₽</span></div>
+          <div class="p-sub">Вязаное · один размер</div>
+          <div class="p-sizes"><span>OS</span><span>S/M</span><span>L/XL</span></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="product-img"><span class="p-tag">Лён и вискоза</span><img src="../assets/photos/final/fashion-rack.jpg" alt="Костюм Графит"></div>
+        <div class="p-body">
+          <div class="p-row"><h3>Костюм «Графит»</h3><span class="p-price">21 500 ₽</span></div>
+          <div class="p-sub">Жакет и брюки · мягкая линия</div>
+          <div class="p-sizes"><span>XS</span><span>S</span><span>M</span><span>L</span></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="product-img"><span class="p-tag">Лён</span><img src="../assets/photos/source/fashion-4.jpg" alt="Рубашка Белый лён"></div>
+        <div class="p-body">
+          <div class="p-row"><h3>Рубашка «Лён»</h3><span class="p-price">8 900 ₽</span></div>
+          <div class="p-sub">Свободный крой · перламутровые пуговицы</div>
+          <div class="p-sizes"><span>XS</span><span>S</span><span>M</span><span>L</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="perks">
+      <div class="perk"><span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h11v11H3zM14 9h4l3 3v5h-7M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span>Бесплатная доставка от 15 000 ₽</div>
+      <div class="perk"><span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></span>Обмен размера в течение 14 дней</div>
+      <span class="perks-btn">Перейти в магазин</span>
+    </div>
+    <div class="lookbook">
+      <div class="lookbook-photo"><img src="../assets/photos/source/fashion-3.jpg" alt="Образ из коллекции Нити"></div>
+      <div class="lookbook-copy">
+        <h3>Готовые образы для города и путешествий</h3>
+        <span>Собрали сочетания из вещей капсулы — смотрите в разделе «Образы» →</span>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
