@@ -13,6 +13,12 @@ npm run preview
 
 Откройте [http://127.0.0.1:4173](http://127.0.0.1:4173).
 
+## Ссылки проекта
+
+- **Репозиторий GitHub:** [github.com/popakaki/versta-agency](https://github.com/popakaki/versta-agency)
+- **Опубликованный сайт (GitHub Pages):** [popakaki.github.io/versta-agency](https://popakaki.github.io/versta-agency/)
+- GitHub Pages настроен на ветку `main`, корень репозитория; файл `.nojekyll` отключает обработку Jekyll, чтобы статика публиковалась без изменений.
+
 Для публикации достаточно выложить на любой статический хостинг (GitHub Pages, Netlify, Vercel, Cloudflare Pages, nginx) файлы из корня проекта, кроме `src/`, `scripts/`, `mockups/`, `node_modules/` и `.impeccable/`. Сборка не требует бэкенда.
 
 ## Что внутри
