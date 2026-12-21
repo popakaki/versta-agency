@@ -243,7 +243,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="identity-title">Айдентика —<br>это система</h2>
-          <p id="identityHint">Digital Identity Brand — это восемь элементов, которые работают как один организм. Наведите курсор на элемент — появится перевод на русский. На сенсорном экране коснитесь элемента.</p>
+          <p id="identityHint">Digital Identity Brand — это восемь элементов, которые работают как один организм. Наведите курсор на центр или любой элемент — появится перевод на русский. На сенсорном экране коснитесь элемента.</p>
         </div>
         <div class="identity-map">
           <svg class="identity-orbit" viewBox="0 0 1160 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -264,11 +264,17 @@
               <path d="M455.5 225.5 Q428.4 162.2 365.1 135.1" marker-end="url(#identityArrow)"/>
             </g>
           </svg>
-          <div class="identity-hub">
+          <button class="identity-hub" type="button" aria-pressed="false" aria-label="Digital Identity Brand — Цифровая айдентика бренда" aria-describedby="identityHint">
             <!-- Слот для логотипа свободен: утверждённый знак добавим сюда после согласования. -->
-            <strong class="identity-hub__title">Digital<br>Identity<br><span>Brand</span></strong>
-            <span class="identity-hub__sub">цифровая айдентика</span>
-          </div>
+            <span class="identity-hub__titles" aria-hidden="true">
+              <strong class="identity-hub__title identity-hub__title--en" lang="en">Digital<br>Identity<br><span>Brand</span></strong>
+              <strong class="identity-hub__title identity-hub__title--ru" lang="ru">Цифровая<br>айдентика<br><span>бренда</span></strong>
+            </span>
+            <span class="identity-hub__subs" aria-hidden="true">
+              <span class="identity-hub__sub identity-hub__sub--ru" lang="ru">цифровая айдентика</span>
+              <span class="identity-hub__sub identity-hub__sub--en" lang="en">Digital Identity Brand</span>
+            </span>
+          </button>
           <div class="identity-nodes" role="group" aria-label="Восемь элементов айдентики">
             <button class="identity-node identity-node--top" type="button" aria-pressed="false" aria-label="Communication — Коммуникация" aria-describedby="identityHint">
               <span class="identity-node__icon identity-node__icon--blue" aria-hidden="true">{{icon:messages-square}}</span>

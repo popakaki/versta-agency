@@ -330,7 +330,7 @@
   }
 
   /* ---------- Digital Identity Brand: переводы по наведению и нажатию ---------- */
-  const identityNodes = Array.from(doc.querySelectorAll('.identity-node'));
+  const identityNodes = Array.from(doc.querySelectorAll('.identity-hub, .identity-node'));
   if (identityNodes.length) {
     const setIdentityActive = (target) => {
       identityNodes.forEach((node) => {

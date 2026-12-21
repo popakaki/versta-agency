@@ -38,7 +38,7 @@ node "$HOME\.dsh\skills\design-taste-frontend\scripts\copy-lint.mjs" index.html 
 - hover-подъём карточек включён только внутри `@media (hover: hover) and (pointer: fine)`;
 - добавлен `@media (prefers-reduced-motion: reduce)` — карточки и кнопки перестают двигаться;
 - у галерей появились `meta description`, а декоративная иконка в шапке скрыта от скринридеров (`aria-hidden`), чтобы ссылка не озвучивалась дважды.
-- в секции Digital Identity Brand подписи узлов меняются на русские по hover и `:focus-visible`, на сенсорных экранах — по нажатию; предусмотрены `aria-label` с обоими языками, `aria-pressed`, снятие закрепления по Escape и `prefers-reduced-motion`.
+- в секции Digital Identity Brand подписи узлов и центральный круг меняются на русские по hover и `:focus-visible` (центр — «Digital Identity Brand → Цифровая айдентика бренда»), на сенсорных экранах — по нажатию; предусмотрены `aria-label` с обоими языками, `aria-pressed`, снятие закрепления по Escape и `prefers-reduced-motion`.
 
 Остаются advisory-находки, не являющиеся дефектами:
 

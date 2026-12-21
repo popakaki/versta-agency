@@ -242,6 +242,31 @@ async function saveShot(page, filename, fullPage = true) {
     ru: getComputedStyle(node.querySelector('.identity-node__ru')).opacity,
     ruText: node.querySelector('.identity-node__ru').textContent.trim(),
   }));
+  const hubState = () => page.locator('.identity-hub').evaluate((node) => ({
+    active: node.classList.contains('is-active'),
+    pressed: node.getAttribute('aria-pressed'),
+    en: getComputedStyle(node.querySelector('.identity-hub__title--en')).opacity,
+    ru: getComputedStyle(node.querySelector('.identity-hub__title--ru')).opacity,
+    ruText: node.querySelector('.identity-hub__title--ru').innerText.replace(/\s+/g, ' ').trim(),
+    enText: node.querySelector('.identity-hub__title--en').innerText.replace(/\s+/g, ' ').trim(),
+    subEn: getComputedStyle(node.querySelector('.identity-hub__sub--en')).opacity,
+    subRu: getComputedStyle(node.querySelector('.identity-hub__sub--ru')).opacity,
+  }));
+
+  // Наведение на центр тоже переводит надпись и меняет подпись на английский оригинал.
+  await page.locator('.identity-hub').hover();
+  await page.waitForTimeout(300);
+  const hubHover = await hubState();
+  if (hubHover.en !== '0' || hubHover.ru !== '1' || hubHover.ruText !== 'Цифровая айдентика бренда' || hubHover.subEn !== '1' || hubHover.subRu !== '0') {
+    logIssue('identity hub', `hover translation failed: ${JSON.stringify(hubHover)}`);
+  }
+  await saveShot(page, 'identity-hub-hover.png', false);
+  await page.mouse.move(20, 160);
+  await page.waitForTimeout(300);
+  const hubLeft = await hubState();
+  if (hubLeft.en !== '1' || hubLeft.ru !== '0' || hubLeft.subEn !== '0' || hubLeft.subRu !== '1') {
+    logIssue('identity hub', `label did not return after mouse leave: ${JSON.stringify(hubLeft)}`);
+  }
 
   // Hover переводит подпись на русский и возвращает английскую после ухода курсора.
   await page.locator('.identity-node--top').hover();
@@ -290,7 +315,7 @@ async function saveShot(page, filename, fullPage = true) {
   await page.waitForTimeout(250);
   const identityPreset = await page.locator('#service').inputValue();
   if (identityPreset !== 'Дизайн и брендинг') logIssue('identity', `CTA preset failed: '${identityPreset}'`);
-  console.log('IDENTITY', JSON.stringify({ ...identityInfo, hovered: hovered.ruText, pinned: pinned.ruText, keyboard: focused.ruText, preset: identityPreset }));
+  console.log('IDENTITY', JSON.stringify({ ...identityInfo, hubHovered: hubHover.ruText, hovered: hovered.ruText, pinned: pinned.ruText, keyboard: focused.ruText, preset: identityPreset }));
   await context.close();
 }
 
@@ -470,7 +495,21 @@ for (const [w, h, name] of [[1024, 768, 'tablet-1024'], [768, 1024, 'tablet-768'
   await page.locator('.identity-node--top').tap();
   await page.waitForTimeout(250);
   if (await page.locator('.identity-node--top').evaluate((node) => node.classList.contains('is-active'))) logIssue('identity mobile', 'second tap did not reset translation');
-  console.log('IDENTITY MOBILE', JSON.stringify({ ...mobileIdentity, tapped: mobileTapped.ruText }));
+  await page.locator('.identity-hub').tap();
+  await page.waitForTimeout(300);
+  const mobileHubTapped = await page.locator('.identity-hub').evaluate((node) => ({
+    active: node.classList.contains('is-active'),
+    pressed: node.getAttribute('aria-pressed'),
+    ru: getComputedStyle(node.querySelector('.identity-hub__title--ru')).opacity,
+    ruText: node.querySelector('.identity-hub__title--ru').innerText.replace(/\s+/g, ' ').trim(),
+  }));
+  if (!mobileHubTapped.active || mobileHubTapped.pressed !== 'true' || mobileHubTapped.ru !== '1' || mobileHubTapped.ruText !== 'Цифровая айдентика бренда') {
+    logIssue('identity mobile', `hub tap translation failed: ${JSON.stringify(mobileHubTapped)}`);
+  }
+  await page.locator('.identity-hub').tap();
+  await page.waitForTimeout(250);
+  if (await page.locator('.identity-hub').evaluate((node) => node.classList.contains('is-active'))) logIssue('identity mobile', 'second hub tap did not reset translation');
+  console.log('IDENTITY MOBILE', JSON.stringify({ ...mobileIdentity, tapped: mobileTapped.ruText, hubTapped: mobileHubTapped.ruText }));
 
   // Mobile 3D studio.
   await page.evaluate(() => {
