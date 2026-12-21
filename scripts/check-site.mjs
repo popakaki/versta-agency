@@ -311,7 +311,7 @@ async function saveShot(page, filename, fullPage = true) {
   await page.waitForTimeout(500);
   await saveShot(page, 'three-desktop.png', false);
   const firstModel = await page.locator('#modelName').textContent();
-  if (firstModel !== 'Наборная форма') logIssue('three-d', `unexpected first model: ${firstModel}`);
+  if (firstModel !== 'Цифровая доска') logIssue('three-d', `unexpected first model: ${firstModel}`);
   const readyState = await page.evaluate(() => ({
     cardClass: document.querySelector('#threeViewer').className,
     loadingHidden: document.querySelector('#viewerLoading').hidden,
@@ -322,12 +322,12 @@ async function saveShot(page, filename, fullPage = true) {
   if (!readyState.cardClass.includes('is-ready') || !readyState.loadingHidden || readyState.busy !== 'false') {
     logIssue('three-d', `unexpected ready state: ${JSON.stringify(readyState)}`);
   }
-  if (!readyState.download || !readyState.download.includes('/assets/models/forma.glb')) {
+  if (!readyState.download || !readyState.download.includes('/assets/models/board.glb')) {
     logIssue('three-d', `unexpected download href: ${readyState.download}`);
   }
   if (Number(readyState.canvasOpacity) < 0.9) logIssue('three-d', `canvas opacity is ${readyState.canvasOpacity}`);
 
-  const expectedNames = { layers: 'Слои сайта', orbita: 'Орбита', forma: 'Наборная форма' };
+  const expectedNames = { layers: 'Слои сайта', orbita: 'Орбита', board: 'Цифровая доска' };
   for (const [slug, expectedName] of Object.entries(expectedNames)) {
     await page.locator(`[data-model-tab="${slug}"]`).click();
     await page.waitForFunction(
@@ -379,7 +379,7 @@ async function saveShot(page, filename, fullPage = true) {
   }
 
   // Keyboard tab navigation.
-  await page.locator('#three-tab-forma').focus();
+  await page.locator('#three-tab-board').focus();
   await page.keyboard.press('ArrowRight');
   await page.waitForFunction(
     () => document.querySelector('.viewer-tab[aria-selected="true"]')?.dataset.modelTab === 'layers' && document.querySelector('#threeViewer').classList.contains('is-ready'),

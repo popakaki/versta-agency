@@ -733,14 +733,14 @@
 
         <div class="three-d__stage">
           <div class="viewer-tabs" role="tablist" aria-label="3D-модели">
-            <button class="viewer-tab is-active" type="button" role="tab" id="three-tab-forma" data-model-tab="forma" aria-selected="true" aria-controls="threeViewer">Наборная форма</button>
+            <button class="viewer-tab is-active" type="button" role="tab" id="three-tab-board" data-model-tab="board" aria-selected="true" aria-controls="threeViewer">Цифровая доска</button>
             <button class="viewer-tab" type="button" role="tab" id="three-tab-layers" data-model-tab="layers" aria-selected="false" aria-controls="threeViewer" tabindex="-1">Слои сайта</button>
             <button class="viewer-tab" type="button" role="tab" id="three-tab-orbita" data-model-tab="orbita" aria-selected="false" aria-controls="threeViewer" tabindex="-1">Орбита</button>
           </div>
 
-          <div class="viewer-card" id="threeViewer" role="tabpanel" aria-labelledby="three-tab-forma" aria-busy="true">
-            <img class="viewer-fallback" id="viewerFallback" src="assets/3d/forma-poster.webp" width="1400" height="1050" alt="3D-модель «Наборная форма»: синяя объёмная буква В, лаймовый шар и геометрические блоки на тёмном основании" decoding="async">
-            <canvas class="viewer-canvas" id="threeCanvas" tabindex="0" role="img" aria-label="Интерактивная 3D-модель «Наборная форма». Вращайте перетаскиванием, колесом мыши или стрелками клавиатуры."></canvas>
+          <div class="viewer-card" id="threeViewer" role="tabpanel" aria-labelledby="three-tab-board" aria-busy="true">
+            <img class="viewer-fallback" id="viewerFallback" src="assets/3d/board-poster.webp" width="1400" height="1050" alt="3D-модель «Цифровая доска»: объёмное синее слово dib с лаймовой точкой на светлом планшете, тёмный курсор, лаймовое облако диалога и разноцветные плитки" decoding="async">
+            <canvas class="viewer-canvas" id="threeCanvas" tabindex="0" role="img" aria-label="Интерактивная 3D-модель «Цифровая доска». Вращайте перетаскиванием, колесом мыши или стрелками клавиатуры."></canvas>
             <div class="viewer-hint" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5 3v16h16" />
   <path d="m5 19 6-6" />
@@ -776,10 +776,10 @@
 
           <div class="viewer-meta">
             <div class="viewer-meta__copy">
-              <b id="modelName">Наборная форма</b>
-              <span id="modelDescription">Объёмная буква, архитектурная плита и геометрические модули — визуальный манифест агентства в 3D.</span>
+              <b id="modelName">Цифровая доска</b>
+              <span id="modelDescription">Объёмное слово dib на живой цифровой доске: курсор, облако диалога, модульные плитки и айдентика в одном кадре.</span>
             </div>
-            <a class="btn btn--outline-light btn--sm viewer-download" id="modelDownload" href="assets/models/forma.glb" download="forma.glb"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <a class="btn btn--outline-light btn--sm viewer-download" id="modelDownload" href="assets/models/board.glb" download="board.glb"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 15V3" />
   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <path d="m7 10 5 5 5-5" />

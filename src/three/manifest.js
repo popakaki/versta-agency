@@ -1,10 +1,10 @@
 export const MODEL_META = {
-  forma: {
-    name: 'Наборная форма',
-    file: 'forma.glb',
-    poster: 'forma-poster.webp',
-    description: 'Объёмная буква, архитектурная плита и геометрические модули — визуальный манифест агентства в 3D.',
-    alt: '3D-модель «Наборная форма»: синяя объёмная буква В, лаймовый шар и геометрические блоки на тёмном основании',
+  board: {
+    name: 'Цифровая доска',
+    file: 'board.glb',
+    poster: 'board-poster.webp',
+    description: 'Объёмное слово dib на живой цифровой доске: курсор, облако диалога, модульные плитки и айдентика в одном кадре.',
+    alt: '3D-модель «Цифровая доска»: объёмное синее слово dib с лаймовой точкой на светлом планшете, тёмный курсор, лаймовое облако диалога и разноцветные плитки',
   },
   layers: {
     name: 'Слои сайта',
@@ -22,4 +22,4 @@ export const MODEL_META = {
   },
 };
 
-export const MODEL_ORDER = ['forma', 'layers', 'orbita'];
+export const MODEL_ORDER = ['board', 'layers', 'orbita'];

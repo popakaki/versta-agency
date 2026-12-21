@@ -33,96 +33,166 @@ function addMesh(parent, geometry, material, { p = [0, 0, 0], r = [0, 0, 0], s =
   return mesh;
 }
 
-function roundedRectPoints(x, y, w, h, radius, cornerSegments = 5) {
-  const r = Math.min(radius, w / 2, h / 2);
-  const points = [];
-  const corners = [
-    [x + w - r, y + r, -Math.PI / 2, 0],
-    [x + w - r, y + h - r, 0, Math.PI / 2],
-    [x + r, y + h - r, Math.PI / 2, Math.PI],
-    [x + r, y + r, Math.PI, (3 * Math.PI) / 2],
-  ];
-  for (const [cx, cy, from, to] of corners) {
-    for (let i = 0; i <= cornerSegments; i += 1) {
-      const a = from + ((to - from) * i) / cornerSegments;
-      points.push(new THREE.Vector2(cx + Math.cos(a) * r, cy + Math.sin(a) * r));
-    }
-  }
-  return points;
+function centerGeometryZ(geometry) {
+  geometry.computeBoundingBox();
+  const box = geometry.boundingBox;
+  geometry.translate(0, 0, -(box.min.z + box.max.z) / 2);
+  return geometry;
 }
 
-function createLetterBShape() {
-  // Геометрическая «В»: широкие штрихи, скруглённые чаши и мягкая выемка справа.
+function createRingGeometry(outerRadius, innerRadius, depth, bevel = 0.07) {
   const shape = new THREE.Shape();
-  shape.moveTo(-0.82, -1.5);
-  shape.lineTo(0.5, -1.5);
-  shape.quadraticCurveTo(1.15, -1.5, 1.15, -0.92);
-  shape.lineTo(1.15, -0.42);
-  shape.quadraticCurveTo(1.15, -0.12, 0.92, 0.02);
-  shape.quadraticCurveTo(1.19, 0.14, 1.19, 0.55);
-  shape.lineTo(1.19, 0.9);
-  shape.quadraticCurveTo(1.19, 1.5, 0.5, 1.5);
-  shape.lineTo(-0.82, 1.5);
-  shape.quadraticCurveTo(-1.16, 1.5, -1.16, 1.15);
-  shape.lineTo(-1.16, -1.15);
-  shape.quadraticCurveTo(-1.16, -1.5, -0.82, -1.5);
-  const upper = new THREE.Path(roundedRectPoints(-0.27, 0.18, 0.95, 0.85, 0.35, 5).reverse());
-  const lower = new THREE.Path(roundedRectPoints(-0.27, -1.06, 1.05, 0.89, 0.4, 5).reverse());
-  shape.holes.push(upper, lower);
-  return shape;
+  shape.absarc(0, 0, outerRadius, 0, Math.PI * 2, false);
+  const hole = new THREE.Path();
+  hole.absarc(0, 0, innerRadius, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth,
+    steps: 1,
+    curveSegments: 44,
+    bevelEnabled: true,
+    bevelThickness: bevel,
+    bevelSize: bevel * 0.82,
+    bevelSegments: 3,
+  });
+  return centerGeometryZ(geometry);
 }
 
-function buildFormaModel(materials) {
-  const group = new THREE.Group();
-  group.name = 'NabornayaForma';
-
-  // Тёмное наборное основание.
-  addMesh(group, roundedBox(4.75, 0.42, 3.05, 0.18, 4), materials.base, { p: [0, -1.17, 0] });
-
-  // Светлая архитектурная плита на заднем плане.
-  addMesh(group, roundedBox(1.72, 2.56, 0.58, 0.24, 4), materials.secondary, {
-    p: [-1.26, 0.23, -0.86],
-    r: [0.02, 0.17, -0.045],
-  });
-
-  // Главная объёмная буква «В».
-  const letterGeometry = new THREE.ExtrudeGeometry(createLetterBShape(), {
-    depth: 0.92,
+function createCursorGeometry() {
+  // Классический указатель в локальных координатах: острие в (0, 0), корпус вниз-вправо.
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.lineTo(0, -17.4);
+  shape.lineTo(4.1, -13.6);
+  shape.lineTo(7.2, -20.1);
+  shape.lineTo(10.5, -18.5);
+  shape.lineTo(7.4, -12.2);
+  shape.lineTo(12.8, -12.2);
+  shape.closePath();
+  return new THREE.ExtrudeGeometry(shape, {
+    depth: 4.4,
     steps: 1,
-    curveSegments: 7,
+    curveSegments: 4,
     bevelEnabled: true,
-    bevelThickness: 0.11,
-    bevelSize: 0.07,
+    bevelThickness: 0.72,
+    bevelSize: 0.42,
+    bevelSegments: 3,
+  });
+}
+
+function buildBoardModel(materials) {
+  const group = new THREE.Group();
+  group.name = 'DigitalBoard';
+  const SURFACE = -0.95;
+
+  // Тёмный корпус цифровой доски.
+  addMesh(group, roundedBox(5.25, 0.32, 3.32, 0.19, 4), materials.base, { p: [0, -1.25, 0] });
+  // Светлая рабочая поверхность — «экран» доски.
+  addMesh(group, roundedBox(4.85, 0.14, 2.9, 0.17, 4), materials.secondary, { p: [0, -1.02, 0] });
+
+  // Детали на переднем торце корпуса: индикатор и кнопка.
+  addMesh(group, roundedBox(0.8, 0.045, 0.035, 0.02, 2), materials.accent, {
+    p: [-1.72, -1.25, 1.652],
+    cast: false,
+  });
+  addMesh(group, new THREE.SphereGeometry(0.05, 16, 12), materials.primary, {
+    p: [1.68, -1.25, 1.65],
+    cast: false,
+  });
+
+  // ---- Главный объект: объёмное слово dib ----
+  const word = new THREE.Group();
+  word.name = 'DibWordmark';
+  word.position.set(-0.12, SURFACE + 0.72, -0.3);
+  word.rotation.set(-0.018, -0.075, 0.012);
+  group.add(word);
+
+  const ringGeometry = createRingGeometry(0.715, 0.325, 0.8, 0.07);
+  // d: чаша слева + высокая стойка справа.
+  addMesh(word, ringGeometry, materials.primary, { p: [-1.46, 0.08, 0] });
+  addMesh(word, roundedBox(0.42, 2.06, 0.86, 0.19, 4), materials.primary, { p: [-0.62, 0.32, 0] });
+  // i: стойка и отдельная лаймовая точка-шар.
+  addMesh(word, roundedBox(0.42, 1.42, 0.86, 0.19, 4), materials.primary, { p: [0, 0.09, 0] });
+  addMesh(word, new THREE.SphereGeometry(0.255, 36, 24), materials.accent, {
+    p: [0, 1.12, 0],
+  });
+  // b: высокая стойка слева + чаша справа.
+  addMesh(word, roundedBox(0.42, 2.06, 0.86, 0.19, 4), materials.primary, { p: [0.62, 0.32, 0] });
+  addMesh(word, ringGeometry, materials.primary, { p: [1.46, 0.08, 0] });
+
+  // ---- Модульные плитки айдентики на переднем плане слева ----
+  // Лаймовая и синяя плитки — «данные» и «интерфейс».
+  addMesh(group, roundedBox(0.56, 0.25, 0.56, 0.12, 4), materials.accent, {
+    p: [-1.9, SURFACE + 0.19, 0.6],
+    r: [0, 0.15, 0],
+  });
+  addMesh(group, roundedBox(0.52, 0.31, 0.52, 0.12, 4), materials.primary, {
+    p: [-1.1, SURFACE + 0.155, 0.66],
+    r: [0, -0.12, 0],
+  });
+  // Светлая плитка в тёмной рамке.
+  addMesh(group, roundedBox(0.64, 0.15, 0.64, 0.12, 4), materials.base, {
+    p: [-1.74, SURFACE + 0.075, 1.12],
+    r: [0, 0.08, 0],
+  });
+  addMesh(group, roundedBox(0.44, 0.1, 0.44, 0.08, 3), materials.secondary, {
+    p: [-1.74, SURFACE + 0.2, 1.12],
+    r: [0, 0.08, 0],
+  });
+  // Тёмная плитка с маленьким синим шаром-узлом.
+  addMesh(group, roundedBox(0.5, 0.18, 0.5, 0.11, 3), materials.base, {
+    p: [-1.1, SURFACE + 0.09, 1.12],
+    r: [0, -0.16, 0],
+  });
+  addMesh(group, new THREE.SphereGeometry(0.105, 22, 16), materials.primary, {
+    p: [-1.1, SURFACE + 0.235, 1.12],
+  });
+
+  // ---- Курсор и лаймовая плитка-кнопка справа ----
+  addMesh(group, roundedBox(0.68, 0.25, 0.68, 0.17, 4), materials.accent, {
+    p: [1.98, SURFACE + 0.125, 0.94],
+    r: [0, 0.16, 0],
+  });
+  addMesh(group, new THREE.SphereGeometry(0.105, 22, 16), materials.base, {
+    p: [1.98, SURFACE + 0.28, 0.94],
+    s: [1, 0.55, 1],
+  });
+  const cursor = addMesh(group, createCursorGeometry(), materials.base, {
+    p: [2.02, 0.16, 1.14],
+    r: [0.05, 0.32, -0.08],
+    s: [0.05, 0.05, 0.05],
+  });
+  cursor.name = 'Cursor';
+
+  // ---- Лаймовое облако диалога слева сверху ----
+  const bubble = new THREE.Group();
+  bubble.name = 'DialogBubble';
+  bubble.position.set(-1.58, 1.28, -0.82);
+  bubble.rotation.set(0.07, -0.27, -0.08);
+  group.add(bubble);
+  addMesh(bubble, roundedBox(1.34, 0.86, 0.3, 0.3, 4), materials.accent);
+  const tailShape = new THREE.Shape();
+  tailShape.moveTo(-0.4, -0.24);
+  tailShape.lineTo(-0.62, -0.8);
+  tailShape.lineTo(-0.02, -0.34);
+  tailShape.closePath();
+  const tailGeometry = centerGeometryZ(new THREE.ExtrudeGeometry(tailShape, {
+    depth: 0.24,
+    steps: 1,
+    bevelEnabled: true,
+    bevelThickness: 0.055,
+    bevelSize: 0.045,
     bevelSegments: 2,
-  });
-  letterGeometry.center();
-  addMesh(group, letterGeometry, materials.primary, {
-    p: [0.07, 0.57, 0.24],
-    r: [-0.025, -0.17, -0.018],
-  });
-
-  // Лаймовый шар у правого края.
-  addMesh(group, new THREE.SphereGeometry(0.58, 48, 32), materials.accent, { p: [1.71, -0.34, 0.84] });
-
-  // Светлое кольцо-контрформа слева.
-  addMesh(group, new THREE.TorusGeometry(0.43, 0.135, 18, 56), materials.secondary, {
-    p: [-1.63, -0.38, 0.14],
-    r: [0.18, 0.55, 0.06],
+  }));
+  addMesh(bubble, tailGeometry, materials.accent);
+  [-0.34, 0, 0.34].forEach((x) => {
+    addMesh(bubble, new THREE.SphereGeometry(0.088, 20, 14), materials.base, {
+      p: [x, 0.02, 0.18],
+    });
   });
 
-  // Наборные кубики на переднем плане.
-  addMesh(group, roundedBox(0.62, 0.62, 0.62, 0.2, 4), materials.accent, {
-    p: [-1.58, -0.65, 0.84],
-    r: [0, 0.32, 0],
-  });
-  addMesh(group, roundedBox(0.43, 0.43, 0.43, 0.14, 3), materials.secondary, {
-    p: [-0.98, -0.745, 1.1],
-    r: [0, 0.48, 0],
-  });
-  addMesh(group, roundedBox(0.36, 0.36, 0.36, 0.12, 2), materials.base, {
-    p: [0.9, -0.78, 1.16],
-    r: [0, 0.3, 0],
-  });
+  // ---- Парящий акцент: лаймовый шар-идея ----
+  addMesh(group, new THREE.SphereGeometry(0.3, 32, 22), materials.accent, { p: [1.92, 0.86, -0.96] });
   return group;
 }
 
@@ -255,7 +325,7 @@ function buildOrbitaModel(materials) {
 }
 
 export function buildModel(slug, materials) {
-  if (slug === 'forma') return buildFormaModel(materials);
+  if (slug === 'board') return buildBoardModel(materials);
   if (slug === 'layers') return buildLayersModel(materials);
   if (slug === 'orbita') return buildOrbitaModel(materials);
   throw new Error(`Неизвестная 3D-модель: ${slug}`);
