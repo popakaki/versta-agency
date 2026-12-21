@@ -311,7 +311,7 @@
         '',
         'Согласие на обработку персональных данных: получено.',
       ].join('\n');
-      const mailto = `mailto:hello@versta.example?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+      const mailto = `mailto:hello@diboard.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
 
       if (status) {
         status.replaceChildren();

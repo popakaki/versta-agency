@@ -1,8 +1,8 @@
 {
-  "name": "versta-agency",
+  "name": "diboard-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Верста — сайт digital-агентства: сайты, 3D-графика и модели, дизайн и продвижение",
+  "description": "diboard — сайт digital-агентства: сайты, 3D-графика и модели, дизайн и продвижение",
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:3d": "node scripts/build-3d-models.mjs",

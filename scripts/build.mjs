@@ -6,6 +6,11 @@ import { cases, filters, packages, promotionPlans } from '../src/cases-data.mjs'
 
 const root = process.cwd();
 const iconCache = new Map();
+const SITE = {
+  brand: 'diboard',
+  email: 'hello@diboard.ru',
+  origin: 'https://diboard.ru',
+};
 
 function loadIcon(name) {
   if (iconCache.has(name)) return iconCache.get(name);
@@ -51,11 +56,14 @@ function resolveIcons(html) {
 const logoSvg = () => `
   <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
     <rect width="40" height="40" rx="11" fill="#0B1220"/>
-    <rect x="8" y="8" width="10" height="10" rx="2.6" fill="#D8FF3E"/>
-    <rect x="22" y="8" width="10" height="10" rx="2.6" fill="#FFFFFF"/>
-    <rect x="8" y="22" width="10" height="10" rx="2.6" fill="#FFFFFF"/>
-    <path d="M27 22L32 27L27 32L22 27Z" fill="#3D6BFF"/>
+    <rect x="7" y="7" width="26" height="26" rx="7" fill="#D8FF3E"/>
+    <circle cx="18.4" cy="21.6" r="6.2" fill="#0B1220"/>
+    <circle cx="18.4" cy="21.6" r="2.7" fill="#1F4BFF"/>
+    <rect x="22.2" y="10.5" width="4.2" height="18" rx="2.1" fill="#0B1220"/>
   </svg>`;
+
+const brandHtml = () => `<span class="brand__mark">${logoSvg()}</span>
+        <span class="brand__text"><span class="brand__dib">dib</span>oard</span>`;
 
 const navItems = [
   ['#cases', 'Кейсы'],
@@ -73,10 +81,8 @@ function renderHeader({ prefix = '', isHome = true } = {}) {
   return `
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
-      <a class="brand" href="${brandHref}" aria-label="Верста — на главную">
-        <span class="brand__mark">${logoSvg()}</span>
-        <span class="brand__text">ВЕРСТА</span>
-        <span class="brand__sub">digital</span>
+      <a class="brand" href="${brandHref}" aria-label="${SITE.brand} — на главную">
+        ${brandHtml()}
       </a>
       <nav class="main-nav" aria-label="Основная навигация">
         ${navItems.map(([hash, label]) => `<a href="${href(hash)}">${label}</a>`).join('\n        ')}
@@ -95,7 +101,7 @@ function renderHeader({ prefix = '', isHome = true } = {}) {
       ${navItems.map(([hash, label]) => `<a href="${href(hash)}">${label} ${icon('arrow-up-right')}</a>`).join('\n      ')}
     </nav>
     <div class="mobile-menu__foot">
-      <a class="mobile-menu__mail" href="mailto:hello@versta.example">hello@versta.example</a>
+      <a class="mobile-menu__mail" href="mailto:${SITE.email}">${SITE.email}</a>
       <p class="mobile-menu__note">Digital-агентство полного цикла · Россия и СНГ</p>
       <a class="btn btn--primary" href="${href('#contact')}">Обсудить проект ${icon('arrow-up-right')}</a>
     </div>
@@ -111,10 +117,8 @@ function renderFooter({ prefix = '', isHome = true } = {}) {
     <div class="wrap">
       <div class="footer-main">
         <div class="footer-brand">
-          <a class="brand" href="${isHome ? '#top' : base}" aria-label="Верста — наверх">
-            <span class="brand__mark">${logoSvg()}</span>
-            <span class="brand__text">ВЕРСТА</span>
-            <span class="brand__sub">digital</span>
+          <a class="brand" href="${isHome ? '#top' : base}" aria-label="${SITE.brand} — наверх">
+            ${brandHtml().replace('\n        ', '\n            ')}
           </a>
           <p>Digital-агентство полного цикла: сайты, дизайн, SEO и реклама. Работаем удалённо по России и СНГ.</p>
         </div>
@@ -124,13 +128,13 @@ function renderFooter({ prefix = '', isHome = true } = {}) {
         </nav>
         <div class="footer-contact">
           <span class="footer-label">Связаться</span>
-          <a href="mailto:hello@versta.example">hello@versta.example</a>
-          <button class="copy-btn" type="button" data-copy="hello@versta.example">${icon('copy')}<span>Скопировать</span></button>
+          <a href="mailto:${SITE.email}">${SITE.email}</a>
+          <button class="copy-btn" type="button" data-copy="${SITE.email}">${icon('copy')}<span>Скопировать</span></button>
           <p>Отвечаем по будням, 10:00–19:00 (МСК).</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Верста. Демо-сайт агентства.</span>
+        <span>© 2026 ${SITE.brand}. Демо-сайт агентства.</span>
         <span>Кейсы, цены и сроки — демонстрационные материалы.</span>
         <div class="footer-links">
           <a href="${privacyHref}">Политика конфиденциальности</a>
@@ -276,15 +280,17 @@ function renderCasePage(item, index) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${item.h1} — демо-кейс агентства «Верста»</title>
-  <meta name="description" content="${item.summary} Демонстрационный концепт агентства «Верста».">
+  <title>${item.h1} — демо-кейс агентства ${SITE.brand}</title>
+  <meta name="description" content="${item.summary} Демонстрационный концепт агентства ${SITE.brand}.">
   <meta name="theme-color" content="#E8EFF9">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="${item.h1} — демо-концепт «Версты»">
+  <meta property="og:title" content="${item.h1} — демо-концепт ${SITE.brand}">
   <meta property="og:description" content="${item.summary}">
-  <meta property="og:image" content="${prefix}assets/cases/${item.slug}-cover.webp">
+  <meta property="og:url" content="${SITE.origin}/cases/${item.slug}.html">
+  <meta property="og:image" content="${SITE.origin}/assets/cases/${item.slug}-cover.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="${SITE.origin}/cases/${item.slug}.html">
   <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${prefix}assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${prefix}assets/css/styles.css">
@@ -469,9 +475,11 @@ function renderPrivacyPage() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Политика конфиденциальности — Верста</title>
-  <meta name="description" content="Как демо-сайт агентства «Верста» обращается с данными, которые вы указываете в форме обратной связи.">
+  <title>Политика конфиденциальности — ${SITE.brand}</title>
+  <meta name="description" content="Как демо-сайт агентства ${SITE.brand} обращается с данными, которые вы указываете в форме обратной связи.">
   <meta name="theme-color" content="#E8EFF9">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${SITE.origin}/privacy.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
@@ -484,7 +492,7 @@ function renderPrivacyPage() {
       <div class="wrap">
         <a class="legal__back" href="index.html">${icon('arrow-left')} Вернуться на сайт</a>
         <h1>Политика конфиденциальности</h1>
-        <p class="legal__lead">Это демонстрационная версия сайта агентства «Верста». Ниже описано, как обрабатываются данные, которые вы добровольно указываете в форме обратной связи.</p>
+        <p class="legal__lead">Это демонстрационная версия сайта агентства ${SITE.brand}. Ниже описано, как обрабатываются данные, которые вы добровольно указываете в форме обратной связи.</p>
         <div class="legal__body">
           <h2>1. Какие данные вы передаёте</h2>
           <p>В форме заявки вы можете указать имя, адрес электронной почты или ник в Telegram, описание задачи и ориентир по бюджету. Не отправляйте через форму пароли, платёжные данные и другие чувствительные сведения.</p>
@@ -499,7 +507,7 @@ function renderPrivacyPage() {
           <h2>4. Передача третьим лицам</h2>
           <p>Данные из письма не продаются и не передаются третьим лицам, кроме случаев, предусмотренных законодательством. Для демонстрационного сайта передача данных третьим лицам не предусмотрена.</p>
           <h2>5. Ваши права</h2>
-          <p>Вы можете запросить уточнение или удаление данных, которые отправили по почте, написав на <a href="mailto:hello@versta.example">hello@versta.example</a>. Мы ответим в течение рабочего дня.</p>
+          <p>Вы можете запросить уточнение или удаление данных, которые отправили по почте, написав на <a href="mailto:${SITE.email}">${SITE.email}</a>. Мы ответим в течение рабочего дня.</p>
           <h2>6. Изменения политики</h2>
           <p>Перед реальным запуском сайта агентству необходимо заменить демонстрационный текст на действующую политику с реквизитами оператора и подключить защищённый приём заявок.</p>
           <p class="legal__note">Редакция от 19 декабря 2026 года. Документ носит демонстрационный характер и не является юридической консультацией.</p>
@@ -548,6 +556,13 @@ for (const [index, item] of cases.entries()) {
   await fs.writeFile(path.join(root, 'cases', `${item.slug}.html`), resolveIcons(renderCasePage(item, index)), 'utf8');
 }
 
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[`${SITE.origin}/`, ...cases.map((item) => `${SITE.origin}/cases/${item.slug}.html`)].map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
+</urlset>
+`;
+await fs.writeFile(path.join(root, 'sitemap.xml'), sitemap, 'utf8');
+
 // Интерактивный 3D-вьюер собирается в один локальный ES-модуль и подгружается
 // динамически только при приближении к секции 3D.
 await esbuild({
@@ -559,7 +574,7 @@ await esbuild({
   minify: true,
   legalComments: 'none',
   banner: {
-    js: '/*! Three.js r187 (MIT) + OrbitControls, GLTFLoader, RoomEnvironment. Собрано для сайта «Верста». */',
+    js: `/*! Three.js r187 (MIT) + OrbitControls, GLTFLoader, RoomEnvironment. Собрано для сайта ${SITE.brand}. */`,
   },
   outfile: path.join(root, 'assets', 'js', 'three-viewer.min.js'),
   logLevel: 'silent',

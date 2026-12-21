@@ -154,7 +154,7 @@ async function saveShot(page, filename, fullPage = true) {
   const copyLabel = await page.locator('.faq-contact .copy-btn span').textContent();
   if (copyLabel !== 'Скопировано') logIssue('index copy', `expected copied label, got '${copyLabel}'`);
   const clipboardValue = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
-  if (clipboardValue !== 'hello@versta.example') logIssue('index copy', `clipboard value mismatch: '${clipboardValue}'`);
+  if (clipboardValue !== 'hello@diboard.ru') logIssue('index copy', `clipboard value mismatch: '${clipboardValue}'`);
 
   // Preset click
   await page.locator('[data-plan="corporate"]').click();

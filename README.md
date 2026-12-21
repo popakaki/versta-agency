@@ -1,8 +1,8 @@
-# Верста — сайт digital-агентства
+# diboard — сайт digital-агентства
 
 Готовый статический сайт агентства разработки сайтов, 3D-графики и продвижения: главная страница с интерактивной 3D-студией, шесть страниц кейсов с крупными скриншотами и описаниями, политика конфиденциальности и полностью локальные шрифты, иконки, модели и изображения.
 
-> «Верста» — рабочее название. Кейсы, цены, сроки и почта `hello@versta.example` — демонстрационные материалы; на самом сайте они явно помечены как демо-концепты и ориентиры.
+> Бренд сайта — **diboard**, рабочий домен — [diboard.ru](https://diboard.ru/). Кейсы, цены и сроки — демонстрационные материалы; на сайте они явно помечены как демо-концепты и ориентиры. Почта для заявок — `hello@diboard.ru`.
 
 ## Быстрый запуск
 
@@ -15,11 +15,11 @@ npm run preview
 
 ## Ссылки проекта
 
+- **Боевой сайт:** [diboard.ru](https://diboard.ru/) — размещён на сервере FastPanel: `82.146.17.141`, nginx 1.26.1, корень `/var/www/diboard_ru/data/www/diboard.ru`, SSL Let's Encrypt, редирект с `www` и HTTP на HTTPS.
 - **Репозиторий GitHub:** [github.com/popakaki/versta-agency](https://github.com/popakaki/versta-agency)
-- **Опубликованный сайт (GitHub Pages):** [popakaki.github.io/versta-agency](https://popakaki.github.io/versta-agency/)
-- GitHub Pages настроен на ветку `main`, корень репозитория; файл `.nojekyll` отключает обработку Jekyll, чтобы статика публиковалась без изменений.
+- **Зеркало GitHub Pages:** [popakaki.github.io/versta-agency](https://popakaki.github.io/versta-agency/) — автообновляется из ветки `main`; canonical и `og:url` при этом указывают на `diboard.ru`. Файл `.nojekyll` отключает обработку Jekyll.
 
-Для публикации достаточно выложить на любой статический хостинг (GitHub Pages, Netlify, Vercel, Cloudflare Pages, nginx) файлы из корня проекта, кроме `src/`, `scripts/`, `mockups/`, `node_modules/` и `.impeccable/`. Сборка не требует бэкенда.
+Для публикации на статическом хостинге выкладываются `index.html`, `privacy.html`, `robots.txt`, `sitemap.xml`, `assets/` и `cases/`; исходники, скрипты, макеты, `node_modules/` и `.impeccable/` на сервер не нужны. Сборка не требует бэкенда.
 
 ## Что внутри
 
@@ -33,6 +33,7 @@ npm run preview
 | [cases/nit.html](cases/nit.html) | Кейс интернет-магазина одежды «Нить» |
 | [cases/smena.html](cases/smena.html) | Кейс онлайн-школы «Смена» |
 | [privacy.html](privacy.html) | Демонстрационная политика конфиденциальности |
+| [sitemap.xml](sitemap.xml) + [robots.txt](robots.txt) | Карта сайта для Яндекса и Google, разрешение индексации и ссылка на sitemap |
 | [assets/css/styles.css](assets/css/styles.css) | Вся дизайн-система и адаптивность |
 | [assets/js/main.js](assets/js/main.js) | Меню, фильтры, FAQ, копирование почты, валидация и отправка формы через `mailto:` |
 | [assets/js/three-viewer.min.js](assets/js/three-viewer.min.js) | Собранный ES-модуль 3D-вьюера (Three.js, OrbitControls, GLTFLoader), подгружается лениво |
@@ -75,11 +76,11 @@ npm run preview  # локальный статический сервер на 1
 
 ## Как заменить демо-контент на реальный
 
-### 1. Название, почта, город
+### 1. Название, почта, домен
 
-- Логотип и подпись «DIGITAL»: функция `logoSvg()` и шаблоны `renderHeader()` / `renderFooter()` в [scripts/build.mjs](scripts/build.mjs).
-- Почта: найдите `hello@versta.example` в `scripts/build.mjs`, `src/index.template.html` и `PRODUCT.md`; замените на реальный адрес.
-- Рабочее название «Верста» встречается в `scripts/build.mjs` (title, alt, тексты), `src/index.template.html`, `src/cases-data.mjs`.
+- Бренд, почта и origin собраны в объекте `SITE` в начале [scripts/build.mjs](scripts/build.mjs): `brand: 'diboard'`, `email: 'hello@diboard.ru'`, `origin: 'https://diboard.ru'`.
+- Логотип и знак: `logoSvg()` и `brandHtml()` в `scripts/build.mjs`, стили `.brand__text` / `.brand__dib` в [assets/css/styles.css](assets/css/styles.css), иконка [assets/favicon.svg](assets/favicon.svg).
+- Почта также указана в `src/index.template.html` и `assets/js/main.js` (формирование `mailto:` в форме).
 - После правок выполните `npm run build`.
 
 ### 2. Кейсы и портфолио
@@ -108,15 +109,17 @@ npm run preview  # локальный статический сервер на 1
 
 1. Валидирует имя, email или Telegram-ник, задачу, описание и согласие.
 2. Показывает ошибки под каждым полем и переводит фокус на первое невалидное поле.
-3. Формирует готовое письмо на `hello@versta.example` и открывает почтовый клиент. Заявка считается отправленной только после того, как пользователь сам нажмёт «Отправить» в почте.
+3. Формирует готовое письмо на `hello@diboard.ru` и открывает почтовый клиент. Заявка считается отправленной только после того, как пользователь сам нажмёт «Отправить» в почте.
 
 Для реального приёма заявок замените обработчик `form.addEventListener('submit', ...)` в [assets/js/main.js](assets/js/main.js) на `fetch` к вашему backend или form-сервису (Formspree, Getform, собственный API). После подключения обновите текст под кнопкой и [privacy.html](privacy.html) (шаблон в `build.mjs`), а также удалите фразу «демо» из юридических текстов.
 
 ### 6. Домен и SEO
 
-- В `scripts/build.mjs` замените относительные `og:image` на абсолютные URL после привязки домена.
-- Добавьте `sitemap.xml` с реальными адресами, если потребуется.
-- `robots.txt` уже разрешает индексацию.
+- Домен `diboard.ru` и `www.diboard.ru` указывают на `82.146.17.141`; nginx и сертификат Let's Encrypt уже настроены.
+- `scripts/build.mjs` генерирует абсолютные `canonical`, `og:url`, `og:image` для `https://diboard.ru/` и страниц кейсов, а также `sitemap.xml`.
+- `robots.txt` разрешает индексацию и ссылается на `https://diboard.ru/sitemap.xml`; `privacy.html` закрыта от индексации (`noindex`).
+- После изменения домена обновите `SITE.origin` в `scripts/build.mjs`, `robots.txt` и пересоберите сайт.
+- Деплой на сервер: изменения коммитятся и отправляются в GitHub, затем на сервере из свежего клона репозитория синхронизируются `assets/`, `cases/`, `index.html`, `privacy.html`, `robots.txt`, `sitemap.xml` в `/var/www/diboard_ru/data/www/diboard.ru`.
 
 ## Проверка
 

@@ -43,5 +43,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Верста запущена: http://127.0.0.1:${port}`);
+  console.log(`diboard запущен: http://127.0.0.1:${port}`);
 });
