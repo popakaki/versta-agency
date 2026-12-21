@@ -363,7 +363,7 @@
     const startThree = () => {
       if (started) return;
       started = true;
-      import('./three-viewer.min.js')
+      import('./three-viewer.min.js?v=20261222-1')
         .then((mod) => mod.initThreeExperience(threeSection))
         .catch((error) => {
           console.warn('3D-вьюер не загрузился, остаётся статичный рендер:', error);

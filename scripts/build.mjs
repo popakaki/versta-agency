@@ -293,8 +293,8 @@ function renderCasePage(item, index) {
   <link rel="canonical" href="${SITE.origin}/cases/${item.slug}.html">
   <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${prefix}assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${prefix}assets/css/styles.css">
-  <script src="${prefix}assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="${prefix}assets/css/styles.css?v=20261222-1">
+  <script src="${prefix}assets/js/main.js?v=20261222-1" defer></script>
 </head>
 <body class="case-page case-page--${item.theme}" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -481,8 +481,8 @@ function renderPrivacyPage() {
   <meta name="robots" content="noindex">
   <link rel="canonical" href="${SITE.origin}/privacy.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261222-1">
+  <script src="assets/js/main.js?v=20261222-1" defer></script>
 </head>
 <body class="legal-page" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
