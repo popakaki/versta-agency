@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="DIB — Точка-доска: иконка из четырёх ячеек">
+<title>DIB — Точка-доска: иконка из четырёх ячеек</title>
+<rect x="8" y="8" width="224" height="224" rx="56" fill="#0B1220"/>
+<rect x="48.00" y="48.00" width="66" height="66" rx="16" fill="#4B78FF"/><rect x="126.00" y="48.00" width="66" height="66" rx="16" fill="#D8FF3E"/><rect x="48.00" y="126.00" width="66" height="66" rx="16" fill="#E8EFF9"/><rect x="126.00" y="126.00" width="66" height="66" rx="16" fill="none" stroke="#D8FF3E" stroke-width="9.5"/>
+</svg>

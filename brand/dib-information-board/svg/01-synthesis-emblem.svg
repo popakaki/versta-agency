@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="DIB — Синтез: знак из цифровых ячеек и живой идеи">
+<title>DIB — Синтез: знак из цифровых ячеек и живой идеи</title>
+<defs>
+  <clipPath id="syn-emblem-half"><path d="M 120 48 A 72 72 0 0 0 120 192 Z"/></clipPath>
+</defs>
+<rect x="8" y="8" width="224" height="224" rx="56" fill="#0B1220"/>
+
+<g clip-path="url(#syn-emblem-half)"><rect x="64" y="62.5" width="25" height="25" rx="6.5" fill="#D8FF3E"/><rect x="94" y="62.5" width="25" height="25" rx="6.5" fill="#4B78FF"/><rect x="64" y="92.5" width="25" height="25" rx="6.5" fill="#4B78FF"/><rect x="94" y="92.5" width="25" height="25" rx="6.5" fill="#E8EFF9"/><rect x="64" y="122.5" width="25" height="25" rx="6.5" fill="#E8EFF9"/><rect x="94" y="122.5" width="25" height="25" rx="6.5" fill="#4B78FF"/><rect x="64" y="152.5" width="25" height="25" rx="6.5" fill="#D8FF3E"/><rect x="94" y="152.5" width="25" height="25" rx="6.5" fill="#E8EFF9"/></g>
+<path d="M 120 48 A 72 72 0 0 1 120 192 Z" fill="#D8FF3E"/>
+<circle cx="120" cy="120" r="6.2" fill="#0B1220"/><circle cx="120" cy="120" r="2.8" fill="#1F4BFF"/>
+</svg>
