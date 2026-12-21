@@ -1090,21 +1090,6 @@ ul, ol { padding: 0; list-style: none; }
   background: var(--lime);
   box-shadow: 0 0 0 5px rgba(216, 255, 62, .16);
 }
-.identity-hub__code {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-  padding: 5px 12px 4px;
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: .15em;
-}
 .identity-hub__title {
   margin: 0;
   color: #fff;
@@ -1304,7 +1289,6 @@ ul, ol { padding: 0; list-style: none; }
   .identity-hub { width: 250px; height: 250px; }
   .identity-hub::before { inset: -12px; }
   .identity-hub::after { top: 8px; right: 32px; width: 11px; height: 11px; }
-  .identity-hub__code { margin-bottom: 11px; font-size: 10px; }
   .identity-hub__title { font-size: 25px; }
   .identity-hub__sub { margin-top: 9px; font-size: 11px; }
   .identity-node { min-height: 90px; padding: 11px 10px 12px; }
