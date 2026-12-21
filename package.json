@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:3d": "node scripts/build-3d-models.mjs",
+    "logos": "node scripts/generate-dib-logos.mjs",
     "serve": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
     "shots": "node scripts/shot-mockups.mjs",
@@ -32,6 +33,8 @@
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "opentype.js": "^2.0.2",
+    "wawoff2": "^2.0.1"
   }
 }

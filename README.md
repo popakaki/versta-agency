@@ -50,6 +50,7 @@ npm run preview
 | [scripts/shot-mockups.mjs](scripts/shot-mockups.mjs) | Съёмка скриншотов из HTML-макетов через Chrome и Sharp |
 | [scripts/check-site.mjs](scripts/check-site.mjs) | Автопроверка вёрстки, адаптивности, ссылок и интерактива в headless Chrome |
 | [preview/](preview) | Превью готовых экранов, в том числе [3D-студии на десктопе](preview/3d-studio-desktop.jpg), [на смартфоне](preview/3d-studio-mobile.jpg), [трёх моделей](preview/3d-models.jpg) и [3D-упаковки в кейсе «Пар»](preview/3d-coffee-packaging.jpg) |
+| [brand/dib-logos/](brand/dib-logos) | Логотип-эксплорейшн «dib»: [18 концептов](brand/dib-logos/all-variants.jpg), [интерактивная галерея](brand/dib-logos/index.html) и векторные SVG |
 | [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md) | Краткое описание продукта и визуальной системы |
 
 ## Команды
@@ -57,6 +58,7 @@ npm run preview
 ```powershell
 npm run build    # пересобрать HTML из src/ и cases-data
 npm run build:3d # перегенерировать 3D-модели, GLB и рендеры из src/three/
+npm run logos     # перегенерировать 18 вариантов логотипа dib, листы и галерею
 npm run shots    # переснять все скриншоты кейсов из mockups/*.html
 npm run check    # запустить браузерную проверку и сохранить скриншоты в .impeccable/review
 npm run preview  # локальный статический сервер на 127.0.0.1:4173

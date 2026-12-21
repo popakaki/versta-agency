@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dib — 18 вариантов логотипа</title>
+<style>
+
+
+@font-face{font-family:"Unbounded";src:url("../../assets/fonts/unbounded-cyrillic.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";src:url("../../assets/fonts/unbounded-latin.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("../../assets/fonts/onest-cyrillic.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("../../assets/fonts/onest-latin.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box}
+body{margin:0;background:#E8EFF9;color:#0B1220;font-family:"Onest",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.display{font-family:"Unbounded","Onest",sans-serif}
+.lime{background:#D8FF3E;border-radius:.38em;padding:.08em .26em .14em;display:inline-block}
+
+.wrap{max-width:1500px;margin:0 auto;padding:0 40px}
+.hero{padding:46px 0 30px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4C5A70}
+.brandline{display:flex;align-items:center;gap:12px;color:#0B1220;text-transform:none;letter-spacing:-.01em}
+.brandline .mark{width:38px;height:38px;border-radius:11px;background:#0B1220;display:grid;place-items:center}
+.brandline .mark i{width:24px;height:24px;border-radius:7px;background:#D8FF3E;display:grid;place-items:center;font-style:normal;font-family:"Unbounded";font-weight:800;font-size:14px;line-height:1}
+.hero h1{font-family:"Unbounded";font-weight:600;font-size:clamp(38px,5.4vw,76px);line-height:1.02;letter-spacing:-.045em;margin:40px 0 22px;max-width:1080px}
+.hero h1 span{color:#1F4BFF}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero p.lead{max-width:600px;margin:0;font-size:18px;line-height:1.58;color:#3F4D63}
+.palette{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:#4C5A70;letter-spacing:.02em}
+.palette i{display:block;width:26px;height:26px;border-radius:50%;border:1px solid rgba(11,18,32,.16)}
+.toolbar{position:sticky;top:0;z-index:10;background:rgba(232,239,249,.94);backdrop-filter:blur(10px);border-top:1px solid #C6D2E4;border-bottom:1px solid #C6D2E4;margin-top:34px}
+.toolbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{appearance:none;border:1px solid #BAC8DD;background:transparent;color:#0B1220;font:600 13.5px "Onest",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.filter:hover{border-color:#0B1220}
+.filter[aria-pressed="true"]{background:#0B1220;border-color:#0B1220;color:#FFFFFF}
+.count{font-size:13px;color:#4C5A70;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:28px 0 56px}
+.card{display:flex;flex-direction:column;min-width:0;border:1px solid #C6D2E4;border-radius:26px;background:#F9FBFF;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(11,18,32,.4)}
+.card[hidden]{display:none}
+.stage{aspect-ratio:480/260;display:flex;align-items:center;justify-content:center;padding:4px 8px;border-bottom:1px solid #D5DFEE;background:var(--stage,#E8EFF9)}
+.stage svg{width:100%;height:100%;display:block}
+.meta{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:18px 20px 20px;flex:1}
+.num{font-family:"Unbounded";font-weight:600;font-size:13px;color:#1F4BFF;padding-top:4px;letter-spacing:.02em}
+.meta h3{font-family:"Unbounded";font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.2;margin:0 0 7px}
+.meta p{margin:0;font-size:14px;line-height:1.5;color:#4C5A70}
+.tag{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4C5A70}
+.dl{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:600 12.5px "Onest",sans-serif;color:#0B1220;border:1px solid #C6D2E4;background:#FFFFFF;border-radius:999px;padding:8px 12px;transition:background .16s,color .16s}
+.dl:hover{background:#0B1220;color:#FFFFFF;border-color:#0B1220}
+.foot{border-top:1px solid #C6D2E4;padding:22px 0 42px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#4C5A70}
+.foot a{text-decoration:none;border-bottom:1px solid #9FB0C8}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 26px}}
+@media (max-width:640px){.grid{grid-template-columns:1fr;gap:18px}.wrap{padding:0 16px}.hero{padding:26px 0 18px}.hero h1{margin-top:28px}.hero p.lead{font-size:16px}.toolbar{position:static}.meta{padding:16px}.topline{font-size:11px;letter-spacing:.05em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="topline">
+      <span class="brandline"><span class="mark"><i>d</i></span><span class="display" style="font-weight:600;font-size:19px;letter-spacing:-.02em">diboard</span></span>
+      <span>Brand exploration · 2026</span>
+    </div>
+    <h1>Одна идея.<br><span>Восемнадцать характеров.</span></h1>
+    <div class="hero-bottom">
+      <p class="lead">Исследуем «dib» как самостоятельный знак: от строгой наборной формы и геометрии до пиктограмм, печати и иконок. Все варианты — вектор, готовый к правкам и масштабированию.</p>
+      <div class="palette" aria-label="Палитра: чернила, лайм, электрический синий, холодная бумага">
+        <i style="background:#0B1220" title="Чернила #0B1220"></i>
+        <i style="background:#D8FF3E" title="Лайм #D8FF3E"></i>
+        <i style="background:#1F4BFF" title="Электрический синий #1F4BFF"></i>
+        <i style="background:#E8EFF9" title="Бумага #E8EFF9"></i>
+        <span>diboard palette</span>
+      </div>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="filters" role="group" aria-label="Фильтр вариантов">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Все · 18</button>
+        <button class="filter" type="button" data-filter="type" aria-pressed="false">Наборные · 6</button>
+        <button class="filter" type="button" data-filter="geometry" aria-pressed="false">Геометрия · 4</button>
+        <button class="filter" type="button" data-filter="idea" aria-pressed="false">Идеи · 6</button>
+        <button class="filter" type="button" data-filter="format" aria-pressed="false">Форматы · 2</button>
+      </div>
+      <span class="count" id="count" aria-live="polite">Показано 18 из 18</span>
+    </div>
+  </div>
+  <main class="grid" id="grid">
+    <article class="card" data-category="type" data-id="01" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Плитка"><title>dib — Плитка</title><rect x="56" y="38" width="368" height="184" rx="92" fill="#D8FF3E"/>
+<g transform="translate(113.47 181.85) scale(1.2646 1.2646)"><path d="M80.60 0L56.80 0L54-21.40L57.70-28.40L54-37.70L59-77L82.80-77L76.70-30.50L80.60 0M61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60M26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60M89.40 0L89.40-58.40L100.90-56L112.30-58.40L112.30 0L89.40 0M101.10-62.20Q95.30-62.20 91.70-65.10Q88.10-68 88.10-72.90Q88.10-77.90 91.70-80.80Q95.30-83.70 101.10-83.70Q107.10-83.70 110.65-80.80Q114.20-77.90 114.20-72.90Q114.20-68 110.65-65.10Q107.10-62.20 101.10-62.20M122.80 0L122.80-77L145.70-77L145.70-41.70L142.90-35.90L142.90-20.20L145.70-14.90L145.70 0L122.80 0M138.70-28.60Q139.90-37.90 143.95-44.75Q148-51.60 154.40-55.30Q160.80-59 168.80-59Q177.30-59 183.60-55.25Q189.90-51.50 193.50-44.65Q197.10-37.80 197.10-28.60Q197.10-19.60 193.50-12.75Q189.90-5.90 183.60-2.10Q177.30 1.70 168.80 1.70Q160.70 1.70 154.35-2.05Q148-5.80 144-12.65Q140-19.50 138.70-28.60M173.90-28.60Q173.90-32.40 172.35-35.35Q170.80-38.30 168.05-40Q165.30-41.70 161.70-41.70Q158-41.70 154.55-40Q151.10-38.30 148.60-35.35Q146.10-32.40 144.80-28.60Q146.10-24.80 148.60-21.90Q151.10-19 154.55-17.30Q158-15.60 161.70-15.60Q165.30-15.60 168.05-17.30Q170.80-19 172.35-21.90Q173.90-24.80 173.90-28.60" fill="#0B1220"/></g></svg></div>
+      <div class="meta">
+        <span class="num">01</span>
+        <div><h3>Плитка</h3><p>Лаймовая капсула и плотный набор. Исходный характер знака в чистом виде.</p><span class="tag">Наборный</span></div>
+        <a class="dl" href="svg/01-pill.svg" download aria-label="Скачать SVG: Плитка">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="type" data-id="02" style="--stage:#FFFFFF">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Чистый"><title>dib — Чистый</title><g transform="translate(75.29 197.09) scale(1.6148 1.6148)"><path d="M82.40 0L56 0L53.10-21.40L57-28.50L53.10-38.10L58.30-77L84.70-77L78.30-30.80L82.40 0M60.80-28.70Q59.80-19.50 55.85-12.65Q51.90-5.80 45.55-2Q39.20 1.80 31 1.80Q22.60 1.80 16.25-2Q9.90-5.80 6.35-12.70Q2.80-19.60 2.80-28.70Q2.80-37.90 6.35-44.80Q9.90-51.70 16.25-55.50Q22.60-59.30 31-59.30Q39.20-59.30 45.55-55.55Q51.90-51.80 55.90-44.95Q59.90-38.10 60.80-28.70M28.40-28.70Q28.40-25.40 29.75-22.85Q31.10-20.30 33.55-18.80Q36-17.30 39.20-17.30Q42.50-17.30 45.60-18.80Q48.70-20.30 51.05-22.85Q53.40-25.40 54.30-28.70Q53.40-32 51.05-34.60Q48.70-37.20 45.60-38.70Q42.50-40.20 39.20-40.20Q36-40.20 33.55-38.70Q31.10-37.20 29.75-34.60Q28.40-32 28.40-28.70M90.30 0L90.30-58.70L103-56.10L115.70-58.70L115.70 0L90.30 0M125.30 0L125.30-77L150.70-77L150.70-42.80L147.60-36.50L147.60-19.50L150.70-14L150.70 0L125.30 0M143.20-28.70Q144.20-38.10 148.15-44.95Q152.10-51.80 158.50-55.55Q164.90-59.30 173-59.30Q181.50-59.30 187.80-55.50Q194.10-51.70 197.65-44.80Q201.20-37.90 201.20-28.70Q201.20-19.60 197.65-12.70Q194.10-5.80 187.80-2Q181.50 1.80 173 1.80Q164.80 1.80 158.45-2Q152.10-5.80 148.20-12.65Q144.30-19.50 143.20-28.70M175.60-28.70Q175.60-32 174.25-34.60Q172.90-37.20 170.45-38.70Q168-40.20 164.80-40.20Q161.50-40.20 158.40-38.70Q155.30-37.20 153-34.60Q150.70-32 149.70-28.70Q150.70-25.40 153-22.85Q155.30-20.30 158.40-18.80Q161.50-17.30 164.80-17.30Q168-17.30 170.45-18.80Q172.90-20.30 174.25-22.85Q175.60-25.40 175.60-28.70" fill="#0B1220"/><circle cx="103.30" cy="-73.30" r="13.5" fill="#1F4BFF"/></g></svg></div>
+      <div class="meta">
+        <span class="num">02</span>
+        <div><h3>Чистый</h3><p>Строчный знак без подложки. Синяя точка над i — единственный цветовой акцент.</p><span class="tag">Наборный</span></div>
+        <a class="dl" href="svg/02-wordmark.svg" download aria-label="Скачать SVG: Чистый">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="type" data-id="03" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — dib."><title>dib — dib.</title><g transform="translate(73.26 186.65) scale(1.3817 1.3817)"><path d="M80.60 0L56.80 0L54-21.40L57.70-28.40L54-37.70L59-77L82.80-77L76.70-30.50L80.60 0M61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60M26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60M89.40 0L89.40-58.40L100.90-56L112.30-58.40L112.30 0L89.40 0M101.10-62.20Q95.30-62.20 91.70-65.10Q88.10-68 88.10-72.90Q88.10-77.90 91.70-80.80Q95.30-83.70 101.10-83.70Q107.10-83.70 110.65-80.80Q114.20-77.90 114.20-72.90Q114.20-68 110.65-65.10Q107.10-62.20 101.10-62.20M122.80 0L122.80-77L145.70-77L145.70-41.70L142.90-35.90L142.90-20.20L145.70-14.90L145.70 0L122.80 0M138.70-28.60Q139.90-37.90 143.95-44.75Q148-51.60 154.40-55.30Q160.80-59 168.80-59Q177.30-59 183.60-55.25Q189.90-51.50 193.50-44.65Q197.10-37.80 197.10-28.60Q197.10-19.60 193.50-12.75Q189.90-5.90 183.60-2.10Q177.30 1.70 168.80 1.70Q160.70 1.70 154.35-2.05Q148-5.80 144-12.65Q140-19.50 138.70-28.60M173.90-28.60Q173.90-32.40 172.35-35.35Q170.80-38.30 168.05-40Q165.30-41.70 161.70-41.70Q158-41.70 154.55-40Q151.10-38.30 148.60-35.35Q146.10-32.40 144.80-28.60Q146.10-24.80 148.60-21.90Q151.10-19 154.55-17.30Q158-15.60 161.70-15.60Q165.30-15.60 168.05-17.30Q170.80-19 172.35-21.90Q173.90-24.80 173.90-28.60" fill="#0B1220"/></g>
+<rect x="365.6" y="152" width="37" height="37" rx="9" fill="#1F4BFF"/></svg></div>
+      <div class="meta">
+        <span class="num">03</span>
+        <div><h3>dib.</h3><p>Строгий строчный знак с синей точкой-квадратом. Editorial-интонация и лёгкая подпись.</p><span class="tag">Наборный</span></div>
+        <a class="dl" href="svg/03-dot.svg" download aria-label="Скачать SVG: dib.">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="type" data-id="04" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Контраст"><title>dib — Контраст</title><rect x="32" y="20" width="416" height="220" rx="34" fill="#0B1220"/>
+<g transform="translate(92.39 190.49) scale(1.4754 1.4754)">
+  <path d="M80.60 0L56.80 0L54-21.40L57.70-28.40L54-37.70L59-77L82.80-77L76.70-30.50L80.60 0M61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60M26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60" fill="#D8FF3E"/>
+  <path d="M89.40 0L89.40-58.40L100.90-56L112.30-58.40L112.30 0" fill="#D8FF3E"/>
+  <circle cx="101.15" cy="-72.95" r="13.5" fill="#4B78FF"/>
+  <path d="M122.80 0L122.80-77L145.70-77L145.70-41.70L142.90-35.90L142.90-20.20L145.70-14.90L145.70 0L122.80 0M138.70-28.60Q139.90-37.90 143.95-44.75Q148-51.60 154.40-55.30Q160.80-59 168.80-59Q177.30-59 183.60-55.25Q189.90-51.50 193.50-44.65Q197.10-37.80 197.10-28.60Q197.10-19.60 193.50-12.75Q189.90-5.90 183.60-2.10Q177.30 1.70 168.80 1.70Q160.70 1.70 154.35-2.05Q148-5.80 144-12.65Q140-19.50 138.70-28.60M173.90-28.60Q173.90-32.40 172.35-35.35Q170.80-38.30 168.05-40Q165.30-41.70 161.70-41.70Q158-41.70 154.55-40Q151.10-38.30 148.60-35.35Q146.10-32.40 144.80-28.60Q146.10-24.80 148.60-21.90Q151.10-19 154.55-17.30Q158-15.60 161.70-15.60Q165.30-15.60 168.05-17.30Q170.80-19 172.35-21.90Q173.90-24.80 173.90-28.60" fill="none" stroke="#D8FF3E" stroke-width="4" stroke-linejoin="round"/>
+</g></svg></div>
+      <div class="meta">
+        <span class="num">04</span>
+        <div><h3>Контраст</h3><p>«di» — плотная заливка, «b» — контур, точка — электрический синий. Технологично и смело.</p><span class="tag">Наборный</span></div>
+        <a class="dl" href="svg/04-split.svg" download aria-label="Скачать SVG: Контраст">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="type" data-id="05" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Импульс"><title>dib — Импульс</title><rect x="28" y="18" width="424" height="224" rx="34" fill="#1F4BFF"/>
+<g transform="translate(110 52) skewX(-11)">
+  <g transform="translate(-4.43 123.49) scale(1.4754 1.4754)"><path d="M80.60 0L56.80 0L54-21.40L57.70-28.40L54-37.70L59-77L82.80-77L76.70-30.50L80.60 0M61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60M26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60M89.40 0L89.40-58.40L100.90-56L112.30-58.40L112.30 0L89.40 0M122.80 0L122.80-77L145.70-77L145.70-41.70L142.90-35.90L142.90-20.20L145.70-14.90L145.70 0L122.80 0M138.70-28.60Q139.90-37.90 143.95-44.75Q148-51.60 154.40-55.30Q160.80-59 168.80-59Q177.30-59 183.60-55.25Q189.90-51.50 193.50-44.65Q197.10-37.80 197.10-28.60Q197.10-19.60 193.50-12.75Q189.90-5.90 183.60-2.10Q177.30 1.70 168.80 1.70Q160.70 1.70 154.35-2.05Q148-5.80 144-12.65Q140-19.50 138.70-28.60M173.90-28.60Q173.90-32.40 172.35-35.35Q170.80-38.30 168.05-40Q165.30-41.70 161.70-41.70Q158-41.70 154.55-40Q151.10-38.30 148.60-35.35Q146.10-32.40 144.80-28.60Q146.10-24.80 148.60-21.90Q151.10-19 154.55-17.30Q158-15.60 161.70-15.60Q165.30-15.60 168.05-17.30Q170.80-19 172.35-21.90Q173.90-24.80 173.90-28.60" fill="#FFFFFF"/><circle cx="101.15" cy="-72.95" r="13.4" fill="#D8FF3E"/></g>
+  <rect x="18" y="148" width="286.38" height="17" rx="8.5" fill="#D8FF3E"/>
+</g></svg></div>
+      <div class="meta">
+        <span class="num">05</span>
+        <div><h3>Импульс</h3><p>Скоростной наклон, белый набор и лаймовый штрих на электрическом синем.</p><span class="tag">Наборный</span></div>
+        <a class="dl" href="svg/05-slant.svg" download aria-label="Скачать SVG: Импульс">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="type" data-id="06" style="--stage:#F3EEE6">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Редакционный"><title>dib — Редакционный</title><g transform="translate(70.34 194.29) scale(1.7369 1.7369)"><path d="M37.40-6.10L37.01-6.10Q35.30-4.64 33.74-3.42Q32.18-2.20 29.74-0.98Q27.44 0.20 25.27 0.85Q23.10 1.51 20.26 1.51Q11.77 1.51 7.47-3.49Q3.17-8.50 3.17-17.19Q3.17-23.88 5.52-29.74Q7.86-35.60 11.87-40.04Q15.82-44.43 21.24-47Q26.66-49.56 32.62-49.56Q37.11-49.56 40.14-48.61Q43.16-47.66 45.17-46.09L48.78-61.96Q48.93-62.65 49.05-63.45Q49.17-64.26 49.17-64.75Q49.17-66.36 48.34-67.48Q47.51-68.60 46.04-69.24Q44.68-69.87 42.92-70.17Q41.16-70.46 39.06-70.70L39.94-74.32L67.33-75.59L67.87-74.80L54.74-18.02Q54.39-16.60 53.93-14.28Q53.47-11.96 53.47-10.79Q53.47-8.01 54.71-6.96Q55.96-5.91 59.08-5.91Q60.45-5.91 62.38-6.45Q64.31-6.98 65.09-7.32L64.01-2.93Q59.18-1.03 56.30-0.02Q53.42 0.98 49.61 0.98Q44.58 0.98 41.58-1Q38.57-2.98 37.40-6.10M36.96-10.55L43.16-37.35Q43.16-38.57 42.85-39.87Q42.53-41.16 41.60-42.33Q40.67-43.55 39.31-44.26Q37.94-44.97 35.60-44.97Q32.47-44.97 29.76-42.65Q27.05-40.33 24.95-36.33Q23-32.62 21.83-27.51Q20.65-22.41 20.65-16.99Q20.65-14.60 21.02-12.55Q21.39-10.50 22.22-9.08Q23.10-7.57 24.58-6.74Q26.07-5.91 28.32-5.91Q30.62-5.91 32.89-7.25Q35.16-8.59 36.96-10.55M101.07-6.98L100-2.59Q95.17-0.68 92.29 0.32Q89.40 1.32 85.60 1.32Q79.74 1.32 76.49-1.54Q73.24-4.39 73.24-8.79Q73.24-10.50 73.49-12.28Q73.73-14.06 74.27-16.31L78.27-30.57Q78.81-32.62 79.17-34.45Q79.54-36.28 79.54-37.79Q79.54-40.53 78.42-41.60Q77.29-42.68 74.12-42.68Q72.56-42.68 70.92-42.19Q69.29-41.70 68.12-41.26L69.19-45.65Q73.14-47.27 76.76-48.41Q80.37-49.56 83.59-49.56Q89.40-49.56 92.55-46.75Q95.70-43.95 95.70-39.45Q95.70-38.53 95.48-36.18Q95.26-33.84 94.68-31.88L90.67-17.68Q90.19-15.97 89.79-13.77Q89.40-11.57 89.40-10.45Q89.40-7.62 90.67-6.59Q91.94-5.57 95.07-5.57Q96.53-5.57 98.39-6.08Q100.24-6.59 101.07-6.98M102.10-66.60Q102.10-62.89 99.29-60.28Q96.48-57.67 92.53-57.67Q88.57-57.67 85.74-60.28Q82.91-62.89 82.91-66.60Q82.91-70.31 85.74-72.95Q88.57-75.59 92.53-75.59Q96.48-75.59 99.29-72.95Q102.10-70.31 102.10-66.60M164.55-30.86Q164.55-24.22 162.30-18.24Q160.06-12.26 155.86-7.96Q151.42-3.42 145.31-0.93Q139.21 1.56 131.74 1.56Q129.93 1.56 126.42 1.17Q122.90 0.78 120.12-0.20Q116.60-1.42 113.50-3.66Q110.40-5.91 108.06-9.52L120.31-62.16Q120.51-62.99 120.61-63.72Q120.70-64.45 120.70-64.94Q120.70-66.55 120.09-67.63Q119.48-68.70 118.36-69.34Q117.24-69.92 115.70-70.21Q114.16-70.51 112.16-70.70L113.04-74.32L138.77-75.59L139.31-74.80L131.93-43.16L132.28-43.16Q133.40-44.09 134.72-45.04Q136.04-46 138.23-47.17Q139.89-48.05 142.60-48.80Q145.31-49.56 147.51-49.56Q156.01-49.56 160.28-44.56Q164.55-39.55 164.55-30.86M147.07-31.05Q147.07-33.45 146.73-35.47Q146.39-37.50 145.51-38.96Q144.63-40.48 143.14-41.31Q141.65-42.14 139.40-42.14Q136.91-42.14 134.67-40.75Q132.42-39.36 130.66-37.50L124.51-10.25Q124.51-9.08 124.85-7.86Q125.20-6.64 126.17-5.32Q127.15-3.96 128.32-3.22Q129.49-2.49 131.69-2.49Q135.01-2.49 137.92-4.96Q140.82-7.42 142.77-11.43Q144.92-15.72 146-20.48Q147.07-25.24 147.07-31.05" fill="#0B1220"/></g>
+<circle cx="389.15" cy="182" r="15" fill="#1F4BFF"/></svg></div>
+      <div class="meta">
+        <span class="num">06</span>
+        <div><h3>Редакционный</h3><p>Контрастный серифный курсив с синей точкой. Премиальный, издательский характер.</p><span class="tag">Наборный</span></div>
+        <a class="dl" href="svg/06-editorial.svg" download aria-label="Скачать SVG: Редакционный">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="geometry" data-id="07" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Монолиния"><title>dib — Монолиния</title><g fill="none" stroke="#0B1220" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="158" cy="153" r="40"/>
+  <line x1="198" y1="78" x2="198" y2="193"/>
+  <line x1="240" y1="113" x2="240" y2="193"/>
+  <line x1="282" y1="78" x2="282" y2="193"/>
+  <circle cx="322" cy="153" r="40"/>
+</g>
+<circle cx="240" cy="82" r="15" fill="#1F4BFF"/></svg></div>
+      <div class="meta">
+        <span class="num">07</span>
+        <div><h3>Монолиния</h3><p>Мягкая монолиния: кольца d и b держат центральную i с синей точкой. Дружелюбный tech-знак.</p><span class="tag">Геометрия</span></div>
+        <a class="dl" href="svg/07-monoline.svg" download aria-label="Скачать SVG: Монолиния">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="geometry" data-id="08" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Баухаус"><title>dib — Баухаус</title><rect x="34" y="20" width="412" height="220" rx="36" fill="#D8FF3E"/>
+<g transform="translate(0 -6)">
+  <circle cx="158" cy="153" r="42" fill="none" stroke="#0B1220" stroke-width="24"/>
+  <rect x="186" y="66" width="24" height="144" rx="12" fill="#0B1220"/>
+  <rect x="228" y="103" width="24" height="107" rx="12" fill="#0B1220"/>
+  <rect x="270" y="66" width="24" height="144" rx="12" fill="#0B1220"/>
+  <circle cx="322" cy="153" r="42" fill="none" stroke="#0B1220" stroke-width="24"/>
+  <circle cx="240" cy="84" r="15" fill="#1F4BFF"/>
+</g></svg></div>
+      <div class="meta">
+        <span class="num">08</span>
+        <div><h3>Баухаус</h3><p>Плотные кольца и прямоугольные стойки на лаймовой плашке. Геометрия, выросшая из знака «d».</p><span class="tag">Геометрия</span></div>
+        <a class="dl" href="svg/08-bauhaus.svg" download aria-label="Скачать SVG: Баухаус">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="geometry" data-id="09" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Пиксель"><title>dib — Пиксель</title><rect x="28" y="20" width="424" height="220" rx="34" fill="#0B1220"/>
+<rect x="164.5" y="54.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="230.5" y="54.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="296.5" y="54.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="164.5" y="76.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="296.5" y="76.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="98.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="120.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="142.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="164.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="230.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="296.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="318.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="340.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="362.5" y="98.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="76.5" y="120.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="164.5" y="120.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="230.5" y="120.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="296.5" y="120.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="384.5" y="120.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="76.5" y="142.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="164.5" y="142.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="230.5" y="142.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="296.5" y="142.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="384.5" y="142.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="76.5" y="164.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="164.5" y="164.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="230.5" y="164.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="296.5" y="164.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="384.5" y="164.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="98.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="120.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="142.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="164.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="230.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="296.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="318.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="340.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/><rect x="362.5" y="186.5" width="19" height="19" rx="2.4" fill="#D8FF3E"/></svg></div>
+      <div class="meta">
+        <span class="num">09</span>
+        <div><h3>Пиксель</h3><p>Пиксельная сетка 5×7: цифровой характер, который выдерживает уменьшение до иконки.</p><span class="tag">Геометрия</span></div>
+        <a class="dl" href="svg/09-pixel.svg" download aria-label="Скачать SVG: Пиксель">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="geometry" data-id="10" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Трафарет"><title>dib — Трафарет</title><defs>
+  <mask id="stencil-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="260">
+    <g transform="translate(85.36 193.37) scale(1.5457 1.5457)"><path d="M80.60 0L56.80 0L54-21.40L57.70-28.40L54-37.70L59-77L82.80-77L76.70-30.50L80.60 0M61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60M26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60M89.40 0L89.40-58.40L100.90-56L112.30-58.40L112.30 0L89.40 0M122.80 0L122.80-77L145.70-77L145.70-41.70L142.90-35.90L142.90-20.20L145.70-14.90L145.70 0L122.80 0M138.70-28.60Q139.90-37.90 143.95-44.75Q148-51.60 154.40-55.30Q160.80-59 168.80-59Q177.30-59 183.60-55.25Q189.90-51.50 193.50-44.65Q197.10-37.80 197.10-28.60Q197.10-19.60 193.50-12.75Q189.90-5.90 183.60-2.10Q177.30 1.70 168.80 1.70Q160.70 1.70 154.35-2.05Q148-5.80 144-12.65Q140-19.50 138.70-28.60M173.90-28.60Q173.90-32.40 172.35-35.35Q170.80-38.30 168.05-40Q165.30-41.70 161.70-41.70Q158-41.70 154.55-40Q151.10-38.30 148.60-35.35Q146.10-32.40 144.80-28.60Q146.10-24.80 148.60-21.90Q151.10-19 154.55-17.30Q158-15.60 161.70-15.60Q165.30-15.60 168.05-17.30Q170.80-19 172.35-21.90Q173.90-24.80 173.90-28.60" fill="#FFFFFF"/></g>
+    <g stroke="#000000" stroke-width="5.5" stroke-linecap="round">
+      <line x1="170" y1="50" x2="183" y2="214"/>
+      <line x1="316" y1="50" x2="329" y2="214"/>
+    </g>
+  </mask>
+</defs>
+<g mask="url(#stencil-cut)"><g transform="translate(85.36 193.37) scale(1.5457 1.5457)"><path d="M80.60 0L56.80 0L54-21.40L57.70-28.40L54-37.70L59-77L82.80-77L76.70-30.50L80.60 0M61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60M26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60M89.40 0L89.40-58.40L100.90-56L112.30-58.40L112.30 0L89.40 0M122.80 0L122.80-77L145.70-77L145.70-41.70L142.90-35.90L142.90-20.20L145.70-14.90L145.70 0L122.80 0M138.70-28.60Q139.90-37.90 143.95-44.75Q148-51.60 154.40-55.30Q160.80-59 168.80-59Q177.30-59 183.60-55.25Q189.90-51.50 193.50-44.65Q197.10-37.80 197.10-28.60Q197.10-19.60 193.50-12.75Q189.90-5.90 183.60-2.10Q177.30 1.70 168.80 1.70Q160.70 1.70 154.35-2.05Q148-5.80 144-12.65Q140-19.50 138.70-28.60M173.90-28.60Q173.90-32.40 172.35-35.35Q170.80-38.30 168.05-40Q165.30-41.70 161.70-41.70Q158-41.70 154.55-40Q151.10-38.30 148.60-35.35Q146.10-32.40 144.80-28.60Q146.10-24.80 148.60-21.90Q151.10-19 154.55-17.30Q158-15.60 161.70-15.60Q165.30-15.60 168.05-17.30Q170.80-19 172.35-21.90Q173.90-24.80 173.90-28.60" fill="#0B1220"/></g></g>
+<g transform="translate(85.36 193.37) scale(1.5457 1.5457)"><circle cx="101.15" cy="-72.95" r="13.2" fill="#1F4BFF"/></g></svg></div>
+      <div class="meta">
+        <span class="num">10</span>
+        <div><h3>Трафарет</h3><p>Трафаретные разрезы в плотных литерах и синяя точка. Уличная энергия и характер.</p><span class="tag">Геометрия</span></div>
+        <a class="dl" href="svg/10-stencil.svg" download aria-label="Скачать SVG: Трафарет">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="idea" data-id="11" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Курсор"><title>dib — Курсор</title><g transform="translate(84.71 195.26) scale(1.5225 1.5225)"><path d="M82.40 0L56 0L53.10-21.40L57-28.50L53.10-38.10L58.30-77L84.70-77L78.30-30.80L82.40 0M60.80-28.70Q59.80-19.50 55.85-12.65Q51.90-5.80 45.55-2Q39.20 1.80 31 1.80Q22.60 1.80 16.25-2Q9.90-5.80 6.35-12.70Q2.80-19.60 2.80-28.70Q2.80-37.90 6.35-44.80Q9.90-51.70 16.25-55.50Q22.60-59.30 31-59.30Q39.20-59.30 45.55-55.55Q51.90-51.80 55.90-44.95Q59.90-38.10 60.80-28.70M28.40-28.70Q28.40-25.40 29.75-22.85Q31.10-20.30 33.55-18.80Q36-17.30 39.20-17.30Q42.50-17.30 45.60-18.80Q48.70-20.30 51.05-22.85Q53.40-25.40 54.30-28.70Q53.40-32 51.05-34.60Q48.70-37.20 45.60-38.70Q42.50-40.20 39.20-40.20Q36-40.20 33.55-38.70Q31.10-37.20 29.75-34.60Q28.40-32 28.40-28.70M90.30 0L90.30-58.70L103-56.10L115.70-58.70L115.70 0L90.30 0M125.30 0L125.30-77L150.70-77L150.70-42.80L147.60-36.50L147.60-19.50L150.70-14L150.70 0L125.30 0M143.20-28.70Q144.20-38.10 148.15-44.95Q152.10-51.80 158.50-55.55Q164.90-59.30 173-59.30Q181.50-59.30 187.80-55.50Q194.10-51.70 197.65-44.80Q201.20-37.90 201.20-28.70Q201.20-19.60 197.65-12.70Q194.10-5.80 187.80-2Q181.50 1.80 173 1.80Q164.80 1.80 158.45-2Q152.10-5.80 148.20-12.65Q144.30-19.50 143.20-28.70M175.60-28.70Q175.60-32 174.25-34.60Q172.90-37.20 170.45-38.70Q168-40.20 164.80-40.20Q161.50-40.20 158.40-38.70Q155.30-37.20 153-34.60Q150.70-32 149.70-28.70Q150.70-25.40 153-22.85Q155.30-20.30 158.40-18.80Q161.50-17.30 164.80-17.30Q168-17.30 170.45-18.80Q172.90-20.30 174.25-22.85Q175.60-25.40 175.60-28.70" fill="#0B1220"/></g>
+<path d="M3 2 L3 21.2 L8.6 16.4 L12.4 24 L16.2 22.2 L12.5 14.8 L20 14.8 Z" transform="translate(217.96 51.48) scale(2.09)" fill="#1F4BFF"/></svg></div>
+      <div class="meta">
+        <span class="num">11</span>
+        <div><h3>Курсор</h3><p>Курсор вместо точки над i. Прямое попадание в digital, интерфейсы и разработку.</p><span class="tag">Идея</span></div>
+        <a class="dl" href="svg/11-cursor.svg" download aria-label="Скачать SVG: Курсор">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="idea" data-id="12" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Вектор"><title>dib — Вектор</title><g transform="translate(82.35 196.22) scale(1.5456 1.5456)">
+  <path d="M82.40 0L56 0L53.10-21.40L57-28.50L53.10-38.10L58.30-77L84.70-77L78.30-30.80L82.40 0M60.80-28.70Q59.80-19.50 55.85-12.65Q51.90-5.80 45.55-2Q39.20 1.80 31 1.80Q22.60 1.80 16.25-2Q9.90-5.80 6.35-12.70Q2.80-19.60 2.80-28.70Q2.80-37.90 6.35-44.80Q9.90-51.70 16.25-55.50Q22.60-59.30 31-59.30Q39.20-59.30 45.55-55.55Q51.90-51.80 55.90-44.95Q59.90-38.10 60.80-28.70M28.40-28.70Q28.40-25.40 29.75-22.85Q31.10-20.30 33.55-18.80Q36-17.30 39.20-17.30Q42.50-17.30 45.60-18.80Q48.70-20.30 51.05-22.85Q53.40-25.40 54.30-28.70Q53.40-32 51.05-34.60Q48.70-37.20 45.60-38.70Q42.50-40.20 39.20-40.20Q36-40.20 33.55-38.70Q31.10-37.20 29.75-34.60Q28.40-32 28.40-28.70M90.30 0L90.30-58.70L103-56.10L115.70-58.70L115.70 0L90.30 0M125.30 0L125.30-77L150.70-77L150.70-42.80L147.60-36.50L147.60-19.50L150.70-14L150.70 0L125.30 0M143.20-28.70Q144.20-38.10 148.15-44.95Q152.10-51.80 158.50-55.55Q164.90-59.30 173-59.30Q181.50-59.30 187.80-55.50Q194.10-51.70 197.65-44.80Q201.20-37.90 201.20-28.70Q201.20-19.60 197.65-12.70Q194.10-5.80 187.80-2Q181.50 1.80 173 1.80Q164.80 1.80 158.45-2Q152.10-5.80 148.20-12.65Q144.30-19.50 143.20-28.70M175.60-28.70Q175.60-32 174.25-34.60Q172.90-37.20 170.45-38.70Q168-40.20 164.80-40.20Q161.50-40.20 158.40-38.70Q155.30-37.20 153-34.60Q150.70-32 149.70-28.70Q150.70-25.40 153-22.85Q155.30-20.30 158.40-18.80Q161.50-17.30 164.80-17.30Q168-17.30 170.45-18.80Q172.90-20.30 174.25-22.85Q175.60-25.40 175.60-28.70" fill="#0B1220"/>
+  <g fill="none" stroke="#1F4BFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M91.3 -61.3 L117.3 -87.3"/>
+    <path d="M102.3 -87.3 H117.3 V-72.3"/>
+  </g>
+</g></svg></div>
+      <div class="meta">
+        <span class="num">12</span>
+        <div><h3>Вектор</h3><p>Синяя стрелка вверх-вправо вместо точки над i: рост, трафик, конверсия.</p><span class="tag">Идея</span></div>
+        <a class="dl" href="svg/12-vector.svg" download aria-label="Скачать SVG: Вектор">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="idea" data-id="13" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Код"><title>dib — Код</title><rect x="28" y="20" width="424" height="220" rx="34" fill="#0B1220"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M93.45 72 L59.45 130 L93.45 188" stroke="#D8FF3E" stroke-width="13"/>
+  <path d="M377.55 72 L411.55 130 L377.55 188" stroke="#D8FF3E" stroke-width="13"/>
+  <path d="M341.55 76 L361.55 184" stroke="#4B78FF" stroke-width="11"/>
+</g>
+<g transform="translate(107.41 175.05) scale(1.0842 1.0842)"><path d="M82.40 0L56 0L53.10-21.40L57-28.50L53.10-38.10L58.30-77L84.70-77L78.30-30.80L82.40 0M60.80-28.70Q59.80-19.50 55.85-12.65Q51.90-5.80 45.55-2Q39.20 1.80 31 1.80Q22.60 1.80 16.25-2Q9.90-5.80 6.35-12.70Q2.80-19.60 2.80-28.70Q2.80-37.90 6.35-44.80Q9.90-51.70 16.25-55.50Q22.60-59.30 31-59.30Q39.20-59.30 45.55-55.55Q51.90-51.80 55.90-44.95Q59.90-38.10 60.80-28.70M28.40-28.70Q28.40-25.40 29.75-22.85Q31.10-20.30 33.55-18.80Q36-17.30 39.20-17.30Q42.50-17.30 45.60-18.80Q48.70-20.30 51.05-22.85Q53.40-25.40 54.30-28.70Q53.40-32 51.05-34.60Q48.70-37.20 45.60-38.70Q42.50-40.20 39.20-40.20Q36-40.20 33.55-38.70Q31.10-37.20 29.75-34.60Q28.40-32 28.40-28.70M90.30 0L90.30-58.70L103-56.10L115.70-58.70L115.70 0L90.30 0M125.30 0L125.30-77L150.70-77L150.70-42.80L147.60-36.50L147.60-19.50L150.70-14L150.70 0L125.30 0M143.20-28.70Q144.20-38.10 148.15-44.95Q152.10-51.80 158.50-55.55Q164.90-59.30 173-59.30Q181.50-59.30 187.80-55.50Q194.10-51.70 197.65-44.80Q201.20-37.90 201.20-28.70Q201.20-19.60 197.65-12.70Q194.10-5.80 187.80-2Q181.50 1.80 173 1.80Q164.80 1.80 158.45-2Q152.10-5.80 148.20-12.65Q144.30-19.50 143.20-28.70M175.60-28.70Q175.60-32 174.25-34.60Q172.90-37.20 170.45-38.70Q168-40.20 164.80-40.20Q161.50-40.20 158.40-38.70Q155.30-37.20 153-34.60Q150.70-32 149.70-28.70Q150.70-25.40 153-22.85Q155.30-20.30 158.40-18.80Q161.50-17.30 164.80-17.30Q168-17.30 170.45-18.80Q172.90-20.30 174.25-22.85Q175.60-25.40 175.60-28.70" fill="#FFFFFF"/><circle cx="103.30" cy="-73.30" r="13.3" fill="#D8FF3E"/></g></svg></div>
+      <div class="meta">
+        <span class="num">13</span>
+        <div><h3>Код</h3><p>Конструкция &lt;dib/&gt;: угловые скобки, слэш и синий слэш-акцент. Разработка как часть ДНК.</p><span class="tag">Идея</span></div>
+        <a class="dl" href="svg/13-code.svg" download aria-label="Скачать SVG: Код">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="idea" data-id="14" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Окно"><title>dib — Окно</title><rect x="64" y="40" width="352" height="180" rx="22" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5"/>
+<line x1="66" y1="80" x2="414" y2="80" stroke="#0B1220" stroke-width="3.5"/>
+<circle cx="93" cy="60" r="6" fill="#1F4BFF"/>
+<circle cx="114" cy="60" r="6" fill="#D8FF3E" stroke="#0B1220" stroke-width="1.6"/>
+<circle cx="135" cy="60" r="6" fill="#0B1220"/>
+<rect x="168" y="50" width="176" height="20" rx="10" fill="#E8EFF9"/>
+<g transform="translate(240.76 64.11) scale(0.1113 0.1113)"><path d="M27.20 0.70Q19.20 0.70 13.95-2.95Q8.70-6.60 6.10-12.75Q3.50-18.90 3.50-26.40Q3.50-34.30 6.30-40.45Q9.10-46.60 14.60-50.10Q20.10-53.60 28.30-53.60Q31.10-53.60 33.85-52.95Q36.60-52.30 38.95-51.05Q41.30-49.80 43-47.80L43-70.80L57-70.80L57 0L43.40 0L43.20-5.90Q41.40-3.60 38.85-2.15Q36.30-0.70 33.40 0Q30.50 0.70 27.20 0.70M30-11.90Q34.50-11.90 37.35-14Q40.20-16.10 41.60-19.40Q43-22.70 43-26.50Q43-30.40 41.65-33.65Q40.30-36.90 37.45-38.85Q34.60-40.80 30-40.80Q25.40-40.80 22.60-38.70Q19.80-36.60 18.65-33.25Q17.50-29.90 17.50-26.10Q17.50-23.30 18.15-20.75Q18.80-18.20 20.30-16.20Q21.80-14.20 24.20-13.05Q26.60-11.90 30-11.90M82 0L68 0L68-52.70L82-52.70L82 0M73.40-58Q69.50-58 67.10-60.35Q64.70-62.70 64.70-66.40Q64.70-70.30 67.20-72.70Q69.70-75.10 73.50-75.10Q77-75.10 79.55-72.75Q82.10-70.40 82.10-66.50Q82.10-62.70 79.65-60.35Q77.20-58 73.40-58M123.10 0.70Q120.50 0.70 117.65 0.20Q114.80-0.30 112.05-1.75Q109.30-3.20 106.90-5.90L106.80 0L93.10 0L93.10-70.80L107.10-70.80L107.10-46.50Q110.10-50.10 114.55-51.85Q119-53.60 123.80-53.60Q131.60-53.60 136.60-50.05Q141.60-46.50 144.05-40.40Q146.50-34.30 146.50-26.40Q146.50-18.70 144-12.55Q141.50-6.40 136.35-2.85Q131.20 0.70 123.10 0.70M120.10-11.80Q125-11.80 127.70-14Q130.40-16.20 131.50-19.60Q132.60-23 132.60-26.70Q132.60-30.40 131.40-33.65Q130.20-36.90 127.45-38.85Q124.70-40.80 120.10-40.80Q115.90-40.80 112.95-38.75Q110-36.70 108.50-33.40Q107-30.10 107-26.30Q107-22.50 108.35-19.15Q109.70-15.80 112.60-13.80Q115.50-11.80 120.10-11.80M164.10 1.30Q160.50 1.30 158-0.90Q155.50-3.10 155.50-7.20Q155.50-11.40 158.05-13.80Q160.60-16.20 164.10-16.20Q167.60-16.20 170.10-13.85Q172.60-11.50 172.60-7.30Q172.60-3.10 170.10-0.90Q167.60 1.30 164.10 1.30M197.60 0L183.60 0L183.60-52.70L196.20-52.70L197.10-46.40Q199.10-49.40 201.60-50.95Q204.10-52.50 206.80-53.05Q209.50-53.60 212.30-53.60Q213.60-53.60 214.70-53.55Q215.80-53.50 216.30-53.50L216.30-40L213-40Q208.30-40 204.80-38.40Q201.30-36.80 199.45-33.40Q197.60-30 197.60-24.70L197.60 0M246.80 0.70Q235.20 0.70 228.95-5.25Q222.70-11.20 222.70-23.20L222.70-52.70L236.70-52.70L236.70-24.20Q236.70-20.60 237.75-17.85Q238.80-15.10 241-13.50Q243.20-11.90 246.80-11.90Q250.70-11.90 252.80-13.60Q254.90-15.30 255.70-18.15Q256.50-21 256.50-24.20L256.50-52.70L270.50-52.70L270.50-23.20Q270.50-10.70 264.25-5Q258 0.70 246.80 0.70" fill="#4C5A70"/></g>
+<g transform="translate(138.82 189.21) scale(0.9919 0.9919)"><path d="M82.40 0L56 0L53.10-21.40L57-28.50L53.10-38.10L58.30-77L84.70-77L78.30-30.80L82.40 0M60.80-28.70Q59.80-19.50 55.85-12.65Q51.90-5.80 45.55-2Q39.20 1.80 31 1.80Q22.60 1.80 16.25-2Q9.90-5.80 6.35-12.70Q2.80-19.60 2.80-28.70Q2.80-37.90 6.35-44.80Q9.90-51.70 16.25-55.50Q22.60-59.30 31-59.30Q39.20-59.30 45.55-55.55Q51.90-51.80 55.90-44.95Q59.90-38.10 60.80-28.70M28.40-28.70Q28.40-25.40 29.75-22.85Q31.10-20.30 33.55-18.80Q36-17.30 39.20-17.30Q42.50-17.30 45.60-18.80Q48.70-20.30 51.05-22.85Q53.40-25.40 54.30-28.70Q53.40-32 51.05-34.60Q48.70-37.20 45.60-38.70Q42.50-40.20 39.20-40.20Q36-40.20 33.55-38.70Q31.10-37.20 29.75-34.60Q28.40-32 28.40-28.70M90.30 0L90.30-58.70L103-56.10L115.70-58.70L115.70 0L90.30 0M125.30 0L125.30-77L150.70-77L150.70-42.80L147.60-36.50L147.60-19.50L150.70-14L150.70 0L125.30 0M143.20-28.70Q144.20-38.10 148.15-44.95Q152.10-51.80 158.50-55.55Q164.90-59.30 173-59.30Q181.50-59.30 187.80-55.50Q194.10-51.70 197.65-44.80Q201.20-37.90 201.20-28.70Q201.20-19.60 197.65-12.70Q194.10-5.80 187.80-2Q181.50 1.80 173 1.80Q164.80 1.80 158.45-2Q152.10-5.80 148.20-12.65Q144.30-19.50 143.20-28.70M175.60-28.70Q175.60-32 174.25-34.60Q172.90-37.20 170.45-38.70Q168-40.20 164.80-40.20Q161.50-40.20 158.40-38.70Q155.30-37.20 153-34.60Q150.70-32 149.70-28.70Q150.70-25.40 153-22.85Q155.30-20.30 158.40-18.80Q161.50-17.30 164.80-17.30Q168-17.30 170.45-18.80Q172.90-20.30 174.25-22.85Q175.60-25.40 175.60-28.70" fill="#0B1220"/><circle cx="103.30" cy="-73.30" r="13.5" fill="#1F4BFF"/></g></svg></div>
+      <div class="meta">
+        <span class="num">14</span>
+        <div><h3>Окно</h3><p>Окно браузера с «dib» внутри. Сайт как продукт: тёплый, понятный знак веб-студии.</p><span class="tag">Идея</span></div>
+        <a class="dl" href="svg/14-browser.svg" download aria-label="Скачать SVG: Окно">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="idea" data-id="15" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Орбита"><title>dib — Орбита</title><rect x="30" y="20" width="420" height="220" rx="34" fill="#0B1220"/>
+<g transform="translate(94.73 193.53) scale(1.4520 1.4520)"><path d="M80.60 0L56.80 0L54-21.40L57.70-28.40L54-37.70L59-77L82.80-77L76.70-30.50L80.60 0M61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60M26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60M89.40 0L89.40-58.40L100.90-56L112.30-58.40L112.30 0L89.40 0M122.80 0L122.80-77L145.70-77L145.70-41.70L142.90-35.90L142.90-20.20L145.70-14.90L145.70 0L122.80 0M138.70-28.60Q139.90-37.90 143.95-44.75Q148-51.60 154.40-55.30Q160.80-59 168.80-59Q177.30-59 183.60-55.25Q189.90-51.50 193.50-44.65Q197.10-37.80 197.10-28.60Q197.10-19.60 193.50-12.75Q189.90-5.90 183.60-2.10Q177.30 1.70 168.80 1.70Q160.70 1.70 154.35-2.05Q148-5.80 144-12.65Q140-19.50 138.70-28.60M173.90-28.60Q173.90-32.40 172.35-35.35Q170.80-38.30 168.05-40Q165.30-41.70 161.70-41.70Q158-41.70 154.55-40Q151.10-38.30 148.60-35.35Q146.10-32.40 144.80-28.60Q146.10-24.80 148.60-21.90Q151.10-19 154.55-17.30Q158-15.60 161.70-15.60Q165.30-15.60 168.05-17.30Q170.80-19 172.35-21.90Q173.90-24.80 173.90-28.60" fill="#FFFFFF"/><circle cx="101.15" cy="-72.95" r="13" fill="#D8FF3E"/></g>
+<g transform="rotate(-28 241.6 87.61)">
+  <ellipse cx="241.6" cy="87.61" rx="43" ry="15" fill="none" stroke="#D8FF3E" stroke-width="4"/>
+  <circle cx="281.6" cy="87.61" r="6" fill="#4B78FF"/>
+</g></svg></div>
+      <div class="meta">
+        <span class="num">15</span>
+        <div><h3>Орбита</h3><p>Орбита вокруг точки i: технологии, продукт и движение. Перекликается с 3D-моделью «Орбита».</p><span class="tag">Идея</span></div>
+        <a class="dl" href="svg/15-orbit.svg" download aria-label="Скачать SVG: Орбита">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="idea" data-id="16" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Печать"><title>dib — Печать</title><circle cx="240" cy="130" r="106" fill="#0B1220"/>
+<circle cx="240" cy="130" r="94" fill="none" stroke="#D8FF3E" stroke-width="2.2" stroke-dasharray="2 7" opacity=".65"/>
+<path d="M240 55 L243.2 61.8 L250 65 L243.2 68.2 L240 75 L236.8 68.2 L230 65 L236.8 61.8 Z" fill="#4B78FF"/>
+<g transform="translate(164.71 149.67) scale(0.7382 0.7382)"><path d="M82.40 0L56 0L53.10-21.40L57-28.50L53.10-38.10L58.30-77L84.70-77L78.30-30.80L82.40 0M60.80-28.70Q59.80-19.50 55.85-12.65Q51.90-5.80 45.55-2Q39.20 1.80 31 1.80Q22.60 1.80 16.25-2Q9.90-5.80 6.35-12.70Q2.80-19.60 2.80-28.70Q2.80-37.90 6.35-44.80Q9.90-51.70 16.25-55.50Q22.60-59.30 31-59.30Q39.20-59.30 45.55-55.55Q51.90-51.80 55.90-44.95Q59.90-38.10 60.80-28.70M28.40-28.70Q28.40-25.40 29.75-22.85Q31.10-20.30 33.55-18.80Q36-17.30 39.20-17.30Q42.50-17.30 45.60-18.80Q48.70-20.30 51.05-22.85Q53.40-25.40 54.30-28.70Q53.40-32 51.05-34.60Q48.70-37.20 45.60-38.70Q42.50-40.20 39.20-40.20Q36-40.20 33.55-38.70Q31.10-37.20 29.75-34.60Q28.40-32 28.40-28.70M90.30 0L90.30-58.70L103-56.10L115.70-58.70L115.70 0L90.30 0M125.30 0L125.30-77L150.70-77L150.70-42.80L147.60-36.50L147.60-19.50L150.70-14L150.70 0L125.30 0M143.20-28.70Q144.20-38.10 148.15-44.95Q152.10-51.80 158.50-55.55Q164.90-59.30 173-59.30Q181.50-59.30 187.80-55.50Q194.10-51.70 197.65-44.80Q201.20-37.90 201.20-28.70Q201.20-19.60 197.65-12.70Q194.10-5.80 187.80-2Q181.50 1.80 173 1.80Q164.80 1.80 158.45-2Q152.10-5.80 148.20-12.65Q144.30-19.50 143.20-28.70M175.60-28.70Q175.60-32 174.25-34.60Q172.90-37.20 170.45-38.70Q168-40.20 164.80-40.20Q161.50-40.20 158.40-38.70Q155.30-37.20 153-34.60Q150.70-32 149.70-28.70Q150.70-25.40 153-22.85Q155.30-20.30 158.40-18.80Q161.50-17.30 164.80-17.30Q168-17.30 170.45-18.80Q172.90-20.30 174.25-22.85Q175.60-25.40 175.60-28.70" fill="#D8FF3E"/><circle cx="103.30" cy="-73.30" r="13.8" fill="#4B78FF"/></g>
+<g transform="translate(178.02 182.38) scale(0.1448 0.1448)"><path d="M34.60 0L7.10 0L7.10-70.70L32.20-70.70Q43.90-70.70 51.75-66.25Q59.60-61.80 63.60-53.85Q67.60-45.90 67.60-35.30Q67.60-24.80 63.95-16.85Q60.30-8.90 53.50-4.45Q46.70 0 34.60 0M20.40-62.80L20.40-7.90L36.20-7.90Q44.80-7.90 49.80-11.40Q54.80-14.90 56.95-21.05Q59.10-27.20 59.10-35.30Q59.10-43.20 56.30-49.40Q53.50-55.60 50.75-59.20Q48-62.80 35-62.80L20.40-62.80M96.70 0L80.50 0L80.50-70.80L96.70-70.80L96.70 0M141.40 0.80Q130.80 0.80 123.05-3.70Q115.30-8.20 111.15-16.35Q107-24.50 107-35.60Q107-43.90 109.35-50.50Q111.70-57.10 116.20-61.85Q120.70-66.60 127.05-69.15Q133.40-71.70 141.40-71.70Q149.50-71.70 156.15-69Q162.80-66.30 167.15-60.85Q171.50-55.40 172.80-47.10L156.60-47.10Q155.90-50.30 154-52.35Q152.10-54.40 149.20-55.40Q146.30-56.40 142.50-56.40Q137.30-56.40 133.70-54.60Q130.10-52.80 127.90-49.75Q125.70-46.70 124.70-42.90Q123.70-39.10 123.70-35.10Q123.70-29.80 125.55-25.05Q127.40-20.30 131.45-17.40Q135.50-14.50 142.20-14.50Q146.10-14.50 149.40-15.60Q152.70-16.70 154.80-19.05Q156.90-21.40 157.30-24.90L139.30-24.90L139.30-38.70L174.20-38.70L174.20-35.40Q174.20-24 170.60-15.90Q167-7.80 159.75-3.50Q152.50 0.80 141.40 0.80M200.70 0L184.50 0L184.50-70.80L200.70-70.80L200.70 0M246 0L229.80 0L229.80-55.80L208.50-55.80L208.50-70.80L267.50-70.80L267.50-55.80L246-55.80L246 0M280.30 0L262.90 0L290.90-70.80L308.10-70.80L335.80 0L318.30 0L314.40-11L284.30-11L280.30 0M299.50-53.10L289.40-25.70L309.30-25.70L299.50-53.10M393.80 0L342.70 0L342.70-70.80L358.90-70.80L358.90-14.90L393.80-14.90L393.80 0M441.40 0L424 0L452-70.80L469.20-70.80L496.90 0L479.40 0L475.50-11L445.40-11L441.40 0M460.60-53.10L450.50-25.70L470.40-25.70L460.60-53.10M532.80 0.80Q522.20 0.80 514.45-3.70Q506.70-8.20 502.55-16.35Q498.40-24.50 498.40-35.60Q498.40-43.90 500.75-50.50Q503.10-57.10 507.60-61.85Q512.10-66.60 518.45-69.15Q524.80-71.70 532.80-71.70Q540.90-71.70 547.55-69Q554.20-66.30 558.55-60.85Q562.90-55.40 564.20-47.10L548-47.10Q547.30-50.30 545.40-52.35Q543.50-54.40 540.60-55.40Q537.70-56.40 533.90-56.40Q528.70-56.40 525.10-54.60Q521.50-52.80 519.30-49.75Q517.10-46.70 516.10-42.90Q515.10-39.10 515.10-35.10Q515.10-29.80 516.95-25.05Q518.80-20.30 522.85-17.40Q526.90-14.50 533.60-14.50Q537.50-14.50 540.80-15.60Q544.10-16.70 546.20-19.05Q548.30-21.40 548.70-24.90L530.70-24.90L530.70-38.70L565.60-38.70L565.60-35.40Q565.60-24 562-15.90Q558.40-7.80 551.15-3.50Q543.90 0.80 532.80 0.80M628.10 0L575.90 0L575.90-70.80L628.10-70.80L628.10-55.80L592.10-55.80L592.10-42.40L622.40-42.40L622.40-28L592.10-28L592.10-15L628.10-15L628.10 0M654.60 0L638.40 0L638.40-70.80L654.10-70.80L685.40-26.60L685.40-70.80L701.70-70.80L701.70 0L686.40 0L654.60-43.70L654.60 0M746.70 0.80Q735.70 0.80 727.90-3.60Q720.10-8 716.05-16.10Q712-24.20 712-35.10Q712-46.20 716.20-54.40Q720.40-62.60 728.15-67.15Q735.90-71.70 746.50-71.70Q754.70-71.70 761.30-68.80Q767.90-65.90 772.05-60.25Q776.20-54.60 777.10-46L761.60-46Q760.40-50.90 756.75-53.65Q753.10-56.40 746.90-56.40Q740.20-56.40 736.20-53.35Q732.20-50.30 730.45-45.60Q728.70-40.90 728.70-35.80Q728.70-30.50 730.55-25.60Q732.40-20.70 736.45-17.60Q740.50-14.50 747.20-14.50Q751.20-14.50 754.25-15.70Q757.30-16.90 759.30-19.20Q761.30-21.50 762.10-24.70L778-24.70Q777.20-16.40 772.75-10.70Q768.30-5 761.45-2.10Q754.60 0.80 746.70 0.80M821.90 0L805.60 0L805.60-26.30L778.90-70.80L797.60-70.80L813.80-41.20L830.40-70.80L848.80-70.80L821.90-26.40" fill="#D8FF3E"/></g></svg></div>
+      <div class="meta">
+        <span class="num">16</span>
+        <div><h3>Печать</h3><p>Круглая печать с подписью DIGITAL AGENCY. Готовый стикер, аватар и элемент мерча.</p><span class="tag">Идея</span></div>
+        <a class="dl" href="svg/16-stamp.svg" download aria-label="Скачать SVG: Печать">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="format" data-id="17" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Иконка"><title>dib — Иконка</title><rect x="122" y="12" width="236" height="236" rx="56" fill="#0B1220"/>
+<rect x="146" y="88" width="188" height="84" rx="42" fill="#D8FF3E"/>
+<g transform="translate(179.08 154.96) scale(0.6089 0.6089)"><path d="M80.60 0L56.80 0L54-21.40L57.70-28.40L54-37.70L59-77L82.80-77L76.70-30.50L80.60 0M61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60M26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60M89.40 0L89.40-58.40L100.90-56L112.30-58.40L112.30 0L89.40 0M101.10-62.20Q95.30-62.20 91.70-65.10Q88.10-68 88.10-72.90Q88.10-77.90 91.70-80.80Q95.30-83.70 101.10-83.70Q107.10-83.70 110.65-80.80Q114.20-77.90 114.20-72.90Q114.20-68 110.65-65.10Q107.10-62.20 101.10-62.20M122.80 0L122.80-77L145.70-77L145.70-41.70L142.90-35.90L142.90-20.20L145.70-14.90L145.70 0L122.80 0M138.70-28.60Q139.90-37.90 143.95-44.75Q148-51.60 154.40-55.30Q160.80-59 168.80-59Q177.30-59 183.60-55.25Q189.90-51.50 193.50-44.65Q197.10-37.80 197.10-28.60Q197.10-19.60 193.50-12.75Q189.90-5.90 183.60-2.10Q177.30 1.70 168.80 1.70Q160.70 1.70 154.35-2.05Q148-5.80 144-12.65Q140-19.50 138.70-28.60M173.90-28.60Q173.90-32.40 172.35-35.35Q170.80-38.30 168.05-40Q165.30-41.70 161.70-41.70Q158-41.70 154.55-40Q151.10-38.30 148.60-35.35Q146.10-32.40 144.80-28.60Q146.10-24.80 148.60-21.90Q151.10-19 154.55-17.30Q158-15.60 161.70-15.60Q165.30-15.60 168.05-17.30Q170.80-19 172.35-21.90Q173.90-24.80 173.90-28.60" fill="#0B1220"/></g></svg></div>
+      <div class="meta">
+        <span class="num">17</span>
+        <div><h3>Иконка</h3><p>Тёмный скруглённый квадрат с лаймовой капсулой. Готовая иконка приложения, соцсетей и favicon.</p><span class="tag">Формат</span></div>
+        <a class="dl" href="svg/17-app-icon.svg" download aria-label="Скачать SVG: Иконка">SVG ↓</a>
+      </div>
+    </article>
+    <article class="card" data-category="format" data-id="18" style="--stage:#E8EFF9">
+      <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="dib — Вертикаль"><title>dib — Вертикаль</title><rect x="162" y="18" width="156" height="224" rx="38" fill="#D8FF3E"/>
+<g transform="translate(208.91 90.72) scale(0.7107 0.7107)"><path d="M82.40 0L56 0L53.10-21.40L57-28.50L53.10-38.10L58.30-77L84.70-77L78.30-30.80L82.40 0M60.80-28.70Q59.80-19.50 55.85-12.65Q51.90-5.80 45.55-2Q39.20 1.80 31 1.80Q22.60 1.80 16.25-2Q9.90-5.80 6.35-12.70Q2.80-19.60 2.80-28.70Q2.80-37.90 6.35-44.80Q9.90-51.70 16.25-55.50Q22.60-59.30 31-59.30Q39.20-59.30 45.55-55.55Q51.90-51.80 55.90-44.95Q59.90-38.10 60.80-28.70M28.40-28.70Q28.40-25.40 29.75-22.85Q31.10-20.30 33.55-18.80Q36-17.30 39.20-17.30Q42.50-17.30 45.60-18.80Q48.70-20.30 51.05-22.85Q53.40-25.40 54.30-28.70Q53.40-32 51.05-34.60Q48.70-37.20 45.60-38.70Q42.50-40.20 39.20-40.20Q36-40.20 33.55-38.70Q31.10-37.20 29.75-34.60Q28.40-32 28.40-28.70" fill="#0B1220"/></g><g transform="translate(171.86 158.00) scale(0.6596 0.6596)"><path d="M90.30 0L90.30-58.70L103-56.10L115.70-58.70L115.70 0L90.30 0M103.30-61.70Q96.90-61.70 93-64.80Q89.10-67.90 89.10-73.30Q89.10-78.70 93-81.80Q96.90-84.90 103.30-84.90Q109.80-84.90 113.65-81.80Q117.50-78.70 117.50-73.30Q117.50-67.90 113.65-64.80Q109.80-61.70 103.30-61.70" fill="#1F4BFF"/></g><g transform="translate(123.98 222.72) scale(0.7107 0.7107)"><path d="M125.30 0L125.30-77L150.70-77L150.70-42.80L147.60-36.50L147.60-19.50L150.70-14L150.70 0L125.30 0M143.20-28.70Q144.20-38.10 148.15-44.95Q152.10-51.80 158.50-55.55Q164.90-59.30 173-59.30Q181.50-59.30 187.80-55.50Q194.10-51.70 197.65-44.80Q201.20-37.90 201.20-28.70Q201.20-19.60 197.65-12.70Q194.10-5.80 187.80-2Q181.50 1.80 173 1.80Q164.80 1.80 158.45-2Q152.10-5.80 148.20-12.65Q144.30-19.50 143.20-28.70M175.60-28.70Q175.60-32 174.25-34.60Q172.90-37.20 170.45-38.70Q168-40.20 164.80-40.20Q161.50-40.20 158.40-38.70Q155.30-37.20 153-34.60Q150.70-32 149.70-28.70Q150.70-25.40 153-22.85Q155.30-20.30 158.40-18.80Q161.50-17.30 164.80-17.30Q168-17.30 170.45-18.80Q172.90-20.30 174.25-22.85Q175.60-25.40 175.60-28.70" fill="#0B1220"/></g></svg></div>
+      <div class="meta">
+        <span class="num">18</span>
+        <div><h3>Вертикаль</h3><p>Вертикальная стопка d–i–b на лаймовой плашке. Узкий формат для стикеров, вывесок и соцсетей.</p><span class="tag">Формат</span></div>
+        <a class="dl" href="svg/18-vertical.svg" download aria-label="Скачать SVG: Вертикаль">SVG ↓</a>
+      </div>
+    </article>
+  </main>
+  <footer class="foot">
+    <span>Векторные исходники — в папке <a href="svg/">svg/</a>. Палитра: #0B1220 · #D8FF3E · #1F4BFF.</span>
+    <span>diboard · 2026</span>
+  </footer>
+</div>
+<script>
+const buttons = Array.from(document.querySelectorAll('.filter'));
+const cards = Array.from(document.querySelectorAll('.card'));
+const count = document.getElementById('count');
+let active = 'all';
+function apply() {
+  let shown = 0;
+  for (const card of cards) {
+    const visible = active === 'all' || card.dataset.category === active;
+    card.hidden = !visible;
+    if (visible) shown += 1;
+  }
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === active));
+  count.textContent = 'Показано ' + shown + ' из ' + cards.length;
+}
+for (const button of buttons) button.addEventListener('click', () => { active = button.dataset.filter; apply(); });
+apply();
+</script>
+</body>
+</html>
