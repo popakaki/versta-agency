@@ -288,6 +288,10 @@ for (const [name, content] of Object.entries(files)) {
 const inline = (name) => files[name].replace(/^<\?xml[^>]*>\s*/, '')
   .replace('<svg ', '<svg preserveAspectRatio="xMidYMid meet" ')
   .replace(/width="\d+" height="\d+" /, '');
+// Декоративный знак в шапке галереи: текст ссылки уже озвучивает бренд.
+const brandIcon = inline('04-icon-lime.svg')
+  .replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true" focusable="false"')
+  .replace(/<title>[\s\S]*?<\/title>/, '');
 const iconPairHtml = `<div class="icon-pair">${inline('04-icon-lime.svg')}${inline('04-icon-ink.svg')}</div>`;
 
 const concepts = [
@@ -371,7 +375,7 @@ html,body{margin:0;padding:0;background:${PAPER};color:${INK};font-family:"Onest
 `;
 
 const sheetHtml = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${sheetCss}</style></head><body><section class="sheet">
-<div class="top"><span class="brand">${inline('04-icon-lime.svg')}diboard</span><span>Логотип-концепция · DIB · 2026</span></div>
+<div class="top"><span class="brand">${brandIcon}diboard</span><span>Логотип-концепция · DIB · 2026</span></div>
 <div class="head"><h2>Digital Information <span>Board.</span></h2><div class="sub"><strong>DIB = Digital Information Board</strong><p>Цифровая доска информации, где данные превращаются в образы, интерфейсы и решения. Профиль человека принимает поток, цепи связывают смыслы, diboard становится носителем.</p></div></div>
 <div class="grid">
 ${concepts.map((item) => `<article class="card" style="--stage:${item.stage}"><div class="stage">${item.html}</div><div class="meta"><span class="num">${item.id}</span><h3>${item.name}</h3><p>${item.desc}</p><span class="use">${item.use}</span></div></article>`).join('\n')}
@@ -409,11 +413,14 @@ html,body{margin:0;padding:0;background:${PAPER};color:${INK};font-family:"Onest
 .icon-pair svg{height:82%;width:auto;max-width:42%;display:block}
 .meta{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:start;padding:17px 19px 19px;flex:1}
 .num{font-family:"Unbounded";font-weight:600;font-size:13px;color:${BLUE};padding-top:3px}
-.meta h3{font-family:"Unbounded";font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px}
+.meta h2{font-family:"Unbounded";font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px}
 .meta p{grid-column:2/4;margin:0;font-size:14px;line-height:1.48;color:#4C5A70}
 .meta .use{grid-column:2/4;margin-top:9px;font-size:11.5px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;color:#35445C}
-.dl{display:inline-flex;gap:5px;text-decoration:none;font:600 12px "Onest",sans-serif;border:1px solid #C6D2E4;background:${WHITE};border-radius:999px;padding:7px 11px;color:${INK};white-space:nowrap}
+.dl{display:inline-flex;gap:5px;text-decoration:none;font:600 12px "Onest",sans-serif;border:1px solid #C6D2E4;background:${WHITE};border-radius:999px;padding:7px 11px;color:${INK};white-space:nowrap;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s cubic-bezier(.23,1,.32,1)}
 .dl:hover{background:${INK};color:${WHITE};border-color:${INK}}
+.dl:active{transform:scale(.97)}
+.dl:focus-visible{outline:2px solid ${BLUE};outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.dl{transition:none}}
 .links{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .foot{border-top:1px solid #C6D2E4;padding-top:18px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:#4C5A70}
 .foot a{color:${INK}}
@@ -423,9 +430,9 @@ html,body{margin:0;padding:0;background:${PAPER};color:${INK};font-family:"Onest
 @media (max-width:660px){.wrap{padding:24px 16px}.grid{grid-template-columns:1fr}.top{font-size:10.5px;letter-spacing:.05em}.hero{padding:26px 0 18px}.hero .lead p{font-size:16px}.meta{padding:15px}}
 `;
 const galleryHtml = `<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DIB — Digital Information Board · логотип-концепция</title><style>${galleryCss}</style></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="DIB — Digital Information Board: расшифровка аббревиатуры и 6 вариантов логотипа diboard с профилем человека и информационными цепями."><title>DIB — Digital Information Board · логотип-концепция</title><style>${galleryCss}</style></head>
 <body><div class="wrap">
-<div class="top"><span class="brand">${inline('04-icon-lime.svg')}diboard</span><span>Логотип-концепция · DIB · 2026</span></div>
+<div class="top"><span class="brand">${brandIcon}diboard</span><span>Логотип-концепция · DIB · 2026</span></div>
 <header class="hero">
   <div><h1>Digital<br>Information <span>Board.</span></h1></div>
   <div class="lead"><strong>DIB = Digital Information Board</strong><p>Цифровая доска информации, где данные превращаются в образы, интерфейсы и решения. Человек принимает информационный поток, цепи связывают смыслы, а diboard становится носителем.</p></div>
@@ -433,7 +440,7 @@ const galleryHtml = `<!doctype html>
 <div class="decode" aria-label="Расшифровка DIB"><div><b>D</b><span>Digital</span><em>Цифровая среда</em></div><div><b>I</b><span>Information</span><em>Данные и смыслы</em></div><div><b>B</b><span>Board</span><em>Доска и пространство</em></div></div>
 <div class="bar" style="margin-top:26px"><span>6 концептов · векторные SVG · оригинальная графика</span><span>diboard = DIB + board</span></div>
 <main class="grid">
-${concepts.map((item) => `<article class="card" style="--stage:${item.stage}"><div class="stage">${item.html}</div><div class="meta"><span class="num">${item.id}</span><h3>${item.name}</h3><div class="links"><a class="dl" href="${item.file}" download>${item.file2 ? 'лайм ↓' : 'SVG ↓'}</a>${item.file2 ? `<a class="dl" href="${item.file2}" download>тёмная ↓</a>` : ''}</div><p>${item.desc}</p><span class="use">${item.use}</span></div></article>`).join('\n')}
+${concepts.map((item) => `<article class="card" style="--stage:${item.stage}"><div class="stage">${item.html}</div><div class="meta"><span class="num">${item.id}</span><h2>${item.name}</h2><div class="links"><a class="dl" href="${item.file}" download>${item.file2 ? 'лайм ↓' : 'SVG ↓'}</a>${item.file2 ? `<a class="dl" href="${item.file2}" download>тёмная ↓</a>` : ''}</div><p>${item.desc}</p><span class="use">${item.use}</span></div></article>`).join('\n')}
 </main>
 <footer class="foot"><span>Как читать знак: профиль — человек и восприятие; цепи — информационные потоки; кольца — открытые интерфейсы; сплошные узлы — решения; синий узел — ключевой сигнал; лайм — смысл и идея. <a href="README.md">Описание идеи</a>.</span><span class="chips"><span><i style="background:${INK}"></i>Чернила</span><span><i style="background:${LIME}"></i>Лайм</span><span><i style="background:${BLUE}"></i>Электрик</span><span><i style="background:${PAPER}"></i>Бумага</span></span></footer>
 </div></body></html>

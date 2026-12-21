@@ -53,6 +53,7 @@ npm run preview
 | [brand/dib-logos/](brand/dib-logos) | Логотип-эксплорейшн «dib»: [18 концептов](brand/dib-logos/all-variants.jpg), [интерактивная галерея](brand/dib-logos/index.html) и векторные SVG |
 | [brand/dib-information-board/](brand/dib-information-board) | Концепция **DIB = Digital Information Board**: [лист с 6 вариантами](brand/dib-information-board/sheet-information-board.jpg), [галерея](brand/dib-information-board/index.html) и SVG (эмблема, замки, иконки, версия «Нейросеть») |
 | [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md) | Краткое описание продукта и визуальной системы |
+| [SKILLS.md](SKILLS.md) | Какие дизайн-скиллы применены, результаты проверок и что осталось advisory |
 
 ## Команды
 

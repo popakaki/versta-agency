@@ -534,6 +534,7 @@ const galleryHtml = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="18 векторных концептов логотипа dib агентства diboard: наборные, геометрические, символьные и форматы для иконок.">
 <title>dib — 18 вариантов логотипа</title>
 <style>
 ${commonCss}
@@ -549,30 +550,34 @@ ${commonCss}
 .hero p.lead{max-width:600px;margin:0;font-size:18px;line-height:1.58;color:#3F4D63}
 .palette{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:#4C5A70;letter-spacing:.02em}
 .palette i{display:block;width:26px;height:26px;border-radius:50%;border:1px solid rgba(11,18,32,.16)}
-.toolbar{position:sticky;top:0;z-index:10;background:rgba(232,239,249,.94);backdrop-filter:blur(10px);border-top:1px solid #C6D2E4;border-bottom:1px solid #C6D2E4;margin-top:34px}
-.toolbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.toolbar{position:sticky;top:12px;z-index:10;background:rgba(244,248,253,.94);backdrop-filter:blur(10px);border:1px solid #C6D2E4;border-radius:20px;margin-top:34px;box-shadow:0 14px 30px -28px rgba(11,18,32,.5)}
+.toolbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px;flex-wrap:wrap}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter{appearance:none;border:1px solid #BAC8DD;background:transparent;color:${INK};font:600 13.5px "Onest",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.filter{appearance:none;border:1px solid #BAC8DD;background:transparent;color:${INK};font:600 13.5px "Onest",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s cubic-bezier(.23,1,.32,1)}
 .filter:hover{border-color:${INK}}
 .filter[aria-pressed="true"]{background:${INK};border-color:${INK};color:${WHITE}}
+.filter:active{transform:scale(.97)}
+.filter:focus-visible,.dl:focus-visible{outline:2px solid ${BLUE};outline-offset:3px}
 .count{font-size:13px;color:#4C5A70;font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:28px 0 56px}
-.card{display:flex;flex-direction:column;min-width:0;border:1px solid #C6D2E4;border-radius:26px;background:#F9FBFF;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(11,18,32,.4)}
+.card{display:flex;flex-direction:column;min-width:0;border:1px solid #C6D2E4;border-radius:26px;background:#F9FBFF;overflow:hidden;transition:transform .22s cubic-bezier(.23,1,.32,1),box-shadow .22s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(11,18,32,.4)}}
 .card[hidden]{display:none}
 .stage{aspect-ratio:480/260;display:flex;align-items:center;justify-content:center;padding:4px 8px;border-bottom:1px solid #D5DFEE;background:var(--stage,#E8EFF9)}
 .stage svg{width:100%;height:100%;display:block}
 .meta{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:18px 20px 20px;flex:1}
 .num{font-family:"Unbounded";font-weight:600;font-size:13px;color:${BLUE};padding-top:4px;letter-spacing:.02em}
-.meta h3{font-family:"Unbounded";font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.2;margin:0 0 7px}
+.meta h2{font-family:"Unbounded";font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.2;margin:0 0 7px}
 .meta p{margin:0;font-size:14px;line-height:1.5;color:#4C5A70}
 .tag{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4C5A70}
-.dl{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:600 12.5px "Onest",sans-serif;color:${INK};border:1px solid #C6D2E4;background:${WHITE};border-radius:999px;padding:8px 12px;transition:background .16s,color .16s}
+.dl{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:600 12.5px "Onest",sans-serif;color:${INK};border:1px solid #C6D2E4;background:${WHITE};border-radius:999px;padding:8px 12px;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s cubic-bezier(.23,1,.32,1)}
 .dl:hover{background:${INK};color:${WHITE};border-color:${INK}}
+.dl:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){.card,.filter,.dl{transition:none}.card:hover{transform:none;box-shadow:none}}
 .foot{border-top:1px solid #C6D2E4;padding:22px 0 42px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#4C5A70}
 .foot a{text-decoration:none;border-bottom:1px solid #9FB0C8}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 26px}}
-@media (max-width:640px){.grid{grid-template-columns:1fr;gap:18px}.wrap{padding:0 16px}.hero{padding:26px 0 18px}.hero h1{margin-top:28px}.hero p.lead{font-size:16px}.toolbar{position:static}.meta{padding:16px}.topline{font-size:11px;letter-spacing:.05em}}
+@media (max-width:640px){.grid{grid-template-columns:1fr;gap:18px}.wrap{padding:0 16px}.hero{padding:26px 0 18px}.hero h1{margin-top:28px}.hero p.lead{font-size:16px}.toolbar{position:static;top:auto}.meta{padding:16px}.topline{font-size:11px;letter-spacing:.05em}}
 </style>
 </head>
 <body>
@@ -613,7 +618,7 @@ ${variants
       <div class="stage">${inlineSvg(item)}</div>
       <div class="meta">
         <span class="num">${item.id}</span>
-        <div><h3>${esc(item.name)}</h3><p>${esc(item.desc)}</p><span class="tag">${esc(item.tag)}</span></div>
+        <div><h2>${esc(item.name)}</h2><p>${esc(item.desc)}</p><span class="tag">${esc(item.tag)}</span></div>
         <a class="dl" href="svg/${item.slug}.svg" download aria-label="Скачать SVG: ${esc(item.name)}">SVG ↓</a>
       </div>
     </article>`,
