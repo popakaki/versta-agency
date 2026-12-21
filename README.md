@@ -25,7 +25,7 @@ npm run preview
 
 | Путь | Назначение |
 |---|---|
-| [index.html](index.html) | Главная: первый экран с витриной работ, фильтруемое портфолио, услуги, процесс, интерактивная 3D-студия, стоимость, FAQ, контактная форма |
+| [index.html](index.html) | Главная: первый экран с витриной работ, фильтруемое портфолио, услуги, радиальная схема Digital Identity Brand с переводами по наведению, интерактивная 3D-студия, процесс, стоимость, FAQ, контактная форма |
 | [cases/lesnaya-12.html](cases/lesnaya-12.html) | Кейс загородного отеля «Лесная 12» |
 | [cases/pulse.html](cases/pulse.html) | Кейс фитнес-пространства «Пульс» |
 | [cases/par.html](cases/par.html) | Кейс кофейни и обжарки «Пар» |
@@ -49,7 +49,7 @@ npm run preview
 | [scripts/build-3d-models.mjs](scripts/build-3d-models.mjs) | Сборка GLB-моделей, постеров и рендеров упаковки, оптимизация через glTF Transform |
 | [scripts/shot-mockups.mjs](scripts/shot-mockups.mjs) | Съёмка скриншотов из HTML-макетов через Chrome и Sharp |
 | [scripts/check-site.mjs](scripts/check-site.mjs) | Автопроверка вёрстки, адаптивности, ссылок и интерактива в headless Chrome |
-| [preview/](preview) | Превью готовых экранов, в том числе [3D-студии на десктопе](preview/3d-studio-desktop.jpg), [на смартфоне](preview/3d-studio-mobile.jpg), [трёх моделей](preview/3d-models.jpg) и [3D-упаковки в кейсе «Пар»](preview/3d-coffee-packaging.jpg) |
+| [preview/](preview) | Превью готовых экранов, в том числе [Digital Identity Brand на десктопе](preview/identity-desktop.jpg), [на смартфоне](preview/identity-mobile.jpg), [3D-студии на десктопе](preview/3d-studio-desktop.jpg), [на смартфоне](preview/3d-studio-mobile.jpg), [трёх моделей](preview/3d-models.jpg) и [3D-упаковки в кейсе «Пар»](preview/3d-coffee-packaging.jpg) |
 | [brand/dib-logos/](brand/dib-logos) | Логотип-эксплорейшн «dib»: [18 концептов](brand/dib-logos/all-variants.jpg), [интерактивная галерея](brand/dib-logos/index.html) и векторные SVG |
 | [brand/dib-information-board/](brand/dib-information-board) | Концепция **DIB = Digital Information Board**, версия 2: два оригинальных направления «Синтез» и «Точка-доска» — [лист](brand/dib-information-board/sheet-information-board.jpg), [галерея](brand/dib-information-board/index.html) и 6 SVG |
 | [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md) | Краткое описание продукта и визуальной системы |
@@ -135,6 +135,7 @@ npm run preview  # локальный статический сервер на 1
 - загрузку шрифтов и изображений, корректность внутренних ссылок и якорей;
 - фильтры портфолио, аккордеон FAQ, копирование почты, открытие/закрытие мобильного меню, пресеты услуг и валидацию формы;
 - 3D-вьюер: загрузка всех трёх моделей, переключение вкладок мышью и клавиатурой, смена палитры, каркас, автоповорот, сброс ракурса, вращение перетаскиванием, обновление ссылки на GLB, доступность на ширине 390 px и fallback при отключённом WebGL;
+- Digital Identity Brand: восемь узлов вокруг центра, перевод подписи на русский при наведении, возврат английской после ухода курсора, закрепление по клику, снятие по Escape и повторному клику, фокус с клавиатуры, сенсорное переключение на 390 px, отсутствие пересечений и переполнения, пресет «Дизайн и брендинг» в форме;
 - наличие одного `h1`, статус ответа локального сервера и ошибки консоли.
 
 Дополнительно сайт проверялся на ширинах 320–1920 px (включая 360, 414, 480, 600, 641, 820, 900, 901, 1040, 1041, 1100, 1180, 1366). Также был запущен статический детектор Impeccable: контраст и размеры интерактивного текста исправлены; оставшиеся предупреждения относятся к декоративной бегущей строке, теням и декоративным «окнам браузера» внутри карточек.

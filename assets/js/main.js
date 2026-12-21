@@ -329,6 +329,33 @@
     });
   }
 
+  /* ---------- Digital Identity Brand: переводы по наведению и нажатию ---------- */
+  const identityNodes = Array.from(doc.querySelectorAll('.identity-node'));
+  if (identityNodes.length) {
+    const setIdentityActive = (target) => {
+      identityNodes.forEach((node) => {
+        const active = node === target;
+        node.classList.toggle('is-active', active);
+        node.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+
+    identityNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const wasActive = node.classList.contains('is-active');
+        setIdentityActive(wasActive ? null : node);
+      });
+    });
+
+    doc.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const active = identityNodes.find((node) => node.classList.contains('is-active'));
+      if (!active) return;
+      setIdentityActive(null);
+      active.focus({ preventScroll: true });
+    });
+  }
+
   /* ---------- 3D viewer: lazy load near the section ---------- */
   const threeSection = doc.getElementById('three-d');
   if (threeSection) {

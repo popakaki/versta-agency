@@ -196,6 +196,104 @@ async function saveShot(page, filename, fullPage = true) {
   await context.close();
 }
 
+// ---------- Digital Identity Brand section ----------
+{
+  const { context, page } = await newPage(1440, 900);
+  await page.goto(`${base}/index.html`, { waitUntil: 'load' });
+  await settle(page);
+  await page.evaluate(() => {
+    const section = document.querySelector('#identity');
+    window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - 78, left: 0, behavior: 'instant' });
+  });
+  await page.waitForTimeout(500);
+  await saveShot(page, 'identity-desktop.png', false);
+
+  const identityInfo = await page.evaluate(() => {
+    const nodes = Array.from(document.querySelectorAll('.identity-node'));
+    const hub = document.querySelector('.identity-hub');
+    const hubRect = hub.getBoundingClientRect();
+    const rects = nodes.map((node) => node.getBoundingClientRect());
+    const overlapsHub = rects.some((r) => !(r.right <= hubRect.left || r.left >= hubRect.right || r.bottom <= hubRect.top || r.top >= hubRect.bottom));
+    let overlapsNodes = false;
+    for (let i = 0; i < rects.length; i += 1) {
+      for (let j = i + 1; j < rects.length; j += 1) {
+        const a = rects[i];
+        const b = rects[j];
+        if (!(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom)) overlapsNodes = true;
+      }
+    }
+    return {
+      count: nodes.length,
+      center: hub.innerText.replace(/\s+/g, ' ').trim(),
+      overlapsHub,
+      overlapsNodes,
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    };
+  });
+  if (identityInfo.count !== 8) logIssue('identity', `expected 8 nodes, got ${identityInfo.count}`);
+  if (!identityInfo.center.includes('Digital Identity Brand')) logIssue('identity', `center copy mismatch: ${identityInfo.center}`);
+  if (identityInfo.overlapsHub || identityInfo.overlapsNodes) logIssue('identity', 'nodes overlap the hub or each other');
+  if (identityInfo.overflow) logIssue('identity', 'horizontal overflow at 1440');
+
+  const nodeState = (selector) => page.locator(selector).evaluate((node) => ({
+    active: node.classList.contains('is-active'),
+    pressed: node.getAttribute('aria-pressed'),
+    en: getComputedStyle(node.querySelector('.identity-node__en')).opacity,
+    ru: getComputedStyle(node.querySelector('.identity-node__ru')).opacity,
+    ruText: node.querySelector('.identity-node__ru').textContent.trim(),
+  }));
+
+  // Hover переводит подпись на русский и возвращает английскую после ухода курсора.
+  await page.locator('.identity-node--top').hover();
+  await page.waitForTimeout(280);
+  const hovered = await nodeState('.identity-node--top');
+  if (hovered.en !== '0' || hovered.ru !== '1' || hovered.ruText !== 'Коммуникация') logIssue('identity', `hover translation failed: ${JSON.stringify(hovered)}`);
+  await saveShot(page, 'identity-hover.png', false);
+  await page.mouse.move(20, 160);
+  await page.waitForTimeout(280);
+  const left = await nodeState('.identity-node--top');
+  if (left.en !== '1' || left.ru !== '0') logIssue('identity', `label did not return after mouse leave: ${JSON.stringify(left)}`);
+
+  // Клик закрепляет перевод, Escape снимает.
+  await page.locator('.identity-node--r').click();
+  await page.mouse.move(20, 160);
+  await page.waitForTimeout(280);
+  const pinned = await nodeState('.identity-node--r');
+  if (!pinned.active || pinned.pressed !== 'true' || pinned.ru !== '1' || pinned.ruText !== 'Поведение') logIssue('identity', `click pin failed: ${JSON.stringify(pinned)}`);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(260);
+  const unpinned = await nodeState('.identity-node--r');
+  if (unpinned.active || unpinned.pressed !== 'false') logIssue('identity', `Escape did not clear pinned translation: ${JSON.stringify(unpinned)}`);
+  // После Escape фокус остаётся на кнопке и :focus-visible честно показывает перевод; вне фокуса возвращается английский.
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  await page.waitForTimeout(260);
+  const blurred = await nodeState('.identity-node--r');
+  if (blurred.en !== '1' || blurred.ru !== '0') logIssue('identity', `label did not return after blur: ${JSON.stringify(blurred)}`);
+
+  // Клавиатурный фокус тоже показывает перевод.
+  await page.locator('.identity-foot .btn').focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.waitForTimeout(260);
+  const focused = await page.evaluate(() => {
+    const node = document.activeElement;
+    return {
+      isNode: node.classList.contains('identity-node'),
+      focusVisible: node.matches(':focus-visible'),
+      ru: getComputedStyle(node.querySelector('.identity-node__ru')).opacity,
+      ruText: node.querySelector('.identity-node__ru').textContent.trim(),
+    };
+  });
+  if (!focused.isNode || !focused.focusVisible || focused.ru !== '1' || focused.ruText !== 'Дизайн') logIssue('identity', `keyboard translation failed: ${JSON.stringify(focused)}`);
+
+  // CTA подставляет тему «Дизайн и брендинг» в форму.
+  await page.locator('.identity-foot .btn').click();
+  await page.waitForTimeout(250);
+  const identityPreset = await page.locator('#service').inputValue();
+  if (identityPreset !== 'Дизайн и брендинг') logIssue('identity', `CTA preset failed: '${identityPreset}'`);
+  console.log('IDENTITY', JSON.stringify({ ...identityInfo, hovered: hovered.ruText, pinned: pinned.ruText, keyboard: focused.ruText, preset: identityPreset }));
+  await context.close();
+}
+
 // ---------- Desktop 3D studio ----------
 {
   const { context, page } = await newPage(1440, 900);
@@ -337,6 +435,42 @@ for (const [w, h, name] of [[1024, 768, 'tablet-1024'], [768, 1024, 'tablet-768'
   await page.keyboard.press('Escape');
   await page.waitForTimeout(100);
   if (await page.locator('#mobileMenu').isVisible()) logIssue('index mobile menu', 'menu did not close on Escape');
+
+  // Digital Identity Brand: на сенсорном экране перевод закрепляется нажатием.
+  await page.evaluate(() => {
+    const section = document.querySelector('#identity');
+    window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - 70, left: 0, behavior: 'instant' });
+  });
+  await page.waitForTimeout(450);
+  await saveShot(page, 'identity-mobile.png', false);
+  const mobileIdentity = await page.evaluate(() => {
+    const nodes = Array.from(document.querySelectorAll('.identity-node'));
+    return {
+      count: nodes.length,
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      columns: getComputedStyle(document.querySelector('.identity-nodes')).gridTemplateColumns.split(' ').length,
+      hubVisible: document.querySelector('.identity-hub').getBoundingClientRect().width > 200,
+    };
+  });
+  if (mobileIdentity.count !== 8) logIssue('identity mobile', `expected 8 nodes, got ${mobileIdentity.count}`);
+  if (mobileIdentity.overflowX) logIssue('identity mobile', 'horizontal overflow on 390');
+  if (mobileIdentity.columns !== 2) logIssue('identity mobile', `expected 2 columns, got ${mobileIdentity.columns}`);
+  await page.locator('.identity-node--top').tap();
+  await page.waitForTimeout(300);
+  const mobileTapped = await page.locator('.identity-node--top').evaluate((node) => ({
+    active: node.classList.contains('is-active'),
+    pressed: node.getAttribute('aria-pressed'),
+    ru: getComputedStyle(node.querySelector('.identity-node__ru')).opacity,
+    ruText: node.querySelector('.identity-node__ru').textContent.trim(),
+  }));
+  if (!mobileTapped.active || mobileTapped.pressed !== 'true' || mobileTapped.ru !== '1' || mobileTapped.ruText !== 'Коммуникация') {
+    logIssue('identity mobile', `tap translation failed: ${JSON.stringify(mobileTapped)}`);
+  }
+  await saveShot(page, 'identity-mobile-active.png', false);
+  await page.locator('.identity-node--top').tap();
+  await page.waitForTimeout(250);
+  if (await page.locator('.identity-node--top').evaluate((node) => node.classList.contains('is-active'))) logIssue('identity mobile', 'second tap did not reset translation');
+  console.log('IDENTITY MOBILE', JSON.stringify({ ...mobileIdentity, tapped: mobileTapped.ruText }));
 
   // Mobile 3D studio.
   await page.evaluate(() => {
