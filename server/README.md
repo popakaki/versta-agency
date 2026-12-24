@@ -2,7 +2,7 @@
 
 Форма на главной отправляет `POST /api/lead` (JSON). nginx на `diboard.ru` проксирует этот запрос на локальный сервис `lead_service.py`, а тот вызывает Telegram Bot API `sendMessage`. Токен бота и `chat_id` хранятся только на сервере.
 
-Дополнительно `bot_responder.py` (systemd-юнит `diboard-bot`) отвечает в @diboard_bot на команды `/start`, `/site`, `/contact` и `/help`, а также регистрирует меню команд. Уведомления о заявках от этого не зависят. Профиль бота оформлен через Bot API: имя, краткое и полное описание, аватар, команды. Поля BotFather «Privacy Policy» и «Description Picture» через Bot API не задаются — их нужно добавить вручную в BotFather (`https://diboard.ru/privacy.html` и изображение `preview/bot-description.jpg`).
+Дополнительно `bot_responder.py` (systemd-юнит `diboard-bot`) отвечает в @diboard_bot на команды `/start`, `/site`, `/contact` и `/help`, а также регистрирует меню команд. Уведомления о заявках от этого не зависят. Профиль бота оформлен через Bot API: имя, краткое и полное описание, аватар, команды. Поля BotFather «Privacy Policy» и «Description Picture» через Bot API не задаются — их нужно добавить вручную в BotFather (`https://diboard.ru/privacy.html` и изображение `preview/bot-description.jpg`, ровно 640×360 px).
 
 Проверка ответчика команд: `npm run test:bot` (mock Telegram Bot API, без реальных сообщений).
 
