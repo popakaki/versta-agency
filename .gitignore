@@ -6,3 +6,5 @@ node_modules/
 Thumbs.db
 server/*.env
 server/diboard-telegram.env
+__pycache__/
+*.pyc
