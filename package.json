@@ -12,7 +12,8 @@
     "preview": "node scripts/serve.mjs",
     "shots": "node scripts/shot-mockups.mjs",
     "check": "node scripts/check-site.mjs",
-    "test:lead": "node scripts/check-lead-service.mjs"
+    "test:lead": "node scripts/check-lead-service.mjs",
+    "test:bot": "node scripts/check-bot-responder.mjs"
   },
   "keywords": [
     "agency",

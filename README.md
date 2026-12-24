@@ -51,6 +51,9 @@ npm run preview
 | [scripts/check-site.mjs](scripts/check-site.mjs) | Автопроверка вёрстки, адаптивности, ссылок и интерактива в headless Chrome |
 | [server/](server) | Сервис приёма заявок и доставки в Telegram: `lead_service.py`, systemd-юнит, nginx-блок, инструкция |
 | [scripts/check-lead-service.mjs](scripts/check-lead-service.mjs) | Интеграционный тест цепочки «форма → API → Telegram» с mock Bot API |
+| [server/bot_responder.py](server/bot_responder.py) | Ответчик команд @diboard_bot (`/start`, `/site`, `/contact`, `/help`), systemd-юнит `diboard-bot` |
+| [scripts/check-bot-responder.mjs](scripts/check-bot-responder.mjs) | Тест команд и ответов бота через mock Telegram Bot API (`npm run test:bot`) |
+| [preview/bot-avatar.png](preview/bot-avatar.png), [preview/bot-description.jpg](preview/bot-description.jpg) | Аватар и обложка профиля @diboard_bot |
 | [preview/](preview) | Превью готовых экранов, в том числе [Digital Identity Brand на десктопе](preview/identity-desktop.jpg), [на смартфоне](preview/identity-mobile.jpg), [3D-студии на десктопе](preview/3d-studio-desktop.jpg), [на смартфоне](preview/3d-studio-mobile.jpg), [трёх моделей](preview/3d-models.jpg) и [3D-упаковки в кейсе «Пар»](preview/3d-coffee-packaging.jpg) |
 | [brand/dib-logos/](brand/dib-logos) | Логотип-эксплорейшн «dib»: [18 концептов](brand/dib-logos/all-variants.jpg), [интерактивная галерея](brand/dib-logos/index.html) и векторные SVG |
 | [brand/dib-information-board/](brand/dib-information-board) | Концепция **DIB = Digital Information Board**, версия 2: два оригинальных направления «Синтез» и «Точка-доска» — [лист](brand/dib-information-board/sheet-information-board.jpg), [галерея](brand/dib-information-board/index.html) и 6 SVG |
@@ -140,6 +143,8 @@ npm run preview  # локальный статический сервер на 1
 - наличие одного `h1`, статус ответа локального сервера и ошибки консоли.
 
 `npm run test:lead` запускает Python-сервис заявок с mock Telegram Bot API и проверяет доставку, экранирование HTML, honeypot, серверную валидацию, Origin, rate-limit, ошибку Telegram, форму `application/x-www-form-urlencoded` и режим без токена.
+
+`npm run test:bot` проверяет ответчика команд @diboard_bot: `/start` с кнопками, `/site`, `/contact`, `/help`, ответ на свободный текст в личном чате, игнорирование обычных сообщений в группе и ответ на команду с упоминанием `@diboard_bot`.
 
 Дополнительно сайт проверялся на ширинах 320–1920 px (включая 360, 414, 480, 600, 641, 820, 900, 901, 1040, 1041, 1100, 1180, 1366). Также был запущен статический детектор Impeccable: контраст и размеры интерактивного текста исправлены; оставшиеся предупреждения относятся к декоративной бегущей строке, теням и декоративным «окнам браузера» внутри карточек.
 
