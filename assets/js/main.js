@@ -278,7 +278,7 @@
       });
     });
 
-    const setStatus = (isError, title, text, linkHref) => {
+    const setStatus = (isError, title, text, linkHref, linkLabel = 'Открыть письмо в почтовом клиенте') => {
       if (!status) return;
       status.replaceChildren();
       status.classList.toggle('is-error', Boolean(isError));
@@ -289,7 +289,7 @@
       if (linkHref) {
         const fallback = doc.createElement('a');
         fallback.href = linkHref;
-        fallback.textContent = 'Открыть письмо в почтовом клиенте';
+        fallback.textContent = linkLabel;
         fragment.push(doc.createElement('br'), fallback);
       }
       status.append(...fragment);
@@ -355,6 +355,13 @@
         startedAt: formStartedAt,
         page: window.location.href,
       };
+
+      // На статическом зеркале GitHub Pages нет backend: сохраняем прежний сценарий с письмом.
+      if (/\.github\.io$/i.test(window.location.hostname)) {
+        setStatus(false, 'Заявка собрана.', 'Открываем почтовый клиент — отправьте письмо, чтобы заявка дошла до нас.', mailto, 'Открыть письмо ещё раз');
+        window.location.href = mailto;
+        return;
+      }
 
       setSending(true);
       let response = null;
