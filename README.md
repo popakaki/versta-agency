@@ -35,7 +35,7 @@ npm run preview
 | [privacy.html](privacy.html) | Демонстрационная политика конфиденциальности |
 | [sitemap.xml](sitemap.xml) + [robots.txt](robots.txt) | Карта сайта для Яндекса и Google, разрешение индексации и ссылка на sitemap |
 | [assets/css/styles.css](assets/css/styles.css) | Вся дизайн-система и адаптивность |
-| [assets/js/main.js](assets/js/main.js) | Меню, фильтры, FAQ, копирование почты, валидация и отправка формы через `mailto:` |
+| [assets/js/main.js](assets/js/main.js) | Меню, фильтры, FAQ, копирование почты, валидация формы и отправка заявки на `/api/lead` с запасным `mailto:` |
 | [assets/js/three-viewer.min.js](assets/js/three-viewer.min.js) | Собранный ES-модуль 3D-вьюера (Three.js, OrbitControls, GLTFLoader), подгружается лениво |
 | [assets/models/](assets/models) | Четыре GLB-модели: `board.glb` («Цифровая доска»), `layers.glb`, `orbita.glb`, `coffee-pack.glb` (сжаты квантизацией) |
 | [assets/3d/](assets/3d) | Студийные рендеры-постеры для вьюера и три 3D-рендера упаковки кофе для кейса «Пар» |
@@ -49,6 +49,8 @@ npm run preview
 | [scripts/build-3d-models.mjs](scripts/build-3d-models.mjs) | Сборка GLB-моделей, постеров и рендеров упаковки, оптимизация через glTF Transform |
 | [scripts/shot-mockups.mjs](scripts/shot-mockups.mjs) | Съёмка скриншотов из HTML-макетов через Chrome и Sharp |
 | [scripts/check-site.mjs](scripts/check-site.mjs) | Автопроверка вёрстки, адаптивности, ссылок и интерактива в headless Chrome |
+| [server/](server) | Сервис приёма заявок и доставки в Telegram: `lead_service.py`, systemd-юнит, nginx-блок, инструкция |
+| [scripts/check-lead-service.mjs](scripts/check-lead-service.mjs) | Интеграционный тест цепочки «форма → API → Telegram» с mock Bot API |
 | [preview/](preview) | Превью готовых экранов, в том числе [Digital Identity Brand на десктопе](preview/identity-desktop.jpg), [на смартфоне](preview/identity-mobile.jpg), [3D-студии на десктопе](preview/3d-studio-desktop.jpg), [на смартфоне](preview/3d-studio-mobile.jpg), [трёх моделей](preview/3d-models.jpg) и [3D-упаковки в кейсе «Пар»](preview/3d-coffee-packaging.jpg) |
 | [brand/dib-logos/](brand/dib-logos) | Логотип-эксплорейшн «dib»: [18 концептов](brand/dib-logos/all-variants.jpg), [интерактивная галерея](brand/dib-logos/index.html) и векторные SVG |
 | [brand/dib-information-board/](brand/dib-information-board) | Концепция **DIB = Digital Information Board**, версия 2: два оригинальных направления «Синтез» и «Точка-доска» — [лист](brand/dib-information-board/sheet-information-board.jpg), [галерея](brand/dib-information-board/index.html) и 6 SVG |
@@ -108,15 +110,14 @@ npm run preview  # локальный статический сервер на 1
 
 Пакеты и блок продвижения находятся в `packages` и `promotionPlans` в [src/cases-data.mjs](src/cases-data.mjs). После изменения не забудьте убрать или скорректировать примечание о демо-ориентирах в `src/index.template.html` (`.fineprint`) и в подвале.
 
-### 5. Форма заявок
+### 5. Форма заявок и Telegram
 
-Сейчас форма работает без сервера:
+1. Форма валидирует имя, email или Telegram-ник, задачу, описание и согласие, показывает ошибки под каждым полем и переводит фокус на первое невалидное поле.
+2. После проверки браузер отправляет JSON на `POST /api/lead`. В запросе есть honeypot-поле `website` и метка времени `startedAt`.
+3. nginx на `diboard.ru` проксирует `/api/lead` на локальный сервис [server/lead_service.py](server/lead_service.py) (`127.0.0.1:8787`). Сервис проверяет Origin, поля, rate-limit по хэшу IP и отправляет экранированное сообщение в Telegram Bot API `sendMessage`.
+4. При успехе форма показывает «Заявка отправлена» и очищается. Если сервис недоступен, не настроен или Telegram вернул ошибку, показывается сообщение об ошибке и запасная ссылка `mailto:hello@diboard.ru` с уже заполненным письмом. На GitHub Pages, где нет backend, автоматически работает этот же запасной вариант.
 
-1. Валидирует имя, email или Telegram-ник, задачу, описание и согласие.
-2. Показывает ошибки под каждым полем и переводит фокус на первое невалидное поле.
-3. Формирует готовое письмо на `hello@diboard.ru` и открывает почтовый клиент. Заявка считается отправленной только после того, как пользователь сам нажмёт «Отправить» в почте.
-
-Для реального приёма заявок замените обработчик `form.addEventListener('submit', ...)` в [assets/js/main.js](assets/js/main.js) на `fetch` к вашему backend или form-сервису (Formspree, Getform, собственный API). После подключения обновите текст под кнопкой и [privacy.html](privacy.html) (шаблон в `build.mjs`), а также удалите фразу «демо» из юридических текстов.
+Токен бота и `chat_id` задаются только в `/home/popakaki/.config/diboard-telegram.env` на сервере (chmod 600) и не хранятся в репозитории. Пошаговая установка, переменные окружения и проверка — в [server/README.md](server/README.md). После получения токена и ID чата сервис включается без изменения фронтенда.
 
 ### 6. Домен и SEO
 
@@ -124,7 +125,7 @@ npm run preview  # локальный статический сервер на 1
 - `scripts/build.mjs` генерирует абсолютные `canonical`, `og:url`, `og:image` для `https://diboard.ru/` и страниц кейсов, а также `sitemap.xml`.
 - `robots.txt` разрешает индексацию и ссылается на `https://diboard.ru/sitemap.xml`; `privacy.html` закрыта от индексации (`noindex`).
 - После изменения домена обновите `SITE.origin` в `scripts/build.mjs`, `robots.txt` и пересоберите сайт.
-- Деплой на сервер: изменения коммитятся и отправляются в GitHub, затем на сервере из свежего клона репозитория синхронизируются `assets/`, `cases/`, `index.html`, `privacy.html`, `robots.txt`, `sitemap.xml` в `/var/www/diboard_ru/data/www/diboard.ru`.
+- Деплой на сервер: изменения коммитятся и отправляются в GitHub, затем на сервере из свежего клона репозитория синхронизируются `assets/`, `cases/`, `index.html`, `privacy.html`, `robots.txt`, `sitemap.xml` в `/var/www/diboard_ru/data/www/diboard.ru`. Для формы заявок отдельно устанавливаются `server/lead_service.py` (в `/home/popakaki/diboard-lead/`), systemd-юнит `diboard-lead` и location `/api/lead` в nginx по инструкции [server/README.md](server/README.md).
 
 ## Проверка
 
@@ -133,10 +134,12 @@ npm run preview  # локальный статический сервер на 1
 - главную и все шесть страниц кейсов на ширинах 1440, 1024, 768, 390 и 320 px;
 - отсутствие горизонтального переполнения и расширения layout viewport на мобильных;
 - загрузку шрифтов и изображений, корректность внутренних ссылок и якорей;
-- фильтры портфолио, аккордеон FAQ, копирование почты, открытие/закрытие мобильного меню, пресеты услуг и валидацию формы;
+- фильтры портфолио, аккордеон FAQ, копирование почты, открытие/закрытие мобильного меню, пресеты услуг, валидацию формы, состав JSON-запроса на `/api/lead` (через mock), успешную отправку и ошибку с запасным `mailto:`;
 - 3D-вьюер: загрузка всех трёх моделей, переключение вкладок мышью и клавиатурой, смена палитры, каркас, автоповорот, сброс ракурса, вращение перетаскиванием, обновление ссылки на GLB, доступность на ширине 390 px и fallback при отключённом WebGL;
 - Digital Identity Brand: восемь узлов вокруг центра, перевод подписи на русский при наведении, возврат английской после ухода курсора, перевод самого центра «Digital Identity Brand → Цифровая айдентика бренда» по hover и фокусу, закрепление по клику и касанию, снятие по Escape и повторному клику, фокус с клавиатуры, сенсорное переключение на 390 px, отсутствие пересечений и переполнения, пресет «Дизайн и брендинг» в форме;
 - наличие одного `h1`, статус ответа локального сервера и ошибки консоли.
+
+`npm run test:lead` запускает Python-сервис заявок с mock Telegram Bot API и проверяет доставку, экранирование HTML, honeypot, серверную валидацию, Origin, rate-limit, ошибку Telegram, форму `application/x-www-form-urlencoded` и режим без токена.
 
 Дополнительно сайт проверялся на ширинах 320–1920 px (включая 360, 414, 480, 600, 641, 820, 900, 901, 1040, 1041, 1100, 1180, 1366). Также был запущен статический детектор Impeccable: контраст и размеры интерактивного текста исправлены; оставшиеся предупреждения относятся к декоративной бегущей строке, теням и декоративным «окнам браузера» внутри карточек.
 

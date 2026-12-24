@@ -2125,6 +2125,17 @@ ul, ol { padding: 0; list-style: none; }
   text-underline-offset: 3px;
 }
 .form-status.is-error { border-color: #E7B5AE; background: #FFF6F4; color: #8E2A1E; }
+.form-status.is-error a { color: #8E2A1E; }
+.form-status:focus { outline: none; }
+.contact-form .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+.hp-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #fff; padding: 56px 0 26px; }

@@ -185,14 +185,62 @@ async function saveShot(page, filename, fullPage = true) {
   const contactErr = await page.locator('#contact-error').textContent();
   if (!contactErr || !contactErr.includes('email')) logIssue('index form', 'invalid contact did not produce message');
 
-  // Valid form status (mailto navigation is harmless in headless)
+  // Успешная отправка: подменяем серверный /api/lead и проверяем payload и состояние формы.
   await page.locator('#contact-info').fill('anna@example.com');
+  let leadPayload = null;
+  const leadRoute = '**/api/lead';
+  await page.route(leadRoute, async (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    leadPayload = JSON.parse(route.request().postData() || '{}');
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
+  });
   await page.locator('#project-form button[type="submit"]').click();
-  await page.waitForTimeout(200);
+  await page.waitForFunction(() => {
+    const node = document.getElementById('formStatus');
+    return node && !node.hidden && node.textContent.includes('Заявка отправлена');
+  }, null, { timeout: 5000 }).catch(() => {});
   const statusVisible = await page.locator('#formStatus').isVisible().catch(() => false);
   const statusText = statusVisible ? await page.locator('#formStatus').textContent() : '';
-  if (!statusVisible || !statusText.includes('Заявка собрана')) logIssue('index form', `valid submit did not show status: ${statusText}`);
+  if (!statusVisible || !statusText.includes('Заявка отправлена')) logIssue('index form', `valid submit did not show status: ${statusText}`);
+  if (!leadPayload || leadPayload.name !== 'Анна' || leadPayload.contact !== 'anna@example.com' || leadPayload.service !== 'Новый сайт' || leadPayload.consent !== true || typeof leadPayload.startedAt !== 'number' || !leadPayload.message.includes('студии')) {
+    logIssue('index form', `unexpected payload sent to /api/lead: ${JSON.stringify(leadPayload)}`);
+  }
+  if (leadPayload && leadPayload.website !== '') logIssue('index form', 'honeypot field must be empty in normal submission');
+  const afterSuccess = await page.evaluate(() => ({
+    name: document.getElementById('name').value,
+    message: document.getElementById('message').value,
+    disabled: document.querySelector('#project-form button[type="submit"]').disabled,
+  }));
+  if (afterSuccess.name || afterSuccess.message || afterSuccess.disabled) logIssue('index form', `form was not reset after success: ${JSON.stringify(afterSuccess)}`);
   await saveShot(page, 'desktop-form-success.png', false);
+
+  // Если сервер не настроен или недоступен — показываем ошибку и запасной mailto.
+  await page.unroute(leadRoute);
+  await page.route(leadRoute, (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ ok: false, code: 'not_configured', message: 'Автоматическая отправка временно недоступна. Напишите нам на hello@diboard.ru.' }),
+  }));
+  await page.locator('#name').fill('Анна');
+  await page.locator('#contact-info').fill('anna@example.com');
+  await page.locator('#service').selectOption('Дизайн и брендинг');
+  await page.locator('#message').fill('Нужна айдентика для новой линейки продуктов.');
+  await page.locator('#consent').check();
+  await page.locator('#project-form button[type="submit"]').click();
+  await page.waitForFunction(() => document.getElementById('formStatus')?.classList.contains('is-error'), null, { timeout: 5000 }).catch(() => {});
+  const errorState = await page.evaluate(() => {
+    const node = document.getElementById('formStatus');
+    const link = node.querySelector('a');
+    return {
+      isError: node.classList.contains('is-error'),
+      text: node.textContent,
+      href: link ? link.getAttribute('href') : '',
+      disabled: document.querySelector('#project-form button[type="submit"]').disabled,
+    };
+  });
+  if (!errorState.isError || !errorState.text.includes('Не удалось отправить заявку') || !errorState.href.startsWith('mailto:hello@diboard.ru?subject=') || errorState.disabled) {
+    logIssue('index form', `server error fallback failed: ${JSON.stringify(errorState)}`);
+  }
   await context.close();
 }
 

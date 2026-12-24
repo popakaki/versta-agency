@@ -208,10 +208,14 @@
     });
   });
 
-  /* ---------- Contact form: validation + mailto ---------- */
+  /* ---------- Contact form: validation + Telegram notification ---------- */
   const form = doc.getElementById('project-form');
   if (form) {
     const status = doc.getElementById('formStatus');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitDefault = submitBtn ? submitBtn.innerHTML : '';
+    let formStartedAt = Date.now();
+    let sending = false;
     const fields = {
       name: {
         el: doc.getElementById('name'),
@@ -274,8 +278,35 @@
       });
     });
 
-    form.addEventListener('submit', (event) => {
+    const setStatus = (isError, title, text, linkHref) => {
+      if (!status) return;
+      status.replaceChildren();
+      status.classList.toggle('is-error', Boolean(isError));
+      const strong = doc.createElement('strong');
+      strong.textContent = title;
+      const body = doc.createTextNode(text);
+      const fragment = [strong, body];
+      if (linkHref) {
+        const fallback = doc.createElement('a');
+        fallback.href = linkHref;
+        fallback.textContent = 'Открыть письмо в почтовом клиенте';
+        fragment.push(doc.createElement('br'), fallback);
+      }
+      status.append(...fragment);
+      status.hidden = false;
+    };
+
+    const setSending = (busy) => {
+      sending = busy;
+      if (!submitBtn) return;
+      submitBtn.disabled = busy;
+      submitBtn.setAttribute('aria-busy', busy ? 'true' : 'false');
+      submitBtn.innerHTML = busy ? 'Отправляем…' : submitDefault;
+    };
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (sending) return;
       if (status) {
         status.hidden = true;
         status.textContent = '';
@@ -312,20 +343,79 @@
         'Согласие на обработку персональных данных: получено.',
       ].join('\n');
       const mailto = `mailto:hello@diboard.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+      const honeypot = form.querySelector('[name="website"]');
+      const payload = {
+        name,
+        contact,
+        service,
+        budget,
+        message,
+        consent: fields.consent.el.checked,
+        website: honeypot ? honeypot.value : '',
+        startedAt: formStartedAt,
+        page: window.location.href,
+      };
 
-      if (status) {
-        status.replaceChildren();
-        const strong = doc.createElement('strong');
-        strong.textContent = 'Заявка собрана.';
-        const text = doc.createTextNode('Открываем почтовый клиент — отправьте письмо, чтобы заявка дошла до нас.');
-        const fallback = doc.createElement('a');
-        fallback.href = mailto;
-        fallback.textContent = 'Открыть письмо ещё раз';
-        status.append(strong, text, doc.createElement('br'), fallback);
-        status.hidden = false;
+      setSending(true);
+      let response = null;
+      let data = null;
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 18000);
+      try {
+        response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        try {
+          data = await response.json();
+        } catch (_error) {
+          data = null;
+        }
+      } catch (_error) {
+        response = null;
+      } finally {
+        window.clearTimeout(timeout);
+        setSending(false);
       }
 
-      window.location.href = mailto;
+      if (response && response.ok && data && data.ok === true) {
+        setStatus(false, 'Заявка отправлена.', 'Спасибо! Мы получили обращение и свяжемся с вами по указанному контакту.');
+        form.reset();
+        fieldKeys.forEach((key) => setFieldError(key, ''));
+        formStartedAt = Date.now();
+        if (status) {
+          status.focus({ preventScroll: true });
+          status.scrollIntoView({ block: 'nearest' });
+        }
+        return;
+      }
+
+      if (data && data.errors && typeof data.errors === 'object') {
+        let serverFirstInvalid = null;
+        Object.keys(data.errors).forEach((key) => {
+          if (!fields[key]) return;
+          setFieldError(key, String(data.errors[key] || ''));
+          if (!serverFirstInvalid && fields[key].el) serverFirstInvalid = fields[key].el;
+        });
+        if (serverFirstInvalid) {
+          serverFirstInvalid.focus();
+          return;
+        }
+      }
+
+      const detail = data && typeof data.message === 'string' && data.message.trim()
+        ? data.message.trim()
+        : 'Проверьте соединение и попробуйте ещё раз.';
+      setStatus(true, 'Не удалось отправить заявку.', detail, mailto);
+      if (status) {
+        status.focus({ preventScroll: true });
+        status.scrollIntoView({ block: 'nearest' });
+      }
     });
   }
 
@@ -363,7 +453,7 @@
     const startThree = () => {
       if (started) return;
       started = true;
-      import('./three-viewer.min.js?v=20261222-1')
+      import('./three-viewer.min.js?v=20261224-1')
         .then((mod) => mod.initThreeExperience(threeSection))
         .catch((error) => {
           console.warn('3D-вьюер не загрузился, остаётся статичный рендер:', error);
